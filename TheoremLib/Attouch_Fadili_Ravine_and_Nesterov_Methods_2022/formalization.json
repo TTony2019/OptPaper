@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Fadili_Ravine_and_Nesterov_Methods_2022",
+  "completion_status": "partial_done",
+  "verification": {
+    "pipeline_completed_at": "2026-11-24T18:56:11.615515+00:00",
+    "run_id": "output3-1124-bb63410f",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 31,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_final_semantic_reviews": "passed",
+    "all_transitive_axiom_audits": "passed",
+    "lean_hash_line_endings": "LF"
+  },
+  "scope_note": "The listed Lean items passed the paper build, semantic review and transitive axiom audit. The item records document the scope of corrected and restricted statements.",
+  "unresolved_external_items": [
+    "ext_thm_1",
+    "ext_thm_5"
+  ],
+  "revised_statement_items": [
+    "ext_def_3",
+    "ext_thm_1",
+    "thm_1",
+    "thm_3",
+    "thm_4",
+    "rem_3",
+    "ext_thm_5",
+    "thm_8"
+  ],
+  "items": {
+    "ext_def_2": {
+      "source_relation": "original",
+      "lean_sha256": "b506f78d68fd557f6a5f9c1bcaf0580ab6001f7d366b6db57b31931fbc1a2d53"
+    },
+    "ext_def_3": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "120d24ec0f0fd79f279cd6a7b291de6052a0b8d5ff763f17f82428b2b52c9171",
+      "statement_revision": {
+        "item_id": "ext_def_3",
+        "original_statement_sha256": "9bb78e719f16d6f3cdee67e511dc3e306d9fde5d69273cec44b23f7aea90d170",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, x a sequence indexed by the natural numbers in H, and z a point of H. Then x converges to z in the weak topology if and only if, for every u in H, the real sequence ⟨xₖ, u⟩ converges to ⟨z, u⟩.",
+        "changes": [
+          {
+            "before": "The supplied statement refers to a Hilbert space without specifying its scalar field.",
+            "after": "The Lean characterization uses a real Hilbert space and real-valued inner products.",
+            "reason": "Round 3 semantic review accepted the real sequence characterization and identified the restriction to real scalars."
+          },
+          {
+            "before": "The supplied statement describes a sequence. The earlier Lean formulation ranged over arbitrary directed preorders.",
+            "after": "The current Lean formulation indexes the sequence by the natural numbers.",
+            "reason": "Natural-number indexing makes the source's sequence convention explicit."
+          }
+        ],
+        "evidence": [
+          "The supplied ext_def_3 statement uses the same sequence, limit, and inner-product tests as the revised statement.",
+          "The Lean proof specializes Foundation's weakConvergence_iff_forall_tendsto_inner_right to natural-number-indexed sequences.",
+          "The supplied round 3 semantic review identifies complex Hilbert spaces as scope omitted by the real-scalar formulation."
+        ],
+        "limitations": [
+          "The characterization covers real Hilbert spaces. Complex Hilbert spaces and their complex-valued inner-product tests fall outside this formulation."
+        ],
+        "nonvacuity": "Every constant sequence in a real Hilbert space converges weakly to its constant value and passes every inner-product test."
+      }
+    },
+    "algo_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "cf57fe0af29b85e26bb027dc4466215b67df9143eaae3d8433540ec73bdbb807",
+      "statement_revision": {
+        "item_id": "algo_1",
+        "original_statement_sha256": "0594ca6618bf01703d08c55fe52fc3222f2a76e97e503830d751eed81338e1b4",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f a real-valued objective on H, α and s real, and x and y sequences in H indexed by the natural numbers. They satisfy NAG if, for every integer k ≥ 1, f is differentiable at yₖ and yₖ = xₖ + (1 − α/k)(xₖ − xₖ₋₁) and xₖ₊₁ = yₖ − s∇f(yₖ).",
+        "changes": [
+          {
+            "before": "The Lean predicate took an arbitrary vector field on a real normed space.",
+            "after": "The predicate takes a real-valued objective on a real Hilbert space and uses its gradient at each yₖ where differentiability is required.",
+            "reason": "The displayed step uses the objective’s Hilbert-space gradient. Differentiability at the evaluated point makes each gradient well defined."
+          }
+        ],
+        "evidence": [
+          "The supplied algo_1 equation writes the gradient as ∇f(yₖ). The supplied index remark requires the denominator k to be defined.",
+          "Mathlib gradient is the vector representing the Fréchet derivative through the Hilbert-space duality map at differentiable points."
+        ],
+        "limitations": [
+          "Differentiability is required at the points where the recurrence evaluates the gradient."
+        ],
+        "nonvacuity": "With a constant objective and x and y both constant at the same point, the predicate holds for every α and s."
+      }
+    },
+    "algo_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "58de253017c1f274b9350f0ced5fb05826298873a2c5b241443033c6233b1e6e",
+      "statement_revision": {
+        "item_id": "algo_2",
+        "original_statement_sha256": "492fa5fd667f7a53fbaacb778419f4e93e598969e750079f388a08c09baeeca1",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f a real-valued objective on H, α and s real, and y and w sequences in H indexed by the natural numbers. They satisfy RAG if, for every integer k ≥ 1, f is differentiable at yₖ and wₖ = yₖ − s∇f(yₖ) and yₖ₊₁ = wₖ + (1 − α/(k+1))(wₖ − wₖ₋₁).",
+        "changes": [
+          {
+            "before": "The Lean predicate took an arbitrary vector field on a real normed space.",
+            "after": "The predicate takes a real-valued objective on a real Hilbert space and uses its gradient at each yₖ where differentiability is required.",
+            "reason": "The displayed step uses the objective’s Hilbert-space gradient. Differentiability at the evaluated point makes each gradient well defined."
+          }
+        ],
+        "evidence": [
+          "The supplied algo_2 equation writes the gradient as ∇f(yₖ) and uses the predecessor wₖ₋₁ in the extrapolation.",
+          "Mathlib gradient is the vector representing the Fréchet derivative through the Hilbert-space duality map at differentiable points."
+        ],
+        "limitations": [
+          "The simultaneous recurrence is stated for k ≥ 1, where wₖ₋₁ is a predecessor in the natural-number indexing."
+        ],
+        "nonvacuity": "With a constant objective and y and w both constant at the same point, the predicate holds for every α and s."
+      }
+    },
+    "algo_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "d763a10811095621e3a73d2d3606a23b6a0964f20cc585070ff1666ab1f82cee",
+      "statement_revision": {
+        "item_id": "algo_3",
+        "original_statement_sha256": "5b06dcc467b8aa365ee13cd48f7c9f4e128f40e98b2ebe37c0f18ad38467fc7d",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f a real-valued objective on H, α and β real, s a nonnegative real, and x and y sequences in H indexed by the natural numbers. They satisfy IGAHD if, for every integer k ≥ 1, f is differentiable at xₖ, xₖ₋₁ and yₖ, and yₖ = xₖ + (1 − α/k)(xₖ − xₖ₋₁) − β√s(∇f(xₖ) − ∇f(xₖ₋₁)) − (β√s/k)∇f(xₖ₋₁) and xₖ₊₁ = yₖ − s∇f(yₖ).",
+        "changes": [
+          {
+            "before": "The Lean predicate took an arbitrary vector field on a real normed space.",
+            "after": "The predicate takes one real-valued objective on a real Hilbert space and uses its gradient at xₖ, xₖ₋₁ and yₖ, where differentiability is required.",
+            "reason": "All the gradient terms in the supplied equations refer to the same f."
+          },
+          {
+            "before": "The Lean predicate required 0 < s.",
+            "after": "The recurrence requires 0 ≤ s.",
+            "reason": "The supplied semantic review observes that the displayed real-square-root equations are defined at s = 0."
+          }
+        ],
+        "evidence": [
+          "The supplied algo_3 equations use the gradient of f at all three evaluation points.",
+          "Mathematical deduction from the displayed equations: at s = 0 the terms carrying s or √s vanish and the remaining equations are defined for k ≥ 1."
+        ],
+        "limitations": [
+          "The nonnegative step-size domain describes the displayed recurrence. Convergence results may impose additional hypotheses."
+        ],
+        "nonvacuity": "A constant real-valued objective and sequences x and y constant at the same point satisfy the recurrence for every nonnegative s, including s = 0."
+      }
+    },
+    "def_1": {
+      "source_relation": "original",
+      "lean_sha256": "1cfc65b2870f80e8ca034ab232250da1474c113059ed7ff92d7d59ce36df9cb5"
+    },
+    "def_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "204dd8dbd565387e84233093c6b4b8150c147514ee7b2fdee29c6f5b68c37be5",
+      "statement_revision": {
+        "item_id": "def_3",
+        "original_statement_sha256": "b7d276ce07b6b301980b2ca083be727a6bd3982630fd89b8c462a63ace3dd122",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Assumption (H), with the current Lean interpretation θ = f + g, consists of a convex continuously Fréchet differentiable f from H to ℝ whose gradient is L-Lipschitz for a real L ≥ 0, a proper convex lower semicontinuous g from H to ℝ ∪ {+∞}, and existence of a global minimizer of θ. The real values of f are included in the extended reals for the pointwise sum.",
+        "changes": [
+          {
+            "before": "The Lean structure admitted incomplete inner-product spaces.",
+            "after": "The ambient real inner-product space is complete.",
+            "reason": "The Hilbert-space requirement includes completeness."
+          },
+          {
+            "before": "The Lean field L was real and the Lipschitz hypothesis used its nonnegative truncation, which admitted negative L.",
+            "after": "The real field L has an explicit nonnegativity hypothesis, so the Lipschitz bound uses the same real constant.",
+            "reason": "The paper requires L itself to be a Lipschitz constant."
+          },
+          {
+            "before": "The supplied item refers to θ without defining it.",
+            "after": "The provisional Lean structure retains its existing pointwise identity θ = f + g.",
+            "reason": "The former semantic review found that the available source does not establish this identity. The existing interface retains it provisionally pending source evidence."
+          }
+        ],
+        "evidence": [
+          "The supplied def_3 review explicitly requires a complete Hilbert space and a nonnegative Lipschitz constant.",
+          "Mathematical deduction: an everywhere Fréchet derivative represented by a Lipschitz gradient is continuous, so it yields continuous Fréchet differentiability.",
+          "The existing θ identity is an interpretation in the target Lean file. The supplied source statement and context do not establish that interpretation."
+        ],
+        "limitations": [
+          "The interpretation θ = f + g remains an open source gap. This draft documents the completeness and Lipschitz repairs and does not resolve semantic acceptance of the item."
+        ],
+        "nonvacuity": "On any real Hilbert space, taking f and g identically zero and L = 0 gives a proper convex lower semicontinuous g and θ identically zero, with every point a minimizer."
+      }
+    },
+    "ext_thm_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "bf15f07e497db7c12a15831d37b9441cf03b4e9684b80ba663a4b93b111604d3",
+      "statement_revision": {
+        "item_id": "ext_thm_3",
+        "original_statement_sha256": "aca87794200ee98dc3e1a5190c23ab9435441fb7a3354f338055f789cb25a315",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, μ>0 and t₀≥0. Let f : H → ℝ be C¹ and μ-strongly convex and let x⋆ minimize f. If x has velocity v and acceleration a for t≥t₀ and a(t)+2√μ v(t)+∇f(x(t))=0 there, then for each t≥t₀, f(x(t))−f(x⋆)≤(f(x(t₀))−f(x⋆)+μ‖x(t₀)−x⋆‖²+‖v(t₀)‖²) exp(−√μ(t−t₀)). Derivative witnesses identify v, a and the gradient with derivatives of x, v and f.",
+        "changes": [
+          {
+            "before": "Theorem 7.1 uses a real Hilbert space and a C¹ objective.",
+            "after": "Require CompleteSpace H and ContDiff ℝ 1 f explicitly.",
+            "reason": "These premises encode the source domain and smoothness."
+          },
+          {
+            "before": "The statement writes min f and x⋆.",
+            "after": "Name the minimizer and use f(x⋆).",
+            "reason": "A positively strongly convex C¹ objective on a Hilbert space attains its unique minimum."
+          }
+        ],
+        "evidence": [
+          "Theorem 7.1 and equation (7.1) in the supplied source statement.",
+          "The explicit minimizer matches the reference point in the source constant C."
+        ],
+        "limitations": [
+          "The formulation uses ambient differentiability at t₀ for the given extension of the trajectory."
+        ],
+        "nonvacuity": "A positive quadratic objective on a real Hilbert space with its stationary minimizing trajectory satisfies the premises."
+      }
+    },
+    "algo_7": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "7d4f2794ecf613844dd0c6a0764c2e329401d841d74aa61a7a31e6722d0f3202",
+      "statement_revision": {
+        "item_id": "algo_7",
+        "original_statement_sha256": "4a9099694e593f2b9cc46a94842967e606f61d92c04407f17fb8085ac8796a3d",
+        "kind": "faithful_clarification",
+        "revised_statement": "In a real Hilbert space, take a real-valued objective f, parameters β,L with L≠0, and sequences indexed by the natural numbers. They satisfy the recurrence when, for every k≥1, f is differentiable at yₖ and yₖ=xₖ+β(xₖ−xₖ₋₁) and xₖ₊₁=yₖ−L⁻¹∇f(yₖ).",
+        "changes": [
+          {
+            "before": "Equation (7.5) uses the objective gradient and a reciprocal step.",
+            "after": "Require the Hilbert gradient of f at the evaluation point and require L≠0.",
+            "reason": "These conditions give meaning to the two operations in the displayed equation."
+          }
+        ],
+        "evidence": [
+          "The supplied equation (7.5) and the positive-index convention for the predecessor."
+        ],
+        "limitations": [
+          "This is the recurrence predicate for the supplied β and L. Additional rate hypotheses from the strongly convex setting are external to this predicate."
+        ],
+        "nonvacuity": "A constant zero trajectory for f(z)=‖z‖²/2 and L=1 satisfies the definition."
+      }
+    },
+    "algo_8": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "006788a73f7614ad7d843def4c3aaacae0edbc94324d654d2ba96e48281b7205",
+      "statement_revision": {
+        "item_id": "algo_8",
+        "original_statement_sha256": "8afbb8e95b08cebc3514654fe3c3782420cfc4157426a294b03f413bf92b7555",
+        "kind": "faithful_clarification",
+        "revised_statement": "In a real Hilbert space, take a real-valued objective f, parameters β,L with L≠0, and sequences indexed by the natural numbers. They satisfy the recurrence when, for every k≥1, f is differentiable at yₖ and wₖ=yₖ−L⁻¹∇f(yₖ) and yₖ₊₁=wₖ+β(wₖ−wₖ₋₁).",
+        "changes": [
+          {
+            "before": "Equation (7.7) uses the objective gradient and a reciprocal step.",
+            "after": "Require the Hilbert gradient of f at the evaluation point and require L≠0.",
+            "reason": "These conditions give meaning to the two operations in the displayed equation."
+          }
+        ],
+        "evidence": [
+          "The supplied equation (7.7) and the positive-index convention for the predecessor."
+        ],
+        "limitations": [
+          "This is the recurrence predicate for the supplied β and L. Additional rate hypotheses from the strongly convex setting are external to this predicate."
+        ],
+        "nonvacuity": "A constant zero trajectory for f(z)=‖z‖²/2 and L=1 satisfies the definition."
+      }
+    },
+    "thm_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "412a7621c4e1f833a4156040452913ab289f4c57329ea74b1da954ba1d69aff5",
+      "statement_revision": {
+        "item_id": "thm_3",
+        "original_statement_sha256": "290205edd1545e24803636033ad3c171d394df0e09e4f56108015c173260e256",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be C², X : ℝ → H be C³, and α be real. Write h>0 for the time step, s=h², and tₖ=h(k−α/2). At t>0 let c=1+αh/(2t). The normalized discrete residual R(t,h) is c(X(t+h)−2X(t)+X(t−h))/h² + (α/t)(X(t)−X(t−h))/h + c∇f(X(t)+(1−αh/(t+αh/2))(X(t)−X(t−h))). If X(tⱼ) matches the NAG iterates for all j and the algorithm uses objective f and step s, R(tₖ,h)=0 whenever k≥1 and tₖ>0. At every fixed t>0, as h→0 from above, R(t,h)−[X″(t)+(α/t)X′(t)+h∇²f(X(t))X′(t)+c∇f(X(t))] is o(h). Setting the first-order truncation to zero gives (3.9).",
+        "changes": [
+          {
+            "before": "The theorem states the formal identification of the high-resolution ODE (3.9).",
+            "after": "Use fixed-positive-time first-order residual consistency and prove exact vanishing of the normalized residual on the NAG grid.",
+            "reason": "The grid and Taylor proof give an explicit meaning to the retained constant and first-order coefficients."
+          },
+          {
+            "before": "The proof uses a smooth sampling curve, assumes f is C², and writes an O(h²) gradient remainder.",
+            "after": "The curve is C³ and the normalized residual remainder is o(h) under the stated C² objective hypothesis.",
+            "reason": "Differentiability of the gradient gives a first-order little-o remainder. A quadratic gradient remainder generally needs stronger regularity and is unnecessary for retaining the linear coefficient."
+          }
+        ],
+        "evidence": [
+          "Theorem 3.1, equations (3.10)–(3.13) in the supplied proof gives the sampling ansatz and the shift −α/2.",
+          "Mathematical deduction: the centered second difference cancels the odd Taylor terms, and the gradient chain rule gives the Hessian action in the first-order expansion."
+        ],
+        "limitations": [
+          "The estimate is pointwise in positive time. It asserts local first-order consistency of the normalized residual under the stated regularity."
+        ],
+        "nonvacuity": "The zero curve and quadratic f(z)=‖z‖²/2 satisfy the differentiability and sampling assumptions for the stationary NAG iterates."
+      }
+    },
+    "thm_1": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "4098866b0c5b1a8f4a399695af02f2bf5c4b0a1b28ccc382b551df9d05a513c9",
+      "statement_revision": {
+        "item_id": "thm_1",
+        "original_statement_sha256": "69f5ec959e21bd7eaee7ca1afbc2bd4a401855572e2c147f99e70090b14c2e59",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ, and α,s ∈ ℝ. All sequences below are indexed by the natural numbers. Say that x,y satisfy NAG if, for every k ≥ 1, f is differentiable at yₖ, yₖ = xₖ + (1 − α/k)(xₖ − xₖ₋₁), and xₖ₊₁ = yₖ − s∇f(yₖ). Say that y,w satisfy RAG if, for every k ≥ 1, f is differentiable at yₖ, wₖ = yₖ − s∇f(yₖ), and yₖ₊₁ = wₖ + (1 − α/(k+1))(wₖ − wₖ₋₁). (i) If x,y satisfy NAG and wₖ = xₖ₊₁ for every k ≥ 0, then y,w satisfy RAG. (ii) If y,w satisfy RAG, f is differentiable at y₀, w₀ = y₀ − s∇f(y₀), and y₁ = w₀ whenever α = 1, then there exists a sequence x such that xₖ₊₁ = yₖ − s∇f(yₖ) for every k ≥ 0 and x,y satisfy NAG.",
+        "changes": [
+          {
+            "before": "The theorem refers to the NAG and RAG recurrences without spelling out their starting indices and differentiability requirements.",
+            "after": "Both recurrences apply for k ≥ 1 and require differentiability at each yₖ in that range.",
+            "reason": "This is the index and ordinary-gradient convention of the declared NAG and RAG dependencies."
+          },
+          {
+            "before": "Part (i) states that the associated sequence y follows RAG.",
+            "after": "State explicitly the RAG auxiliary sequence wₖ = xₖ₊₁ for all k ≥ 0.",
+            "reason": "The proof of part (i) identifies those iterates, and the first RAG extrapolation uses w₀."
+          },
+          {
+            "before": "Part (ii) leaves differentiability at y₀ and the initialization at indices 0 and 1 implicit.",
+            "after": "Require differentiability at y₀ and w₀ = y₀ − s∇f(y₀). Require y₁ = w₀ if α = 1. Assert existence of x on all natural indices, with successors given by the gradient step at all k ≥ 0.",
+            "reason": "The successor formula uses the ordinary gradient at y₀ and fixes x₁. Matching w₀ to x₁ makes the RAG step at k = 1 agree with the NAG extrapolation at k = 2. In the NAG extrapolation at k = 1, the coefficient of x₁ − x₀ vanishes when α = 1, forcing y₁ = x₁. When α ≠ 1, that equation determines x₀."
+          }
+        ],
+        "evidence": [
+          "Theorem 2.2 proof identifies wₖ with xₖ₊₁ and gives the successor formula for the converse.",
+          "The round 1 semantic review identifies the ordinary-gradient domain at y₀ and confirms the sufficiency of the initialization conditions with the supplied positive-index conventions.",
+          "Mathematical deduction from NAG at k = 1: when α ≠ 1, choose x₀ = w₀ − (1 − α)⁻¹(y₁ − w₀). When α = 1, any x₀ works once y₁ = w₀."
+        ],
+        "limitations": [
+          "The converse covers RAG trajectories with differentiability at y₀ and the stated initialization conditions. It excludes mismatched w₀ even at α = 2, when the first RAG extrapolation has zero momentum coefficient."
+        ],
+        "nonvacuity": "For f ≡ 0 and any α and s, take x, y, and w to be constant at the same point of H. Both recurrences hold, f is differentiable at y₀, and both initialization conditions hold."
+      }
+    },
+    "thm_4": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "5121aed834162b73d5caf428e82dc658270a8d7367d40f775ea2b5468347c9d1",
+      "statement_revision": {
+        "item_id": "thm_4",
+        "original_statement_sha256": "8d070c77d577ff27cd6f22fccf5a203699cb9eea094b34b9903b81c07c71de75",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be C², Y : ℝ → H be C³, and α be real. Write h>0 for the time step, s=h², and tₖ=h(k+1−α/2). At t>0 let c=1+αh/(2t). The normalized discrete residual R(t,h) is c(Y(t+h)−2Y(t)+Y(t−h))/h² + (α/t)(Y(t)−Y(t−h))/h + c∇f(Y(t))+(1−αh/(2t))(∇f(Y(t))−∇f(Y(t−h))). If Y(tⱼ) matches the RAG iterates for all j and the algorithm uses objective f and step s, R(tₖ,h)=0 whenever k≥2 and tₖ>0. At every fixed t>0, as h→0 from above, R(t,h)−[Y″(t)+(α/t)Y′(t)+h∇²f(Y(t))Y′(t)+c∇f(Y(t))] is o(h). Setting the first-order truncation to zero gives (4.2).",
+        "changes": [
+          {
+            "before": "The theorem states the formal identification of the high-resolution ODE (4.2).",
+            "after": "Use fixed-positive-time first-order residual consistency and prove exact vanishing of the normalized residual on the RAG grid.",
+            "reason": "The grid and Taylor proof give an explicit meaning to the retained constant and first-order coefficients."
+          },
+          {
+            "before": "The proof uses a smooth sampling curve, assumes f is C², and writes an O(h²) gradient remainder.",
+            "after": "The curve is C³ and the normalized residual remainder is o(h) under the stated C² objective hypothesis.",
+            "reason": "Differentiability of the gradient gives a first-order little-o remainder. A quadratic gradient remainder generally needs stronger regularity and is unnecessary for retaining the linear coefficient."
+          }
+        ],
+        "evidence": [
+          "Theorem 4.1, equations (4.3)–(4.7) in the supplied proof gives the sampling ansatz and the shift +1−α/2.",
+          "Mathematical deduction: the centered second difference cancels the odd Taylor terms, and the gradient chain rule gives the Hessian action in the first-order expansion."
+        ],
+        "limitations": [
+          "The estimate is pointwise in positive time. It asserts local first-order consistency of the normalized residual under the stated regularity."
+        ],
+        "nonvacuity": "The zero curve and quadratic f(z)=‖z‖²/2 satisfy the differentiability and sampling assumptions for the stationary RAG iterates."
+      }
+    },
+    "ext_thm_2": {
+      "source_relation": "original",
+      "lean_sha256": "9612b806a3412114dad82adee887e4c2ae36ad353cf211c5a7c123e7f052758b"
+    },
+    "def_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "623de1b83f3427031519c1c7aef712104747b64bf240525c8f5354895ec0064f",
+      "statement_revision": {
+        "item_id": "def_2",
+        "original_statement_sha256": "f37bac44498a5808cdcb8c1a8b32461bab5441d5c73821f9ec1b73411fd56b5c",
+        "kind": "faithful_clarification",
+        "revised_statement": "In a real Hilbert space, for f : H → ℝ, trajectory y, reference point x⋆, time step h, and index k, put vₖ=h⁻¹(yₖ₊₁−yₖ) and zₖ=(α−1)(yₖ₊₁−x⋆)+h(k+2−α)(vₖ+h∇f(yₖ)). Define Eₖ=h²(k+2−α)(k+1)(f(yₖ)−f(x⋆))+(1/2)‖zₖ‖². Here ∇f is the Hilbert gradient of the same objective f.",
+        "changes": [
+          {
+            "before": "The gradient appears as ∇f in (5.4).",
+            "after": "Use Mathlib’s Hilbert gradient of the objective used in (5.3).",
+            "reason": "The energy and its auxiliary vector must use the same objective."
+          }
+        ],
+        "evidence": [
+          "Section 5, equations (5.3)–(5.4), and the supplied definition of vₖ."
+        ],
+        "limitations": [
+          "The Lean expression is totalized by Mathlib at h=0 or a point where f is not differentiable. The paper uses positive time steps and gradients at differentiability points."
+        ],
+        "nonvacuity": "Any positive step and differentiable quadratic objective on a real Hilbert space give an instance."
+      }
+    },
+    "ext_def_1": {
+      "source_relation": "original",
+      "lean_sha256": "db365a7b418efff6b66a336eb1f685a5c1d0258f5f81b19949231bd04a8248c1"
+    },
+    "ext_thm_5": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "a29103b8c7a4ba3c210405a08ed5bdd3985e339aa79a60e02d02609ff4188d65",
+      "statement_revision": {
+        "item_id": "ext_thm_5",
+        "original_statement_sha256": "230577b94d1dfd46fa629f0ef8a696c8fa4a19d17535323ede8803f925dffc5a",
+        "kind": "corrected_statement",
+        "revised_statement": "There exist positive real parameters μ ≤ L, a differentiable convex function f : ℝ → ℝ that is μ-strongly convex and whose gradient is L-Lipschitz, a global minimizer x⋆, and real sequences x and y satisfying Nesterov recurrence (7.5) for every k ≥ 1 with step 1/L and β = (√L − √μ)/(√L + √μ), such that f(xₖ) − f(x⋆) is not O(βᵏ) and ‖xₖ − xₖ₋₁‖² is not O(βᵏ) as k → ∞.",
+        "changes": [
+          {
+            "before": "The source rate sentence refers to the strongly convex Nesterov method and the minimum value.",
+            "after": "The counterexample binds 0 < μ ≤ L, the differentiable μ-strongly convex objective with L-Lipschitz gradient, the recurrence with the stated step and momentum, and a global minimizer x⋆.",
+            "reason": "These parameters give the rates and recurrence explicit mathematical meanings."
+          },
+          {
+            "before": "Equation (7.6) asserts both O(βᵏ) rates for the strongly convex Nesterov iteration.",
+            "after": "One instance on the real line satisfies the recurrence and curvature assumptions and violates both O(βᵏ) rates.",
+            "reason": "A counterexample preserves the rate base and mathematical hypotheses and refutes the two universal guarantees."
+          }
+        ],
+        "evidence": [
+          "Source attribution: Section 7 equation (7.5) supplies the recurrence and equation (7.6) supplies the two claimed rate bounds. The supplied extraction cites Polyak [48].",
+          "Mathematical deduction: At L = 1 and μ = 81/2500 the method has β = 41/59. Integrating the odd, Lipschitz gradient with secant slopes between μ and 1 gives the example's differentiable μ-strongly convex objective, with minimizer 0.",
+          "Mathematical deduction: The rational orbit lies on the prescribed gradient plateaus and repeats after 25 steps with both state coordinates multiplied by −1/60. At k = 1 + 25n the squared increment is a fixed positive constant times (1/60)^(2n), and (1/60)^2 > (41/59)^25.",
+          "Mathematical deduction: Strong convexity bounds the squared distance to the minimizer by a constant times the objective gap. An objective gap of order βᵏ would then bound the squared increment by the same order, contradicting the orbit."
+        ],
+        "limitations": [
+          "The counterexample addresses the arbitrary two-initial-point recurrence and the differentiability and curvature assumptions stated in the Lean interface.",
+          "The supplied source does not establish whether the cited Polyak result uses additional initialization or regularity conditions. This correction concerns the stated recurrence and rate claim."
+        ],
+        "nonvacuity": "The construction gives a real objective and a complete Nesterov orbit at L = 1 and μ = 81/2500. The exact initial values are distinct and the objective has a global minimizer at 0."
+      }
+    },
+    "rem_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "8d58cdb0dba4eb77ee17005f150204e9d001b931036f95baae982c8853a37160",
+      "statement_revision": {
+        "item_id": "rem_1",
+        "original_statement_sha256": "96a8246b3999fa8f89ce7c7c0e58dd1631029239ed99543d19bbbabcc387d2c6",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ, x : ℝ → H, and α,β : ℝ. The DIN-AVD condition requires at every t>0 that x and its first derivative be differentiable at t, f be Fréchet differentiable on a neighborhood of x(t), and ∇f be Fréchet differentiable at x(t). It requires x″(t)+(α/t)x′(t)+β D(∇f)(x(t))[x′(t)]+(1+β/t)∇f(x(t))=0 at each such t. On a trajectory satisfying this condition, evaluating both NAG and RAG high-resolution ODE residuals at the formal time-step parameter h=β gives (αβ/(2t)−β/t)∇f(x(t)) for every t>0. When β>0 this is evaluation at a positive time step.",
+        "changes": [
+          {
+            "before": "Equation (4.8) writes the classical derivatives and has time denominators.",
+            "after": "Impose the equation at t>0, require the two trajectory derivatives there, and require a classical gradient throughout a neighborhood of x(t) with a Fréchet derivative at x(t).",
+            "reason": "This gives (4.8) its classical Hessian meaning even when the objective lacks global differentiability."
+          },
+          {
+            "before": "Remark 4.2 interprets β as the time step through comparison with equations (3.9) and (4.2).",
+            "after": "Give the exact residual identity for the formal substitution h=β, which is a positive time step when β>0.",
+            "reason": "Substitution gives the same Hessian coefficient and makes the difference of the gradient coefficients explicit."
+          }
+        ],
+        "evidence": [
+          "Remark 4.2, equation (4.8), and the supplied statements of equations (3.9) and (4.2).",
+          "Mathematical deduction: subtracting the (4.8) residual at h=β leaves precisely the difference of the gradient coefficients."
+        ],
+        "limitations": [
+          "The comparison is an identity of residuals. The IGAHD attribution and the transition to gradient convergence give no additional equation or gradient-rate assertion in this remark."
+        ],
+        "nonvacuity": "A constant objective and a constant trajectory in any real Hilbert space satisfy the classical derivative conditions and the positive-time equation for arbitrary α and β."
+      }
+    },
+    "ext_thm_1": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "772264dbfb830913634479309ee01613981fd1c1da16d03a416d2478994a1f8a",
+      "statement_revision": {
+        "item_id": "ext_thm_1",
+        "original_statement_sha256": "1b48eae5f384a3da5014e942b8505f0757f6937ddcbd079f724ed741d2e29e7d",
+        "kind": "corrected_statement",
+        "revised_statement": "Let f be a differentiable convex real-valued function on a real Hilbert space with L-Lipschitz gradient for L>0, and let x⋆ be any minimizer. Take α≥3 and 0<s≤1/L. Suppose that for every integer k≥1, yₖ=xₖ+(1−α/k)(xₖ−xₖ₋₁) and xₖ₊₁=yₖ−s∇f(yₖ). For k≥1 set tₖ=(k−1)/(α−1) and Eₖ=tₖ²(f(xₖ)−f(x⋆))+(1/(2s))‖xₖ₋₁−x⋆+tₖ(xₖ−xₖ₋₁)‖². Then Eₖ₊₁≤Eₖ for k≥1 with k≥α−1. As k→∞ the objective gap is O(k⁻²) and the iterate increment norm is O(k⁻¹). For α>3, both rates improve to little-o at the respective scales and the iterates converge weakly to some minimizer of f.",
+        "changes": [
+          {
+            "before": "Eₖ is nonincreasing for every k≥1.",
+            "after": "Eₖ₊₁≤Eₖ for k≥1 with k≥α−1.",
+            "reason": "Initial monotonicity fails under the stated recurrence. The tail proof uses a convex combination once tₖ₊₁≥1."
+          },
+          {
+            "before": "The weak limit equals the minimizer x⋆ chosen for the energy.",
+            "after": "The weak limit is some minimizer. The minimizer x⋆ in the energy remains arbitrary.",
+            "reason": "A constant objective permits choosing the reference minimizer independently of the constant orbit."
+          },
+          {
+            "before": "The Lipschitz bound L occurs in the denominator of the step bound, and the underlying field is implicit in the excerpt.",
+            "after": "Use L>0 and a real Hilbert space.",
+            "reason": "A positive Lipschitz bound permits the stated reciprocal and can be chosen even for a constant gradient. The real Hilbert-space convention matches the supplied weak convergence interface."
+          }
+        ],
+        "evidence": [
+          "Mathematical deduction from algo_1 and the supplied energy: f(u)=u²/2 on ℝ, α=3, L=1, s=1/2, x₀=0 and x₁=1 give y₁=−1, x₂=−1/2, E₁=0 and E₂=3/32.",
+          "Mathematical deduction: with f=0 on ℝ and x₀=x₁=0, every iterate is zero, and x⋆=1 is a minimizer.",
+          "The supplied ext_def_3 interface describes weak convergence on a real Hilbert space."
+        ],
+        "limitations": [
+          "The energy inequality is guaranteed for k≥1 with k≥α−1. The weak limit can depend on the orbit. The formalization uses real Hilbert spaces."
+        ],
+        "nonvacuity": "For f(u)=u²/2 on ℝ, L=1, any 0<s≤1 and α≥3, arbitrary initial iterates determine a NAG orbit and x⋆=0 is a minimizer."
+      }
+    },
+    "thm_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "fac83bcceb05e73d361faeffd8d0d7f9c57923ee81c9691e8b1272bfa647172e",
+      "statement_revision": {
+        "item_id": "thm_5",
+        "original_statement_sha256": "8efcb61cedc2341956446139f2be15cce4afa83b7fead508c971220e085f91df",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be convex and differentiable with L-Lipschitz gradient for L>0, and x⋆ be a global minimizer. For α≥3, s>0 and sL<1, let y,w satisfy RAG for f with step s. Set h=√s, vₖ=(yₖ₊₁−yₖ)/h, zₖ=(α−1)(yₖ₊₁−x⋆)+h(k+2−α)(vₖ+h∇f(yₖ)) and Eₖ=h²(k+2−α)(k+1)(f(yₖ)−f(x⋆))+(1/2)‖zₖ‖². Then Eₖ₊₁≤Eₖ for k≥2α−3, ∑ₖ k²‖∇f(yₖ)‖² converges and, if α>3, ∑ₖ k(f(yₖ)−f(x⋆)) converges.",
+        "changes": [
+          {
+            "before": "The theorem refers to the RAG step and x⋆ through the algorithm and energy equations.",
+            "after": "State s>0, L>0 and explicitly bind x⋆ as a global minimizer, using the same objective for the energy and recurrence.",
+            "reason": "The supplied proof uses h≠0 and 1/L and compares objective values against a global minimizer. The represented derivative is the gradient, and its Lipschitz assumption supplies continuity."
+          }
+        ],
+        "evidence": [
+          "Theorem 5.1, equations (5.2)–(5.4), and the supporting-plane estimates in the supplied proof.",
+          "The sharper supporting-plane estimate at x⋆ uses ∇f(x⋆)=0. The resulting nonnegative squared-gradient contribution restores the printed monotonicity threshold."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ, f(u)=Lu²/2, L>0, x⋆=0, and the zero orbit satisfy the hypotheses for any 0<s<1/L and α≥3."
+      }
+    },
+    "algo_4": {
+      "source_relation": "original",
+      "lean_sha256": "8f67f883f568305639cb46378a706cd39d8fa6e80573e07f0c5f20a5f613432d"
+    },
+    "def_4": {
+      "source_relation": "original",
+      "lean_sha256": "adcae148c75881974dd5d03c9aad2446b9f36e7a1191071501a0e9df888eaa53"
+    },
+    "algo_6": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "1dd3bbd9b39d25af4f47ec96e3d2366bf968be8f2f9d5ff7d9bd1cd02d68fe0f",
+      "statement_revision": {
+        "item_id": "algo_6",
+        "original_statement_sha256": "f54bf8d9bd62ee03d9ee33269a630da603bdee9be600eb55b1ea1ef0cf32667e",
+        "kind": "faithful_clarification",
+        "revised_statement": "In a real Hilbert space, let f : H → ℝ be μ-strongly convex, with its extended-real coercion proper, lower semicontinuous and convex, and let λ=s/(1+√(μs)) be positive. The inertial proximal recurrence (7.4) requires, for every integer k ≥ 1, yₖ=xₖ+[(1−√(μs))/(1+√(μs))](xₖ−xₖ₋₁) and xₖ₊₁ to minimize z ↦ f(z)+‖z−yₖ‖²/(2λ). Here μ > 0 and z ↦ f(z)−(μ/2)‖z‖² is convex.",
+        "changes": [
+          {
+            "before": "Equation (7.4) uses the modulus μ of the strongly convex objective.",
+            "after": "Explicitly require the supplied strong convexity predicate for μ and the identical objective f used in the proximal update.",
+            "reason": "The supplied semantic review identifies the implicit role of μ as a positive strong convexity modulus."
+          },
+          {
+            "before": "The recurrence uses an indexed proximal map and a predecessor iterate.",
+            "after": "Use the supplied proximal-operator definition with its objective and step hypotheses, and impose the recurrence at natural indices k ≥ 1.",
+            "reason": "These are the domain conditions of the proximal map and the predecessor index."
+          }
+        ],
+        "evidence": [
+          "Equation (7.4) and supplied semantic review for algo_6.",
+          "The supplied ext_def_1 and ext_def_2 give the proximal objective and the shifted-convexity condition."
+        ],
+        "limitations": [],
+        "nonvacuity": "For μ,s>0, the objective f(z)=(μ/2)‖z‖² and the constant zero iterates satisfy the recurrence."
+      }
+    },
+    "thm_8": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "f4e12d7ea69d4d1dcd593603cac7c672b635a34f97cec0c403ce69af0951a18f",
+      "statement_revision": {
+        "item_id": "thm_8",
+        "original_statement_sha256": "371d57bf69569f9fd503a6c844038879af828e7fffaad0f7a1d52d624448fdf0",
+        "kind": "corrected_statement",
+        "revised_statement": "There exist positive real parameters μ ≤ L, a continuously differentiable convex function f : ℝ → ℝ that is μ-strongly convex and whose gradient is L-Lipschitz, a global minimizer x⋆, and real sequences y,w satisfying Ravine recurrence (7.7) for every k ≥ 1 with step 1/L and β = (√L − √μ)/(√L + √μ), such that f(yₖ) − f(x⋆) is not O(βᵏ) as k → ∞.",
+        "changes": [
+          {
+            "before": "Every trajectory of (7.7) has objective gap O(βᵏ).",
+            "after": "There exists a trajectory of (7.7) on ℝ whose objective gap fails to be O(βᵏ).",
+            "reason": "The supplied Nesterov counterexample transfers to the Ravine variables by gradient-step descent. The universal objective rate is false."
+          }
+        ],
+        "evidence": [
+          "Theorem 7.2, recurrence (7.7), and the supplied corrected statement and Lean theorem for ext_thm_5.",
+          "Mathematical deduction: the Nesterov extrapolates satisfy (7.7) with wₖ = xₖ₊₁. At step 1/L, convex support at xₖ₊₁ and gradient Lipschitz continuity give f(xₖ₊₁) ≤ f(yₖ). An eventual geometric bound for the Ravine gap would bound the Nesterov gap after shifting the index. When β = 0 the same argument transfers eventual zero."
+        ],
+        "limitations": [
+          "The corrected result is a counterexample to the asserted universal rate. It gives no replacement universal convergence rate."
+        ],
+        "nonvacuity": "The imported Nesterov counterexample supplies real data with μ=81/2500 and L=1, and its extrapolated sequence supplies the Ravine trajectory."
+      }
+    },
+    "thm_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "50e435ca4796a5f0518ef2d5e58e2df8aec8a79e4353deb92efa85098e1a7d22",
+      "statement_revision": {
+        "item_id": "thm_2",
+        "original_statement_sha256": "7609a23cb6b24187fb8fae7fd455573b7df0c97d59b27f29a6224082b9540b49",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let f : H → ℝ be convex and differentiable everywhere, with L-Lipschitz gradient for L > 0. Suppose S = argmin f is nonempty, α ≥ 3, and 0 < s with sL ≤ 1. Let y and w follow the RAG recurrence, with w₀ = y₀ − s∇f(y₀) at initialization. Then f(yₖ) − min f = O(k⁻²). If α > 3, the same objective gap is o(k⁻²), and there are a NAG trajectory x associated to y by xₖ₊₁ = yₖ − s∇f(yₖ) for all k ≥ 0 and a point x∞ ∈ S such that y and x both converge weakly to x∞.",
+        "changes": [
+          {
+            "before": "The paper refers to RAG and defines the associated NAG trajectory by the gradient step at all indices. The Lean RAG predicate carries the recurrences from k = 1.",
+            "after": "State the RAG gradient step at index zero explicitly as w₀ = y₀ − s∇f(y₀). Obtain the associated NAG sequence by Theorem 2.2, including its all-indices gradient step.",
+            "reason": "The RAG momentum update at k = 1 uses w₀. This equality supplies the initialization required by the all-indices association in the paper and by the formalized Theorem 2.2."
+          },
+          {
+            "before": "The paper says f is C¹ with L-Lipschitz gradient, assumes a nonempty minimizer set, and refers to the NAG and RAG parameters and common weak limit.",
+            "after": "Bind a gradient with the specified Fréchet derivative and Lipschitz bound, a reference minimizer to evaluate min f, positive L and s with sL ≤ 1, and an existential common weak limit in S.",
+            "reason": "The Lipschitz derivative is continuous, and differentiability with a Lipschitz gradient encodes the stated C¹ assumption. The positive step and Lipschitz bound are the parameter convention of Theorem 2.1 invoked in the proof. Any minimizer gives the minimum value, and the weak limit can be a different minimizer."
+          }
+        ],
+        "evidence": [
+          "Theorem 2.3 invokes Theorem 2.2 and explicitly identifies the trajectories by xₖ₊₁ = yₖ − s∇f(yₖ) in (2.1).",
+          "The first equation of the RAG recurrence identifies wₖ with the same gradient step. The declared Lean RAG interface starts at k = 1, and the declared reverse implication in Theorem 2.2 supplies the necessary index-zero condition separately.",
+          "Theorem 2.1 gives the two objective and velocity rates and weak convergence to a minimizer for α > 3. The proof transfers these rates and the limit to the RAG trajectory."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ take f(u) = u²/2, L = 1, any 0 < s ≤ 1, and α ≥ 3. Pick y₀ and y₁, set w₀ = (1 − s)y₀, and define the remaining terms by the RAG recurrence."
+      }
+    },
+    "rem_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "a6674a1750e5be70ff53702322fe9c3b0a5b8dc3267d484e8b47e58c666a264e",
+      "statement_revision": {
+        "item_id": "rem_2",
+        "original_statement_sha256": "795ddbd91f2e8f9af87d82275b1a7dd192e6757ae847f3ecd94c099f2b678849",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and f : H → ℝ a differentiable convex function with L-Lipschitz gradient for L > 0 and a global minimizer x⋆. Let α ≥ 3, s > 0, sL < 1, and let y,w satisfy RAG for f, α and s. Then there are real C > 0 and K ≥ 0 such that for each natural k ≥ K with k ≥ 1 there is an index 1 ≤ i ≤ k with ‖∇f(yᵢ)‖² ≤ C/k³. Equivalently, the finite minimum of these gradient norm squares is O(k⁻³).",
+        "changes": [
+          {
+            "before": "The RAG setting is implicit in the reference to the preceding result.",
+            "after": "Theorem 5.1's objective, differentiability, gradient Lipschitz condition, minimizer, parameters and RAG recurrence are explicit. Weighted summability is obtained from Theorem 5.1 in the proof.",
+            "reason": "The semantic review identifies the remark as a conclusion about the actual RAG trajectory."
+          },
+          {
+            "before": "The estimate is written using the minimum and big-O notation.",
+            "after": "The eventual estimate uses an index in the nonempty finite interval [1,k].",
+            "reason": "A witness with the stated bound exists exactly when the finite minimum satisfies that bound."
+          }
+        ],
+        "evidence": [
+          "Remark 5.1 and the supplied Theorem 5.1 statement.",
+          "Mathematical deduction: the weighted sum over the upper half of [1,k] bounds its minimum gradient norm squared times a quantity of order k³."
+        ],
+        "limitations": [],
+        "nonvacuity": "For f(x)=‖x‖²/2 on ℝ, take L=1, α=3, s=1/2 and the constant trajectory at the minimizer 0."
+      }
+    },
+    "thm_6": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "b0c2a40bd6c1aa260230df83e437c1e51883da74a4c876020c3f6000b441d409",
+      "statement_revision": {
+        "item_id": "thm_6",
+        "original_statement_sha256": "45c82d1006b198ae4f83e8d41f590f19269a194467aef7ad80ee5c25f9ebbcc4",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and f : H → ℝ be convex and continuously differentiable with L-Lipschitz gradient for L > 0. Let x⋆ minimize f on H. For α ≥ 3, s > 0, and sL < 1, let x,y satisfy NAG for the objective f at step s. Then the series ∑ₖ k²‖∇f(xₖ)‖² converges, and if α > 3 then the series ∑ₖ k(f(xₖ) − f(x⋆)) converges.",
+        "changes": [
+          {
+            "before": "The statement refers to an iterate generated by NAG and uses x⋆ without declaring it.",
+            "after": "The NAG predicate is applied to f and the associated trajectories x,y. The proof equates the derivative-representing gradient with the gradient of f used in NAG. The minimizer, positive step and positive Lipschitz bound are explicit.",
+            "reason": "This spells out the NAG update and the common setting of Theorems 5.1 and 5.2."
+          }
+        ],
+        "evidence": [
+          "Theorem 5.2 and its supplied proof, Theorem 2.2, the NAG display, and the supplied statement of Theorem 5.1.",
+          "Mathematical deduction: existence of the Fréchet derivative represented by the Lipschitz gradient gives continuous differentiability."
+        ],
+        "limitations": [],
+        "nonvacuity": "For f(x)=x²/2 on ℝ, take L=1, s=1/2, x⋆=0, α=4 and xₖ=yₖ=0 for all k."
+      }
+    },
+    "ext_thm_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "cf04a9fde3a48da9e1fa66c5c1ecb4de27e1c7ac6b41da5b18dda24e210af67b",
+      "statement_revision": {
+        "item_id": "ext_thm_4",
+        "original_statement_sha256": "ee51c1071edbf7e3c89b80eb762ddcaa89755257ccf2ca777b44148da21727bf",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let θ=f+g satisfy Assumption (H), with L ≥ 0 the Lipschitz bound of ∇f. Fix x⋆ minimizing θ and α ≥ 3. Let x,y satisfy generalized FISTA (6.2) for all integer indices k ≥ 1 at a step s > 0 with sL ≤ 1. Then θ(xₖ)−θ(x⋆)=O(k⁻²). If α > 3, then θ(xₖ)−θ(x⋆)=o(k⁻²), ‖xₖ−xₖ₋₁‖=o(k⁻¹), and xₖ converges weakly to a minimizer of θ.",
+        "changes": [
+          {
+            "before": "The statement references Assumption (H), (6.2), and the minimum objective value.",
+            "after": "The Lean statement uses the declared composite objective and recurrence and chooses a minimizer x⋆ supplied by (H). It explicitly requires the positive step used in the proximal update and allows L=0.",
+            "reason": "The source imposes sL ≤ 1. Assumption (H) permits a nonnegative Lipschitz bound."
+          },
+          {
+            "before": "The O(k⁻²) estimate is stated for α=3.",
+            "after": "The O(k⁻²) estimate is stated for α≥3, and the stronger o(k⁻²) estimate remains conditional on α>3.",
+            "reason": "The strict-rate case already implies the big-O bound."
+          },
+          {
+            "before": "The objective gaps are written in real asymptotic notation.",
+            "after": "The two gap bounds use equivalent eventual comparisons θ(xₖ)≤θ(x⋆)+C/k² and θ(xₖ)≤θ(x⋆)+ε/k² for every ε>0, with the real bounds embedded in the extended reals.",
+            "reason": "The objective is extended-real valued and its minimum is finite. A proximal step gives finite objective values on the tail, and the minimizer guarantees nonnegative gaps."
+          }
+        ],
+        "evidence": [
+          "The supplied Section 6 citation statement, Assumption (H), and recurrence (6.2).",
+          "Mathematical deduction: nonnegative objective gaps make the one-sided eventual comparisons equivalent to the displayed asymptotic rates."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ take f(x)=x²/2, g=0, L=1, any 0<s≤1, and the constant sequences at x⋆=0."
+      }
+    },
+    "algo_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "626ff8959cf47ae881405b410027bea9ffd7143fcc31d9e280dd0c629f41929a",
+      "statement_revision": {
+        "item_id": "algo_5",
+        "original_statement_sha256": "7e02719a7f9dbda468a150d8b4e80f264e1ea415dae4b564031fbc08718278b8",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space with composite data A satisfying Assumption (H), α ∈ ℝ and s > 0. For y,w : ℕ → H, the RAPG recurrence holds when there exists a proximal selection P defined on H such that P(u) minimizes g(z) + ‖z−u‖²/(2s) over z in H for every u, and for every k ≥ 1, wₖ = yₖ − s Tₛ(yₖ) and yₖ₊₁ = wₖ + (1 − α/(k+1))(wₖ − wₖ₋₁), where Tₛ(y)=s⁻¹(y−P(y−s∇f(y))).",
+        "changes": [
+          {
+            "before": "Tₛ is referenced by name in the first recurrence.",
+            "after": "The definition uses the residual from (6.3), with its proximal selection tied to the argmin for the same penalty and step.",
+            "reason": "The semantic review requires the actual composite forward-backward update."
+          },
+          {
+            "before": "The display leaves ambient assumptions and the initial recurrence index implicit.",
+            "after": "The definition uses the Section 6 composite setting, a positive step and integer indices k ≥ 1.",
+            "reason": "The proximal update uses s > 0 and the recurrence requires the preceding iterate wₖ₋₁."
+          }
+        ],
+        "evidence": [
+          "RAPG display, Assumption (H), equation (6.3), and the supplied proximal-operator definition.",
+          "Mathematical deduction: proper lower semicontinuous convex g and a positive quadratic proximal penalty on a real Hilbert space give a unique proximal minimizer for each input."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ take f(x)=x²/2, g=0, L=1, any s > 0 and the zero trajectory. The proximal selection is the identity."
+      }
+    },
+    "thm_7": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "2f725db238a4b3644441cfdcc1762cf7947e88d738cbde202ecd1f9b43756890",
+      "statement_revision": {
+        "item_id": "thm_7",
+        "original_statement_sha256": "eaa6f6179de5dba0c4f22ec74e98e448782e435e4085e6938bb72c5c36b080d8",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let θ = f + g satisfy Assumption (H), with L the Lipschitz bound for ∇f. Choose a minimizer x⋆ of θ, α ≥ 3, and s > 0 with 0 < sL ≤ 1. Let P be a proximal selection of s g defined on H and let Tₛ(y) = (y − P(y − s∇f(y)))/s. Suppose the sequences y,w indexed by ℕ satisfy the RAPG recurrence for every k ≥ 1. Then θ(wₖ) − θ(x⋆) = O(k⁻²) and ‖Tₛ(yₖ)‖ = O(k⁻¹). If α > 3, then θ(wₖ) − θ(x⋆) = o(k⁻²), ‖Tₛ(yₖ)‖ = o(k⁻¹), and yₖ and wₖ converge weakly to a common minimizer of θ.",
+        "changes": [
+          {
+            "before": "Theorem 6.1 refers to sequences generated by RAPG and to the residual Tₛ.",
+            "after": "Use the declared IsRAPG predicate with its proximal selection and recurrence for k ≥ 1. The residual used in the conclusions is the declared forwardBackwardResidual for an arbitrary proximal selection. The initialization hypothesis y₁ = w₀ in the saved Lean statement is removed.",
+            "reason": "The RAPG recurrence supplies the necessary tail relations. For α ≥ 3 the first FISTA extrapolation equation determines a valid x₀ for any y₁ and w₀, and the proximal minimizer at the forward point is unique."
+          },
+          {
+            "before": "The statement uses min θ and assumes sL ∈ (0,1].",
+            "after": "Use a witness x⋆ minimizing θ and write θ(x⋆) for min θ. Positivity of s is explicit for the proximal API.",
+            "reason": "Assumption (H) gives a minimizer and L ≥ 0. The positive product sL implies s > 0."
+          },
+          {
+            "before": "The objective-gap rates are written using extended-real subtraction.",
+            "after": "Represent each rate by an eventual upper inequality θ(wₖ) ≤ θ(x⋆) + C/k², with an arbitrary positive ε in place of C for little-o.",
+            "reason": "Minimality supplies the lower bound and θ(x⋆) is finite. An eventual upper bound makes θ(wₖ) finite on the same tail, so these inequalities encode the stated gap rates."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 6.1 extraction and proof, equations (6.5)–(6.8).",
+          "Declared algo_5 (RAPG), algo_4 (FISTA equation (6.2)), and def_4 (residual equation (6.3)).",
+          "Mathematical deduction: choose xₖ₊₁ = wₖ and x₀ = w₀ − (1−α)⁻¹(y₁−w₀). The first FISTA momentum equation holds because 1−α is nonzero, and the remaining equations follow from RAPG.",
+          "Mathematical deduction: applying the strong proximal comparison in both directions bounds the squared distance between two proximal minimizers by zero."
+        ],
+        "limitations": [
+          "The recurrence is expressed on indices k ≥ 1 as in the declared algorithm. The rates and weak limits are asymptotic."
+        ],
+        "nonvacuity": "For H = ℝ, f(x) = x²/2, g = 0, L = 1, and s = 1, the constant zero sequences satisfy the hypotheses for every α ≥ 3."
+      }
+    },
+    "rem_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "fea37a92310d6854e4d8430cc1f9aa954a3c27d3c0fbb5fd956af1b37eb20db7",
+      "statement_revision": {
+        "item_id": "rem_3",
+        "original_statement_sha256": "7841b02f26be9d247bcdf3d5d997a695fd136d8a19315190de2d23dfa52c44ff",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and let θ = f + g satisfy Assumption (H), with L the Lipschitz bound of ∇f and x⋆ a global minimizer of θ. Let V be a closed affine subspace (including the case of a closed linear subspace) and let g = ι_V, taking the values 0 on V and +∞ off V. Suppose α ≥ 3, s > 0, and 0 < sL ≤ 1. Let y,w be sequences indexed by ℕ, with y₀,w₀ ∈ V, satisfying the RAPG proximal step wₖ = prox_{s g}(yₖ − s∇f(yₖ)) and the extrapolation yₖ₊₁ = wₖ + (1 − α/(k+1))(wₖ − wₖ₋₁) for every k ≥ 1. Then wₖ ∈ V for every k, and yₖ ∈ V for every k ≥ 2. If y₁ ∈ V, then yₖ ∈ V for every k. For every k ≥ 1 with yₖ ∈ V, θ(yₖ) ≤ θ(wₖ) + ‖yₖ − wₖ‖²/s. As k tends to infinity, both ‖yₖ − wₖ‖² and θ(yₖ) − θ(x⋆) are O(k⁻²). If α > 3, both are o(k⁻²). The objective gap is taken on the finite feasible tail, so its real-valued representative may be used in the asymptotic assertions.",
+        "changes": [
+          {
+            "before": "Remark 6.1 states that feasibility propagates from y₀,w₀ at every index and gives the proximal comparison at the iterates.",
+            "after": "For the stated RAPG recurrence starting at k ≥ 1, wₖ is feasible at every index, and yₖ is feasible at k = 0 and k ≥ 2. All-index feasibility follows if y₁ is feasible. The comparison holds from k = 1 whenever yₖ is feasible.",
+            "reason": "The recurrence first determines y₂ by extrapolation and first performs a proximal update for w₁. It leaves y₁ and the relation between y₀ and w₀ unspecified. The estimates at infinity use only k ≥ 2."
+          },
+          {
+            "before": "Remark 6.1 references the convergence hypotheses and rates of Theorem 6.1 and gives the normal-cone comparison in prose. The old Lean interface supplied the comparison, feasibility and rates as premises.",
+            "after": "The statement explicitly uses Assumption (H), α ≥ 3, 0 < sL ≤ 1, an attained minimum, the indicator of V, and the declared RAPG recurrence. It derives the comparison and the squared-distance and objective-gap rates.",
+            "reason": "These standing hypotheses are the ones used to invoke Theorem 6.1. Proximal optimality and convexity supply the comparison."
+          },
+          {
+            "before": "The source writes V⊥ for the normal space of V and includes a factor 1/s before the pairing with pₖ − qₖ after substitution.",
+            "after": "For an affine V the normal space is the orthogonal complement of its direction subspace. The stated comparison uses the final bound after the normal pairing vanishes.",
+            "reason": "Substitution gives a pairing with pₖ − qₖ with coefficient one. The pairing is zero because wₖ − yₖ lies in the direction subspace of V."
+          },
+          {
+            "before": "The source also discusses the possible infeasibility of extrapolated iterates for a general extended-real penalty and for iteration (6.2).",
+            "after": "The formal theorem states the closed affine subspace rate transfer for RAPG.",
+            "reason": "The assigned item identifies the closed-subspace refinement as its formal claim. The general-domain discussion explains the choice of penalty in that claim."
+          }
+        ],
+        "evidence": [
+          "Remark 6.1, supplied item statement, identifies the indicator penalty, the normal-cone calculation and the two squared-distance rates.",
+          "Theorem 6.1, supplied dependency statement and rapg_convergence in thm_7.lean, gives the objective-gap rates for w and the residual rates for y under the standing hypotheses.",
+          "IsRAPG in algo_5.lean quantifies both updates over k ≥ 1. Mathematical deduction: wₖ belongs to V by comparing the proximal objective with its finite value at w₀, and yₖ for k ≥ 2 is an affine combination of feasible points.",
+          "Mathematical deduction: differentiating the squared distance along each direction through the proximal point gives orthogonality. The convex tangent inequality then gives θ(yₖ) ≤ θ(wₖ) + ‖yₖ − wₖ‖²/s.",
+          "Mathematical deduction: yₖ − wₖ = s Tₛ(yₖ) for k ≥ 1, so squaring the residual estimates of Theorem 6.1 gives both squared-distance estimates."
+        ],
+        "limitations": [
+          "The pointwise bound applies at indices governed by the proximal update. Feasibility of y₁ requires feasible initialization at that index under the declared recurrence.",
+          "The formal claim covers indicator penalties of closed affine subspaces and the RAPG recurrence. The general-domain and iteration (6.2) discussion is contextual."
+        ],
+        "nonvacuity": "For example, take H = ℝ², V = ℝ × {0}, f(z) = ‖z‖²/2, g = ι_V, L = s = 1, and x⋆ = 0. Each proximal update for k ≥ 1 gives wₖ = 0, and the extrapolation can start from any feasible w₀ and y₁, with any feasible y₀ and any α ≥ 3."
+      }
+    }
+  }
+}

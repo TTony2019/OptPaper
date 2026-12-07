@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Chbani_Riahi_Fast_proximal_methods_via_time_scaling_of_damped_inertial_dynamics_2019_correction",
+  "completion_status": "partial_done",
+  "verification": {
+    "pipeline_completed_at": "2026-11-24T17:34:54.580342+00:00",
+    "run_id": "output3-1124-24f462ff",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 29,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_final_semantic_reviews": "passed",
+    "all_transitive_axiom_audits": "passed",
+    "lean_hash_line_endings": "LF"
+  },
+  "scope_note": "The listed Lean items passed the paper build, semantic review and transitive axiom audit. The item records document the scope of corrected and restricted statements.",
+  "unresolved_external_items": [],
+  "revised_statement_items": [
+    "thm_1",
+    "lem_2",
+    "algo_1",
+    "algo_3",
+    "ext_def_3",
+    "rem_1",
+    "thm_5",
+    "ext_def_5",
+    "thm_6",
+    "prop_3",
+    "rem_2",
+    "thm_7",
+    "thm_8"
+  ],
+  "items": {
+    "lem_1": {
+      "source_relation": "original",
+      "lean_sha256": "1ef447982ff425653b54ad054ed190c543518ab695f74473e12b870a39a8b89d"
+    },
+    "lem_2": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "08b6bb3d8a28561678687cb8acf1d68acc350cb69a305901ad72beeca990d523",
+      "statement_revision": {
+        "item_id": "lem_2",
+        "original_statement_sha256": "d6f0db21fa4e238196d440f578498e078066be0275a7549a04e36aafe0ad61be",
+        "kind": "corrected_statement",
+        "revised_statement": "Let α > 1 and θ ∈ ℝ. Let (aₖ) and (ωₖ) be sequences of nonnegative real numbers indexed by ℕ. At each k ∈ ℕ with k + α − θ ≠ 0, assume aₖ₊₁ ≤ ((k − θ)/(k + α − θ)) aₖ + ωₖ. If ∑ₖ₌₀^∞ k ωₖ < ∞, then ∑ₖ₌₀^∞ aₖ < ∞.",
+        "changes": [
+          {
+            "before": "Lemma A.3 gives the quotient defining αₖ and imposes (A.4) for every k ≥ 0 without specifying how to handle a zero denominator.",
+            "after": "Require (A.4) at every natural index k for which k + α − θ ≠ 0.",
+            "reason": "For θ = α + k the quotient in (A.4) has denominator zero. The proof only needs the inequalities on a tail with positive denominators."
+          }
+        ],
+        "evidence": [
+          "Lemma A.3, equation (A.4), gives numerator k − θ and denominator k + α − θ. The supplied final semantic feedback identifies the undefined quotient at θ = α + k.",
+          "Mathematical deduction. Choose a natural M > θ. For every k ≥ M, k + α − θ > 0, so multiplication by the denominator and telescoping apply to the tail. Adding the finite prefix preserves summability."
+        ],
+        "limitations": [
+          "The correction leaves the recurrence unspecified at any index with zero denominator. The source does not give a convention for that index."
+        ],
+        "nonvacuity": "For every α > 1 and every real θ, the zero sequences a and ω satisfy the hypotheses. The choice aₖ = ωₖ = 2⁻ᵏ with α = 2 and θ = 0 gives an example with positive terms and a summable weighted error."
+      }
+    },
+    "ext_lem_1": {
+      "source_relation": "original",
+      "lean_sha256": "4a155782f03ecc8ad99d7525d352b22b0d70345b8abf8e8f89c46cfc03d8ba55"
+    },
+    "def_1": {
+      "source_relation": "original",
+      "lean_sha256": "236c6cff664faa0a6fc10ae95f1dc941ac6abd1ec097c23dde38e14eec833867"
+    },
+    "ext_def_1": {
+      "source_relation": "original",
+      "lean_sha256": "db8c64ff05639ffe888d508c85dc20ab96573437b5f5a1cb85b4d95f6f4bb780"
+    },
+    "ext_def_2": {
+      "source_relation": "original",
+      "lean_sha256": "1daba648e26a54cea75eee8d8cf17408ddf31b915ff00f813d1b01889b85cb1f"
+    },
+    "ext_def_4": {
+      "source_relation": "original",
+      "lean_sha256": "d535696a42a795a165e8ef7d676ca45dd7d094e88fa325432f5deae591eb30ce"
+    },
+    "thm_1": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "152f67910a6cb8c5a70da92e53c30a195910063e649ef974c73f9fca297552f9",
+      "statement_revision": {
+        "item_id": "thm_1",
+        "original_statement_sha256": "252b50f1cb1a2f73920abd62111fc2854be73a40d88886d625c258e36a422843",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space. Let Φ : H → ℝ be convex and continuously differentiable, with a nonempty minimizer set and gradient Lipschitz on every bounded subset. Let α ≥ 3 and t₀ > 0, and let β : [t₀, ∞) → (0, ∞) be continuously differentiable on its domain and satisfy β′(t) ≤ (α − 3)β(t)/t for all t ≥ t₀, using the right derivative at t₀. For each x₀ and v₀ in H there exists a unique twice continuously differentiable x : [t₀, ∞) → H solving x″(t) = −(α/t)x′(t) − β(t)∇Φ(x(t)) with x(t₀) = x₀ and x′(t₀) = v₀. Derivatives of x at t₀ are taken on the half-line. The solution has bounded range and Φ(x(t)) − min_H Φ = O(1/(t²β(t))) as t → ∞.",
+        "changes": [
+          {
+            "before": "The extracted theorem statement gives differentiability, bounded-set gradient Lipschitz continuity, and attainment of the minimum without stating convexity.",
+            "after": "State that Φ is convex on H.",
+            "reason": "The supplied proof explicitly invokes the supporting inequality for a differentiable convex function to bound the derivative of the Lyapunov energy."
+          },
+          {
+            "before": "The displayed derivative condition is stated for t ≥ t₀ on the half-line.",
+            "after": "Use the derivative within [t₀, ∞), including the right derivative at t₀.",
+            "reason": "This gives the derivative of the supplied function on its domain and makes the condition independent of values of an extension before t₀."
+          },
+          {
+            "before": "The text states uniqueness and then gives boundedness and a rate for the resulting trajectory.",
+            "after": "State uniqueness among all twice continuously differentiable solutions with the prescribed Cauchy data, and assert boundedness and the rate for the unique solution.",
+            "reason": "This expresses the scope of the source uniqueness assertion directly."
+          }
+        ],
+        "evidence": [
+          "The assigned Theorem A.1 gives the Cauchy data, the coefficient inequality, boundedness, and the rate in (A.1).",
+          "The assigned proof identifies the equation through (A.2), defines the Lyapunov energy in (A.3), and explicitly uses Φ(x) − Φ(z) ≤ ⟨∇Φ(x), x − z⟩ citing convexity.",
+          "The coefficient and trajectory in the assigned statement have domain [t₀, ∞)."
+        ],
+        "limitations": [
+          "The corrected statement requires convexity explicitly. It makes no claim for merely differentiable nonconvex potentials satisfying the other assumptions."
+        ],
+        "nonvacuity": "On a real Hilbert space one can take Φ(x) = ‖x‖², α = 3, t₀ = 1, and β(t) = 1. The gradient is globally Lipschitz, the minimum is attained at zero, and the coefficient inequality holds."
+      }
+    },
+    "algo_1": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "cd499138821642a949ae5a08cc7e0353c7634ce788296f8b0ab1c1ff8b622adb",
+      "statement_revision": {
+        "item_id": "algo_1",
+        "original_statement_sha256": "b4089c98746da309fcaf38eaa0e405280599f6d2afa7f7c2c5409b5278b1207a",
+        "kind": "generalized_variant",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex function. Given initial iterates x₀ and x₁, a sequence x is an inertial proximal trajectory if, for each natural number k ≥ 1, αₖ > 0, λₖ > 0, and xₖ₊₁ is a proximal point at step size λₖ and input yₖ = xₖ + αₖ(xₖ − xₖ₋₁). This means xₖ₊₁ attains the minimum of ξ ↦ Φ(ξ) + ‖yₖ − ξ‖²/(2λₖ), equivalently (yₖ − xₖ₊₁)/λₖ lies in ∂Φ(xₖ₊₁).",
+        "changes": [
+          {
+            "before": "The displayed recurrence uses xₖ₋₁ and describes the parameter sequences as positive.",
+            "after": "Take x₀ and x₁ as initial iterates and require positive coefficients at every update index k ≥ 1.",
+            "reason": "The predecessor is defined at every applied update. Index zero has no update and its coefficients do not occur."
+          },
+          {
+            "before": "The paper uses the Hilbert space H and refers to the objective through its proximal map.",
+            "after": "Require a complete real inner-product space and a proper convex extended-real objective.",
+            "reason": "Completeness makes the Hilbert-space setting explicit, and the objective hypotheses are the domain of the supplied subdifferential optimality relation."
+          },
+          {
+            "before": "The paper introduces prox_{λΦ} using total-map notation H → H and gives its argmin formula.",
+            "after": "The trajectory relation requires the iterate to attain the proximal minimum at each actual input, expressed by the supplied subdifferential resolvent.",
+            "reason": "This expresses the recurrence at every visited input. Proper convexity alone does not ensure proximal attainment at arbitrary inputs."
+          },
+          {
+            "before": "The accompanying prose announces later convergence results for suitably tuned coefficients.",
+            "after": "The item states the trajectory recurrence.",
+            "reason": "The announcement introduces subsequent results and provides no tuning rule or quantified rate claim for the recurrence item."
+          }
+        ],
+        "evidence": [
+          "The assigned IPA display gives the inertial input, proximal step, and positive parameters.",
+          "The supplied ext_def_2 gives the proximal optimality equivalence for a proper convex objective.",
+          "As noted in the supplied semantic review, the indicator of (0, ∞) on ℝ is proper convex and has no proximal minimizer at zero."
+        ],
+        "limitations": [
+          "The assertion concerns trajectories having attained proximal steps at their visited inputs. Existence of a proximal point at every input is outside this trajectory definition.",
+          "The rate announcement leaves the tuning and convergence conclusions to subsequent results."
+        ],
+        "nonvacuity": "The squared-norm objective and constant zero iterates satisfy the trajectory definition for any positive active coefficients."
+      }
+    },
+    "algo_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "ce6b1b24f9c199ed7a1ce2ef77f86f92f8770862fd35a6aad9b69971d2a1a5c2",
+      "statement_revision": {
+        "item_id": "algo_2",
+        "original_statement_sha256": "1317c459747be8ef663795d921a7fcfba26bf10f07ae296d753bdb1e98f6a136",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex function. A Güler trajectory has initial vectors x₀ and ν₀ and scalar A₀ > 0. At each natural number k ≥ 0, λₖ > 0 and γₖ > 0 satisfy γₖ² + γₖAₖλₖ − Aₖλₖ = 0. With yₖ = (1 − γₖ)xₖ + γₖνₖ, the iterate xₖ₊₁ is a proximal point at input yₖ and step size λₖ, νₖ₊₁ = νₖ + (xₖ₊₁ − yₖ)/γₖ, and Aₖ₊₁ = (1 − γₖ)Aₖ. The proximal point condition is (yₖ − xₖ₊₁)/λₖ ∈ ∂Φ(xₖ₊₁).",
+        "changes": [
+          {
+            "before": "The recurrence uses vectors in the ambient space and starts by initializing ν₀ and A₀.",
+            "after": "Use a complete real inner-product space and natural-number indices. The sequences supply x₀ and ν₀, and A₀ is required positive.",
+            "reason": "Completeness encodes the Hilbert-space setting, and equation (5.2) uses x₀ at the initial step."
+          },
+          {
+            "before": "Equations (5.2)–(5.4) define yₖ separately and use proximal-map notation.",
+            "after": "Substitute the displayed expression for yₖ into both updates and express the proximal step by the supplied resolvent for the same proper convex objective.",
+            "reason": "The inertial point is determined by the trajectory variables, and the resolvent gives the proximal condition at that point."
+          }
+        ],
+        "evidence": [
+          "Equations (5.1)–(5.5) supply the scalar equation, inertial point, and three updates.",
+          "The supplied ext_def_2 identifies the proximal step with the resolvent condition."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take Φ(x) = ‖x‖², all vector iterates zero, A₀ = 1, γₖ = (√5 − 1)/2, and λₖ = 1/Aₖ. The root lies in (0, 1), so Aₖ₊₁ = (1 − γₖ)Aₖ keeps Aₖ positive and the quadratic reduces to γₖ² + γₖ − 1 = 0."
+      }
+    },
+    "ext_def_3": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "76c06f7b9cd035c8f67e1861d59e85ba9991a55c1d92303dcffcae60c96df470",
+      "statement_revision": {
+        "item_id": "ext_def_3",
+        "original_statement_sha256": "418f1dc2debca50833f355eac80623c10e518780c7eba5987cd15453b658cf58",
+        "kind": "generalized_variant",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex function. At a natural-number step k ≥ 1, suppose D = k + α − 1 ≠ 0 and λₖ = kβₖ/D > 0, and put αₖ = (k − 1)/D. For any xₖ₋₁, xₖ, xₖ₊₁ ∈ H, the point xₖ₊₁ is proximal at input xₖ + αₖ(xₖ − xₖ₋₁) and step size λₖ if and only if there is ξₖ ∈ ∂Φ(xₖ₊₁) with (xₖ₊₁ − 2xₖ + xₖ₋₁) + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = 0. A sequence with a designated subgradient sequence satisfies the discrete inclusion when the parameter conditions, subgradient membership, and equation hold at every k ≥ 1. This pointwise equivalence includes the zero-extrapolation step k = 1. An IPA trajectory with strictly positive extrapolation separately requires αₖ > 0 at each of its update indices.",
+        "changes": [
+          {
+            "before": "The ambient Hilbert space and objective enter through the proximal update and subdifferential.",
+            "after": "Require a complete real inner-product space and a proper convex extended-real objective.",
+            "reason": "Completeness encodes the Hilbert-space setting, and the objective hypotheses match the supplied proximal optimality relation."
+          },
+          {
+            "before": "The equation uses the predecessor and divides by k and the parameter denominator.",
+            "after": "Require a natural-number step k ≥ 1, D ≠ 0 and λₖ > 0.",
+            "reason": "These conditions define the predecessor and the displayed ratios and allow the positive-step proximal characterization."
+          },
+          {
+            "before": "The item calls the left side the IPA update.",
+            "after": "Use the pointwise proximal relation for the specified ratios. A separate sequence predicate records a designated subgradient at each step.",
+            "reason": "This captures the equivalence for a single update independently of the existence of an entire trajectory. The formula gives α₁ = 0, while a trajectory with the positive-extrapolation convention requires αₖ > 0 at active steps."
+          }
+        ],
+        "evidence": [
+          "The assigned statement supplies equation (2.8) and both parameter ratios.",
+          "The supplied ext_def_2 characterizes proximal optimality by the subgradient condition for the same objective.",
+          "Multiplying the residual xₖ₊₁ − yₖ + λₖξₖ by the nonzero factor D/k yields (2.8)."
+        ],
+        "limitations": [
+          "The equivalence is pointwise and includes parameter choices outside the strictly positive extrapolation convention for IPA trajectories."
+        ],
+        "nonvacuity": "Take α = 3, βₖ = 1, Φ(x) = ‖x‖², and all iterates and designated subgradients zero. Both sides hold and the parameter guards are satisfied at every k ≥ 1."
+      }
+    },
+    "ext_def_5": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "f023d7b47ad038491c4db202076d9a2d3e854d3736726fa43939ef866e7e8685",
+      "statement_revision": {
+        "item_id": "ext_def_5",
+        "original_statement_sha256": "c106c7264510a530e2bdc27796787cd1ac6b97d923c4527431b31ec7eb3f98a2",
+        "kind": "generalized_variant",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex function. At a natural-number step k ≥ 1, suppose D = k + α − θ ≠ 0 and λₖ = kβₖ/D > 0, and put αₖ = (k − θ)/D. For any xₖ₋₁, xₖ, xₖ₊₁ ∈ H, the point xₖ₊₁ is proximal at input xₖ + αₖ(xₖ − xₖ₋₁) and step size λₖ if and only if there is ξₖ ∈ ∂Φ(xₖ₊₁) with k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + kβₖξₖ = 0. A sequence with a designated subgradient sequence satisfies the theta-parametrized inclusion when the parameter conditions, subgradient membership, and equation hold at every k ≥ 1. The pointwise equivalence allows nonpositive extrapolation. An IPA trajectory with strictly positive extrapolation separately requires αₖ > 0 at each of its update indices.",
+        "changes": [
+          {
+            "before": "The ambient Hilbert space and objective enter through the proximal update and subdifferential.",
+            "after": "Require a complete real inner-product space and a proper convex extended-real objective.",
+            "reason": "Completeness encodes the Hilbert-space setting, and the objective hypotheses match the supplied proximal optimality relation."
+          },
+          {
+            "before": "The formula uses the predecessor and divides by the parameter denominator.",
+            "after": "Require a natural-number step k ≥ 1, D ≠ 0 and λₖ > 0.",
+            "reason": "These conditions define the predecessor and the displayed ratios and allow the positive-step proximal characterization."
+          },
+          {
+            "before": "The item calls the left side the IPA update.",
+            "after": "Use the pointwise proximal relation for the specified ratios. A separate sequence predicate records a designated subgradient at each step.",
+            "reason": "The algebraic equivalence applies independently of the sign of αₖ, while a trajectory with the positive-extrapolation convention requires αₖ > 0 at active steps."
+          }
+        ],
+        "evidence": [
+          "The assigned statement supplies equation (7.2) and both parameter ratios.",
+          "The supplied ext_def_2 characterizes proximal optimality by the subgradient condition for the same objective.",
+          "Multiplying the residual xₖ₊₁ − yₖ + λₖξₖ by the nonzero factor D yields (7.2)."
+        ],
+        "limitations": [
+          "The equivalence is pointwise and includes parameter choices outside the strictly positive extrapolation convention for IPA trajectories."
+        ],
+        "nonvacuity": "Take α = 4, θ = 0, βₖ = 1, Φ(x) = ‖x‖², and all iterates and designated subgradients zero. Both sides hold with positive extrapolation and a positive proximal step at every k ≥ 1."
+      }
+    },
+    "prop_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "d2db6967c6406227b098dae2dc58a1759e541ca921af68fc516c3ef6fb218117",
+      "statement_revision": {
+        "item_id": "prop_2",
+        "original_statement_sha256": "a312b07eeab78285cbd81d5244ceaeb1b6977d9d993385d43a23d5c722391c0d",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} be proper, convex, and lower semicontinuous. Let x be an inertial proximal trajectory from x₀ and x₁ with αₖ > 0 and λₖ > 0 at each k ≥ 1. Write yₖ = xₖ + αₖ(xₖ − xₖ₋₁), pₖ = prox_{λₖΦ}(yₖ) = xₖ₊₁, and for any z in H write hⱼ = ‖xⱼ − z‖²/2. For every k ≥ 1 the difference hₖ₊₁ − hₖ − αₖ(hₖ − hₖ₋₁) equals (αₖ² + αₖ)‖xₖ − xₖ₋₁‖²/2 − ⟨yₖ − pₖ, yₖ − z⟩ + ‖yₖ − pₖ‖²/2. If z is a global minimizer of Φ, then with m = Φ(z) = min_H Φ the same difference is at most (αₖ² + αₖ)‖xₖ − xₖ₋₁‖²/2 − λₖ(Φ(pₖ) − m) − ‖yₖ − pₖ‖²/2. In that case the objective values in the difference Φ(pₖ) − m are finite.",
+        "changes": [
+          {
+            "before": "The paper equations refer to the IPA setting and leave the objective type implicit. The stale encoding used a real-valued objective on a real inner-product space.",
+            "after": "Use a real Hilbert space with a proper convex lower-semicontinuous extended-real objective and the declared IPA relation at the positive update indices.",
+            "reason": "This restores the ambient setting and makes the theorem type-correct with the supplied algo_1 and ext_def_2 interfaces."
+          },
+          {
+            "before": "The source writes the proximal point at yₖ. The stale encoding obtained its value and the minimum from real-valued declarations.",
+            "after": "Use the next iterate provided by the proximal trajectory, the extended-real argmin and minimum of Φ, and their real objective gap in (4.2).",
+            "reason": "The gap is finite where used. Properness supplies a finite test value, proximal subgradient membership then excludes +∞ at xₖ₊₁, and any global minimizer attains a finite value."
+          }
+        ],
+        "evidence": [
+          "Proposition 4.1, equations (4.1) and (4.2), gives both formulas and the conditional minimizer hypothesis.",
+          "The supplied algo_1 defines the positive-coefficient inertial proximal trajectory on a real Hilbert space at k ≥ 1.",
+          "The supplied ext_def_1 and ext_def_2 specify the extended-real minimum and proximal subgradient relation, respectively.",
+          "The supplied nonsmooth IPA setting in algo_3 describes the standing lower-semicontinuity assumption."
+        ],
+        "limitations": [
+          "The assertion uses the declared positive-coefficient IPA trajectory. The algebraic estimate itself also makes sense for steps with zero extrapolation."
+        ],
+        "nonvacuity": "On ℝ, the zero objective with αₖ = λₖ = 1 and a constant trajectory admits every point as a minimizer and satisfies the hypotheses for both identities."
+      }
+    },
+    "algo_3": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "b18bd1f78944adf7143a75d8c4bd9998f425cd3317b2732ded3b8241f88e5d20",
+      "statement_revision": {
+        "item_id": "algo_3",
+        "original_statement_sha256": "ec08b02fffc64d128c30f2dadc95a0e89361b06a619e78f33e719c26884f795c",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space and let Φ : H → ℝ ∪ {+∞} be proper, convex, and lower semicontinuous. Given initial iterates x₀ and x₁ and perturbations eₖ ∈ H, a sequence x is a perturbed inertial proximal trajectory if λₖ > 0 and αₖ ≥ 0 for each natural number k ≥ 1, with αₖ > 0 for k > 1, and if xₖ₊₁ = prox_{λₖΦ}(yₖ + eₖ) for all k ≥ 1, where yₖ = xₖ + αₖ(xₖ − xₖ₋₁). Here p = prox_{λΦ}(u) means u ∈ p + λ∂Φ(p). At any k ≥ 1 with D = k + α − 1 > 0 and βₖ > 0, set αₖ = (k − 1)/D, λₖ = kβₖ/D, and eₖ = kgₖ/D. With these coefficients the proximal step is equivalent to the existence of ξₖ ∈ ∂Φ(xₖ₊₁) such that xₖ₊₁ − 2xₖ + xₖ₋₁ + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = gₖ. Taking gₖ = 0 at that step gives the unforced update and inclusion.",
+        "changes": [
+          {
+            "before": "The source gives unforced IPA, its nonsmooth extension, and the perturbed update and inclusion in Section 6.",
+            "after": "The formalization gives the perturbed trajectory predicate for the proper convex lower-semicontinuous extended-real objective on a real Hilbert space. The pointwise equivalence with the forced inclusion uses the same objective hypotheses and recovers the unforced step at gₖ = 0.",
+            "reason": "The perturbation is an additive shift of the proximal input, and the proximal resolvent relation yields the discrete inclusion after scaling by D/k. The lower-semicontinuity hypothesis on the equivalence matches the stated objective class."
+          },
+          {
+            "before": "The source uses the predecessor xₖ₋₁ and gives αₖ = (k − 1)/(k + α − 1) with the accompanying step size and perturbation scales.",
+            "after": "The updates start at k = 1. The trajectory predicate allows α₁ = 0, requires positive αₖ for k > 1 and positive λₖ at each update. The equivalence explicitly assumes k ≥ 1, D > 0, and βₖ > 0.",
+            "reason": "Two initial iterates are available, the prescribed coefficient is zero at k = 1, and the positivity conditions make the prescribed fractions well defined and the proximal step size positive."
+          },
+          {
+            "before": "The supplied extraction includes Sections 3 and 4 on convergence, summability, and growth conditions, Section 5 on Güler’s algorithm and its comparison with IPA, and Section 6 beginning with the continuous forced equation (6.1).",
+            "after": "The formalized scope is the discrete perturbed IPA update and its forced and unforced inclusion forms.",
+            "reason": "This variant isolates the algorithm and the discrete equivalence associated with equations (2.8) and (6.2). The wider claims are recorded as excluded scope."
+          }
+        ],
+        "evidence": [
+          "The supplied original algo_3 statement gives the nonsmooth objective class, unforced inclusion (2.8), forced inclusion (6.2), and the coefficient assignments immediately after (6.2).",
+          "The supplied ext_def_2 statement identifies the proximal relation with the convex subdifferential resolvent.",
+          "Mathematical deduction: multiply the proximal resolvent equation by D/k and collect the coefficients of the three iterates to obtain (6.2) with the same subgradient.",
+          "The supplied round 2 semantic review identifies the objective hypothesis and classifies the algorithm-only scope as a restricted variant."
+        ],
+        "limitations": [
+          "Section 3’s growth conditions, value and velocity rates, acceleration and objective-gap summability, and continuous-to-discrete rate comparisons are outside the claim.",
+          "Section 4’s distance estimates and weak convergence of the iterates are outside the claim.",
+          "Section 5’s Güler recurrence, its inertial representation, and rate comparisons are outside the claim.",
+          "The continuous forced equation (6.1), its discretization from the continuous dynamics, and the variable-step interpretation in Remark 1 are outside the claim.",
+          "The inclusion equivalence is pointwise under the stated positivity conditions. The trajectory predicate describes admissible sequences from given initial iterates."
+        ],
+        "nonvacuity": "On ℝ take Φ identically zero, α = 2, βₖ = 1, and gₖ = 0 for all k ≥ 1. Then D = k + 1, αₖ = (k − 1)/(k + 1), and λₖ = k/(k + 1). Any constant trajectory meets the update and the inclusion with ξₖ = 0."
+      }
+    },
+    "algo_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "ff218e0d5fffedc9e0d17df375256413f66dae943bf16734ea06cb3b66442586",
+      "statement_revision": {
+        "item_id": "algo_4",
+        "original_statement_sha256": "254eab5f3e26ffcdda51a4b61bc39f4be4731db9ea400a5ff59ccbc748e381a1",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let Φ : H → ℝ ∪ {+∞} be proper and convex. The general inertial proximal algorithm describes sequences x with initial iterates x₀ and x₁. For each natural k ≥ 1, αₖ > 0 and λₖ > 0. With yₖ = xₖ + αₖ(xₖ − xₖ₋₁), the point xₖ₊₁ is proximal for Φ at yₖ with step size λₖ. Equivalently, (yₖ − xₖ₊₁)/λₖ belongs to the convex subdifferential of Φ at xₖ₊₁.",
+        "changes": [
+          {
+            "before": "The displayed iteration leaves the ambient setting implicit. The earlier encoding used real-valued objectives on arbitrary real inner-product spaces.",
+            "after": "The trajectory uses a real Hilbert space and a proper convex objective taking values in ℝ ∪ {+∞}.",
+            "reason": "These are the ambient and objective conditions in the supplied proximal setting."
+          },
+          {
+            "before": "The displayed step uses prox notation. The earlier encoding used a real-valued proximal predicate.",
+            "after": "The update uses the extended-real proximal relation from ext_def_2 at the displayed extrapolated point.",
+            "reason": "This relation gives the stated proximal optimality condition and includes objectives with a proper effective domain."
+          },
+          {
+            "before": "The recurrence contains xₖ₋₁. The earlier encoding applied coefficient conditions and the update at every natural index, including zero.",
+            "after": "The coefficient conditions and recurrence apply for k ≥ 1 and give no update at k = 0.",
+            "reason": "The supplied IPA convention treats x₀ and x₁ as initial iterates."
+          }
+        ],
+        "evidence": [
+          "The algo_4 source statement gives the two IPA recurrence equations.",
+          "The supplied ext_def_2 statement defines the proximal relation for proper convex extended-real objectives.",
+          "The algo_4 semantic report, round 1, specifies the Hilbert-space setting and k ≥ 1 initialization convention."
+        ],
+        "limitations": [
+          "The declaration formalizes the displayed recurrence for supplied coefficients. The supplied algo_4 statement gives no θ coefficient formula."
+        ],
+        "nonvacuity": "For the zero objective on ℝ, αₖ = λₖ = 1 and a constant trajectory satisfy the predicate."
+      }
+    },
+    "thm_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "e1c4cbbce699f5f03681e5e4d8e93c91476d716788af8c6143b578c9f9b2595d",
+      "statement_revision": {
+        "item_id": "thm_2",
+        "original_statement_sha256": "cbab1a06155209628de91740ca524d1fde4a3e95d8cd506dfe17e9c9dccf59d4",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex lower-semicontinuous function with finite attained minimum m. Suppose α ≥ 1 and βₖ > 0. For k ≥ 1 set aₖ = (k − 1)/(k + α − 1) and λₖ = kβₖ/(k + α − 1). Suppose there is k₁ such that βₖ₊₁ ≤ k(k + α − 1)βₖ/(k + 1)² for all k ≥ k₁. Consider any iterates x and any sequence ξ such that, at every k ≥ 1, ξₖ belongs to the convex subdifferential of Φ at xₖ₊₁ and xₖ₊₁ − 2xₖ + xₖ₋₁ + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = 0. Write Γₖ = k(k + α − 1)βₖ − (k + 1)²βₖ₊₁, which is nonnegative for k ≥ k₁. Then Φ(xₖ) − m = O(1/(k²βₖ)) as k tends to infinity, and both series Σₖ≥₁ k²βₖ²‖ξₖ‖² and Σₖ≥₁ Γₖ(Φ(xₖ₊₁) − m) converge.",
+        "changes": [
+          {
+            "before": "The source assumes a Hilbert space through the surrounding IPA setting. The previous Lean statement only required a real inner-product space.",
+            "after": "The theorem explicitly requires completeness of the ambient real inner-product space.",
+            "reason": "The supplied discrete inclusion and the semantic feedback confirm the real Hilbert-space setting."
+          },
+          {
+            "before": "The theorem quantifies over IPA trajectories and refers to (2.8) for compatible subgradients.",
+            "after": "The same trajectories are expressed through the discrete inclusion and the prescribed coefficients at k ≥ 1, allowing the first coefficient a₁ = 0.",
+            "reason": "The supplied ext_def_3 pointwise equivalence identifies these updates at their positive step sizes."
+          },
+          {
+            "before": "The source uses extended-real objective notation and sums over k ≥ 1.",
+            "after": "The estimate applies to the real value gap on the finite tail, indexed as k + 1. The Lean series use Summable on ℕ, with the index-zero term a finite real term.",
+            "reason": "Properness and the subgradient condition imply finite updated objective values. Reindexing a tail and adding a single real term preserve the asymptotic and summability conclusions."
+          }
+        ],
+        "evidence": [
+          "Theorem 3.1 and its supplied proof, especially (3.3), give the growth condition, the slope and objective summability estimates, and the asymptotic rate.",
+          "The supplied ext_def_3 statement gives the update equivalence at k ≥ 1, including zero first extrapolation.",
+          "The thm_2 semantic report, round 1, identifies ambient completeness as the required repair."
+        ],
+        "limitations": [
+          "Only the growth-condition tail is asserted to have nonnegative Γₖ."
+        ],
+        "nonvacuity": "On ℝ take Φ = 0, α = 4, βₖ = 1, x constant and ξₖ = 0, with the prescribed coefficients for k ≥ 1. Then k(k + 3) ≥ (k + 1)² for k ≥ 1, so the growth condition holds."
+      }
+    },
+    "thm_6": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "a32dc2a95d67e1795050c652ccd3e98af3ca5a086ac786e99d326090eea77ef0",
+      "statement_revision": {
+        "item_id": "thm_6",
+        "original_statement_sha256": "898399867bd3e9b2c4b36a3fd43774c641d09d896103666e81984afa6a2f1f94",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and let Φ : H → ℝ ∪ {+∞} be proper and convex with finite attained minimum m. Suppose α ≥ 1 and θ ∈ ℝ. For each natural k ≥ 1 require Dₖ = k + α − θ ≠ 0 and set aₖ = (k − θ)/Dₖ and λₖ = kβₖ/Dₖ, with aₖ > 0 and λₖ > 0. Let x be a trajectory and ξ any designated subgradient sequence satisfying, at each k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + kβₖξₖ = 0. Equivalently these updates use the proximal parameter λₖ and input xₖ + aₖ(xₖ − xₖ₋₁). Fix a natural threshold k₁ and suppose that βₖ₊₁ ≤ k(k + α − θ)βₖ/((k + 1)(k + 2 − θ)) for each k ≥ max(1, k₁). Define Γₖ,θ = k(k + α − θ)βₖ − (k + 1)(k + 2 − θ)βₖ₊₁. Then Φ(xₖ) − m = O(1/(k²βₖ)) as k tends to infinity, both series Σₖ≥₁ k²βₖ²‖ξₖ‖² and Σₖ≥₁ Γₖ,θ(Φ(xₖ₊₁) − m) converge, and Γₖ,θ ≥ 0 for every k ≥ max(1, k₁), with the same k₁ as in the growth hypothesis.",
+        "changes": [
+          {
+            "before": "The extracted statement invokes the general IPA with displayed step formulas. The prepared Lean theorem allowed inclusions outside its parameter domain.",
+            "after": "Require a nonzero parameter denominator and strictly positive extrapolation and proximal parameters at each update, with equation (7.2) and subgradient membership.",
+            "reason": "The supplied general IPA and the proximal equivalence in ext_def_5 justify the parameter conditions and the inclusion formulation."
+          },
+          {
+            "before": "The extracted statement inherits its ambient space and objective. The prepared Lean theorem only required an inner product space and added lower semicontinuity.",
+            "after": "Require completeness and a proper convex objective with finite attained minimum.",
+            "reason": "The supplied general IPA is in a real Hilbert space. The supplied assumptions on an existing trajectory allow proper convex objectives beyond lower-semicontinuous ones."
+          },
+          {
+            "before": "The prepared Lean theorem required β to be positive at all natural indices.",
+            "after": "Derive βₖ > 0 at the update indices k ≥ 1 from the IPA parameters, leaving β₀ unrestricted.",
+            "reason": "The algorithm starts at k = 1 and the growth bound is eventual."
+          },
+          {
+            "before": "The extracted conclusion describes Γₖ,θ as nonnegative without explicitly limiting the index.",
+            "after": "For the same threshold k₁ used in the growth hypothesis, assert Γₖ,θ ≥ 0 for every k ≥ max(1, k₁). The summability claim begins at k = 1.",
+            "reason": "The source proof (7.3) explicitly applies the growth condition for k ≥ k₁. A finite prefix is allowed to contain negative Γₖ,θ."
+          }
+        ],
+        "evidence": [
+          "Supplied algo_4 and ext_def_5 state the Hilbert-space parameter domain and the equivalence between the proximal step and equation (7.2).",
+          "Theorem 7.1 proof following (7.3) scopes nonnegativity to k ≥ k₁. The supplied semantic review gives the counterexample α = 4, θ = 0, β₁ = 1, βₖ = 2 for k ≥ 2, where the growth bound holds from 2 and Γ₁,₀ = −7.",
+          "Mathematical deduction. If θ ≥ 1, k = ⌊θ⌋ ≥ 1 has k − θ ≤ 0 and k + α − θ > 0 because α ≥ 1. This contradicts aₖ > 0. Thus θ < 1, the growth denominator is positive, and positive λₖ entails positive βₖ for k ≥ 1.",
+          "Mathematical deduction. Shifting the big-O estimate by one and adding a finite initial term to either real series preserves the stated claims.",
+          "The supplied round 2 semantic review requests a shared threshold parameter so that the Lean conclusion gives the sign guarantee at every positive update index covered by the growth hypothesis."
+        ],
+        "limitations": [
+          "The growth condition gives no sign conclusion for Γₖ,θ before its threshold."
+        ],
+        "nonvacuity": "Take H = ℝ, Φ(t) = t², α = 4, θ = 0, βₖ = 1 for k ≥ 1, and xₖ = ξₖ = 0. Both step parameters are positive and the growth inequality holds for k ≥ 2 because k(k + 4) ≥ (k + 1)(k + 2)."
+      }
+    },
+    "prop_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "b89e25588a98bc7b799c5713565f48316a832c8b0ca1859f337ab7c462672077",
+      "statement_revision": {
+        "item_id": "prop_1",
+        "original_statement_sha256": "7c676448f0a9dec29e5cd0fa9595712631e4f88e52041133b4032480502c414f",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let Φ : H → ℝ ∪ {+∞} be proper, convex, and lower semicontinuous, with finite attained minimum m. Let α > 3/2 and let βₖ > 0 for all natural k ≥ 1. For k ≥ 1 set aₖ = (k − 1)/(k + α − 1) and λₖ = kβₖ/(k + α − 1). Let x be a trajectory and ξ a designated subgradient sequence satisfying, for each k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and xₖ₊₁ − 2xₖ + xₖ₋₁ + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = 0. This inclusion expresses the proximal updates with the displayed parameters, including the zero-extrapolation update at k = 1. Assume there exist a natural k₁ and ρ > 0 such that βₖ₊₁ ≤ k(k + (α − 1)(1 − ρ))βₖ/(k + 1)² for all k ≥ max(1, k₁). Then each of the three series starting at k = 1 converges: Σ k‖xₖ − xₖ₋₁‖², Σ k²‖xₖ₊₁ − 2xₖ + xₖ₋₁‖², and Σ kβₖ(Φ(xₖ₊₁) − m).",
+        "changes": [
+          {
+            "before": "The extracted proposition uses H, Φ, β, x, and the minimum from the preceding setting without restating their hypotheses.",
+            "after": "State the real Hilbert space and the proper, convex, lower-semicontinuous objective with finite attained minimum from the supplied Theorem 3.1 setting.",
+            "reason": "The source proof invokes Theorem 3.1(iii) and uses its assumptions. The Lean theorem makes completeness explicit."
+          },
+          {
+            "before": "The extracted proposition refers to the iterates of the preceding algorithm.",
+            "after": "State the step formulas and equation (2.8) with a designated subgradient at each k ≥ 1, including a₁ = 0.",
+            "reason": "The proof uses equation (2.8). The supplied discrete inclusion and Theorem 3.1 identify the formula at the first update."
+          },
+          {
+            "before": "The extracted proposition invokes (Hβ⁺) by name. The prepared Lean signature required β₀ > 0 twice through separate hypotheses.",
+            "after": "Expand Definition 3.2 and require positive β only at update indices k ≥ 1.",
+            "reason": "The growth bound is eventual and each series starts at k = 1. The proof can extend β positively at zero to apply the existing Lean interface of Theorem 3.1."
+          }
+        ],
+        "evidence": [
+          "Proposition 3.3 proof uses equation (2.8), Definition 3.2 equation (3.4), and Theorem 3.1(iii).",
+          "Supplied dependency thm_2 states the complete Hilbert-space objective and equation (2.8) hypotheses. Supplied ext_def_3 gives equivalence to the proximal update and permits the zero-extrapolation first step.",
+          "Mathematical deduction. Adding a finite initial term to a real series does not change summability. The Lean velocity, acceleration, and objective series terms at index zero vanish because of the k or k² factors."
+        ],
+        "limitations": [
+          "The lower-semicontinuity premise follows the supplied Theorem 3.1 setting and is explicit in this formalization."
+        ],
+        "nonvacuity": "Take H = ℝ, Φ(t) = t², α = 5, βₖ = 1, ρ = 1/4, and xₖ = ξₖ = 0. The growth condition holds for k ≥ 1 because k(k + 3) ≥ (k + 1)² there."
+      }
+    },
+    "def_2": {
+      "source_relation": "original",
+      "lean_sha256": "f7e7c41354872a9080e209b3ad0bb13d928c68c1c7d1b69e52f815baa0ae15ce"
+    },
+    "rem_1": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "34d85e91b68ae4017e61072e5163c77924090dc90cc9231176f74fee644a34ce",
+      "statement_revision": {
+        "item_id": "rem_1",
+        "original_statement_sha256": "4c219907505f00a13032c828dde82444e8a380397c91adfedf4a72eb52c3fc11",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex lower-semicontinuous function with finite attained minimum m. Let α > 3/2, let βₖ > 0 for all natural k ≥ 1, and assume (Hβ⁺): there are k₁ and ρ > 0 such that βₖ₊₁ ≤ k(k + (α − 1)(1 − ρ))βₖ/(k + 1)² for all k ≥ max(1, k₁). For k ≥ 1 set aₖ = (k − 1)/(k + α − 1) and λₖ = kβₖ/(k + α − 1). Let x be the IPA trajectory with these parameters and let ξ be its designated subgradient sequence, in the sense that ξₖ ∈ ∂Φ(xₖ₊₁) and xₖ₊₁ − 2xₖ + xₖ₋₁ + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = 0 at each k ≥ 1. Assume x₁ belongs to the effective domain of Φ. Then Φ(xₖ) is finite for all k ≥ 1 and Σₖ≥₁ kβₖ(Φ(xₖ) − m) converges.",
+        "changes": [
+          {
+            "before": "Equation (3.6) starts at k = 1 with no explicit condition on Φ(x₁).",
+            "after": "Require x₁ ∈ dom Φ and state that Φ(xₖ) is finite at every k ≥ 1.",
+            "reason": "The first proximal update produces x₂, so it supplies no finiteness result for x₁."
+          },
+          {
+            "before": "The trajectory, objective and stronger growth hypotheses are inherited through the reference to Proposition 3.3.",
+            "after": "State those hypotheses explicitly and derive the shifted series by applying Proposition 3.3.",
+            "reason": "The Remark 2 conclusion is a claim about IPA iterates for a possibly extended-valued Φ."
+          },
+          {
+            "before": "The displayed bound applies the factor-two estimate from k = 1.",
+            "after": "Use a comparison of tails with a uniform weight-ratio bound, and then restore the finite prefix.",
+            "reason": "The growth condition is eventual. The proof uses the valid comparison constant 1 + |α − 2| on that tail."
+          }
+        ],
+        "evidence": [
+          "Remark 2, equation (3.6), and the supplied Proposition 3.3 statement establish the intended series and trajectory setting.",
+          "Supplied semantic review, rem_1 round 1, gives a counterexample to the endpoint claim with Φ the indicator of {0} on ℝ, α = 2, βₖ = 1/k², and x₁ = 1.",
+          "Mathematical deduction: subgradient membership at xₖ₊₁ with a proper Φ gives finiteness for k ≥ 1, and (Hβ⁺) implies (Hβ) on positive tail indices since α > 1 and βₖ > 0."
+        ],
+        "limitations": [
+          "The full series conclusion requires finite Φ(x₁). The argument bounds tails and does not assert a factor-two bound over all positive indices."
+        ],
+        "nonvacuity": "For H = ℝ, Φ(t) = t², x₀ = x₁ = 0, α = 2, βₖ = 1/k² for k ≥ 1 and ρ = 1, the trajectory xₖ = 0 satisfies all hypotheses."
+      }
+    },
+    "prop_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "6f584f823716640eba44d2efcb89dc70ed4984f2222572e6879687e90c3a8d2d",
+      "statement_revision": {
+        "item_id": "prop_3",
+        "original_statement_sha256": "e10fc52a47b801a495494461c11e9dd4a1da5431b1349df47f3d83293216af56",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex lower-semicontinuous function with finite attained minimum m. Suppose α > 1 and α > 1 + θ/2. For each natural k ≥ 1 require Dₖ = k + α − θ ≠ 0 and set aₖ = (k − θ)/Dₖ and λₖ = kβₖ/Dₖ, with aₖ > 0 and λₖ > 0. Let x be a trajectory and ξ a designated subgradient sequence satisfying, for every k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + kβₖξₖ = 0. These are the proximal updates with input xₖ + aₖ(xₖ − xₖ₋₁) and step λₖ. Assume (Hβ,θ⁺): there exist k₁ and ρ > 0 such that βₖ₊₁ ≤ k(k + α − θ − ρ(α − 1))βₖ/((k + 1)(k + 2 − θ)) for every k ≥ max(1,k₁). Then each of the three series from k = 1 converges: Σ k‖xₖ − xₖ₋₁‖², Σ k²‖xₖ₊₁ − 2xₖ + xₖ₋₁‖², and Σ kβₖ(Φ(xₖ₊₁) − m).",
+        "changes": [
+          {
+            "before": "The second summand uses xₖ₊₁ + 2xₖ − xₖ₋₁.",
+            "after": "Use xₖ₊₁ − 2xₖ + xₖ₋₁.",
+            "reason": "The proof expands the difference of successive increments and the printed expression fails even for constant nonzero trajectories."
+          },
+          {
+            "before": "The proposition states α > 1 + θ/2.",
+            "after": "Require both α > 1 + θ/2 and α > 1.",
+            "reason": "The margin ρ(α − 1) in (7.4) must be positive to deduce the weighted objective series from Theorem 7.1(iii). The boundary case α = 1 with θ < 0 admits a counterexample to the conjunction."
+          },
+          {
+            "before": "The extended-valued objective, finite attained minimum and algorithm conditions are inherited from Section 7.",
+            "after": "State the real Hilbert space, proper convex lower-semicontinuous objective, finite attained minimum, and θ-parametrized proximal trajectory conditions explicitly.",
+            "reason": "This spells out the source setting and gives exactly the positive update parameters used in the supplied Algorithm and Theorem 7.1 interfaces."
+          }
+        ],
+        "evidence": [
+          "Proposition 7.3 and its proof, supplied HAL PDF excerpt on pages 16 and 17, print the first expression in the claim and obtain the second expression by expanding wₖ₊₁ − wₖ in the proof. Equation (7.2) also uses the second difference.",
+          "Mathematical deduction: any nonzero constant trajectory gives xₖ₊₁ + 2xₖ − xₖ₋₁ = 2xₖ, so the series with the printed expression diverges.",
+          "Mathematical deduction at the boundary: take H = ℝ, Φ(t) = t²/2, α = 1, θ = −1, βₖ = 1/(k(k+2)), and x₀ = x₁ = 1. The positive proximal parameters are well defined and (Hβ,θ⁺) holds with equality since Γₖ,θ = 0 and α − 1 = 0. Writing vₖ = (k+1)(xₖ − xₖ₋₁) and hₖ = 1/(k+2), the update gives xₖ₊₁ − xₖ = hₖvₖ₊₁ and vₖ₊₁ − vₖ = −hₖxₖ₊₁. Thus xₖ² + vₖ² = (1 + hₖ²)(xₖ₊₁² + vₖ₊₁²). The energy stays bounded away from zero because Σ hₖ² is finite, whereas Σ hₖ diverges. Consequently Σ hₖ(xₖ₊₁² + vₖ₊₁²) diverges. Convergence of both the velocity series and the objective-gap series would imply convergence of this sum since their coefficients are respectively comparable to hₖ and equal to hₖ/2 after the velocity index shift."
+        ],
+        "limitations": [
+          "The correction excludes α ≤ 1 even when θ < 0 makes the printed strict inequality hold. The trajectory uses the source algorithm's strict positivity of both update parameters at each k ≥ 1."
+        ],
+        "nonvacuity": "For H = ℝ, Φ(t) = (t − 1)², α = 2, θ = 0, βₖ = 1/(k(k+1)) for k ≥ 1, and ρ = 1, the constant trajectory xₖ = 1 satisfies the hypotheses. The growth inequality holds with equality."
+      }
+    },
+    "thm_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "7b8ca76c84617f44f462b8c2860f0804eda6bef0861eb3a517eae5552a0e425a",
+      "statement_revision": {
+        "item_id": "thm_3",
+        "original_statement_sha256": "f894d79d6a70eb8e6a48b96c8e2cf102c47dab91330eb1a4db97357599a5e530",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper, convex, lower semicontinuous function with finite attained minimum m. Let α > 3/2 and βₖ > 0 for natural k ≥ 1. Give β an arbitrary positive value at the unused index zero. For k ≥ 1 put aₖ = (k − 1)/(k + α − 1) and λₖ = kβₖ/(k + α − 1). Suppose there are k₁ and ρ > 0 such that βₖ₊₁ ≤ k(k + (α − 1)(1 − ρ))βₖ/(k + 1)² for every k ≥ k₁. Let x and ξ be sequences satisfying, at every k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and xₖ₊₁ − 2xₖ + xₖ₋₁ + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = 0. Then Φ(xₖ) − m = o(1/(k²βₖ)) as k tends to infinity.",
+        "changes": [
+          {
+            "before": "The statement uses the ambient setting, the minimum of Φ, and the named IPA and strengthened growth condition.",
+            "after": "State completeness, properness, convexity, lower semicontinuity, finite attained minimum, the parameter formulas, the subgradient inclusion, and the eventual growth condition explicitly.",
+            "reason": "These specify the objects and standing hypotheses used by Theorem 3.1 and Proposition 3.3, including the Hilbert-space hypothesis."
+          },
+          {
+            "before": "The asymptotic conclusion is written on positive indices k.",
+            "after": "The Lean statement takes the real parts at index k + 1 and uses the scale 1/((k + 1)²βₖ₊₁), with an arbitrary positive extension of β to index zero.",
+            "reason": "The successor form keeps the comparison scale positive on all natural-number indices. Index zero is unused by the updates and the conclusion. The eventual growth condition can always start at an index at least one."
+          }
+        ],
+        "evidence": [
+          "Theorem 3.4 gives α > 3/2, the two parameter formulas, the strengthened growth condition, and the little-o value rate.",
+          "Definition 3.2 gives the eventual growth condition. Equation (2.8) gives the inclusion equivalent to the proximal update, including the zero extrapolation at the first step.",
+          "Deduction: subgradient membership at xₖ₊₁ for k ≥ 1 makes Φ(xₖ₊₁) finite. Consequently the real-part representation gives the actual objective gap throughout the asymptotic tail."
+        ],
+        "limitations": [],
+        "nonvacuity": "On the real line take Φ(t) = t², xₖ = ξₖ = 0, α = 4, and βₖ = 1. The growth condition holds with ρ = 1/4 for k ≥ 4 because k(k + 9/4) ≥ (k + 1)²."
+      }
+    },
+    "rem_2": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "b1b3c0bd2d6c956110aa26eb2a1dba71b4cad0dd6eff6e331dbd42fb328af124",
+      "statement_revision": {
+        "item_id": "rem_2",
+        "original_statement_sha256": "3c98cadae0e432096043eed6a27e34fbad98a61b5ad5576d0aeb03e2615745bc",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper, convex, lower semicontinuous function with finite attained minimum m. Suppose α > 1 and α > 1 + θ/2. At each natural k ≥ 1 let Dₖ = k + α − θ be nonzero, and set aₖ = (k − θ)/Dₖ and λₖ = kβₖ/Dₖ, both positive. Let x and ξ be sequences such that for every k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + kβₖξₖ = 0. Suppose there are an index k₁ and ρ > 0 such that βₖ₊₁ ≤ k(k + α − θ − ρ(α − 1))βₖ/((k + 1)(k + 2 − θ)) for every k ≥ k₁. Assume Φ(x₁) is finite. Then Φ(xₖ) is finite for every k ≥ 1, and the real series Σₖ≥₁ kβₖ(Φ(xₖ) − m) converges.",
+        "changes": [
+          {
+            "before": "The remark invokes Proposition 7.3 and states (7.6).",
+            "after": "The statement spells out Proposition 7.3's hypotheses, including the proximal parameters, the inclusion, the strengthened growth condition, and α > 1.",
+            "reason": "The cited proposition supplies the shifted summability estimate used in the proof. The initial real-valued scaffold treated this estimate as an extra premise."
+          },
+          {
+            "before": "The series in (7.6) includes k = 1 with no explicit domain condition at that index.",
+            "after": "Require Φ(x₁) to be finite and assert finiteness of every Φ(xₖ) for k ≥ 1 alongside summability.",
+            "reason": "The update at k ≥ 1 gives a subgradient at xₖ₊₁. It gives no domain information at x₁. The real series represents (7.6) only when its positive-index terms are finite."
+          }
+        ],
+        "evidence": [
+          "Remark 4, equation (7.6), explicitly starts the series at k = 1 and cites Proposition 7.3.",
+          "Proposition 7.3 supplies convergence of Σₖ≥₁ kβₖ(Φ(xₖ₊₁) − m). The supplied θ-parametrized inclusion in equation (7.2) imposes subgradient membership at xₖ₊₁.",
+          "Deduction: a subgradient of a proper convex extended-real function implies finiteness at its base point. Thus the update gives finiteness from index 2 onwards.",
+          "Deduction: on the real line let Φ be the indicator of {0}, let x₀ = x₁ = 1 and xₖ = 0 for k ≥ 2, and choose α = 5, θ = 0, βₖ = 1. The proximal updates project to 0, and the growth condition holds with ρ = 1/4 for k ≥ 2 because k(k + 4) ≥ (k + 1)(k + 2). The k = 1 term of (7.6) is +∞."
+        ],
+        "limitations": [
+          "The series beginning at k = 1 requires that x₁ belong to the effective domain. The summability of the series from k = 2 is unaffected by the choice of x₁."
+        ],
+        "nonvacuity": "On the real line, take Φ(t) = t², xₖ = ξₖ = 0, α = 5, θ = 0, and βₖ = 1. Both algorithm parameters are positive for k ≥ 1 and the growth condition holds with ρ = 1/4 for k ≥ 2."
+      }
+    },
+    "cor_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "4f7a2bf2e25bd21f7c27f0237b66a41d0bd4b0c06c8566b4c2505e648d469a6f",
+      "statement_revision": {
+        "item_id": "cor_1",
+        "original_statement_sha256": "cb560deb9170dd9705613097e019df9e3f27668ef2d3d770ad50aed1806aac9e",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} be proper, convex and lower semicontinuous, with finite attained minimum m. Suppose α > 3 and 0 ≤ δ < α − 3. At each natural k ≥ 1 put aₖ = (k − 1)/(k + α − 1) and λₖ = k·k^δ/(k + α − 1). For any sequence x and any designated sequence ξ satisfying ξₖ ∈ ∂Φ(xₖ₊₁) and xₖ₊₁ − 2xₖ + xₖ₋₁ + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + k^δ ξₖ = 0 at every k ≥ 1, the following conclusions hold. First, Φ(xₖ) − m = o(1/k^(2+δ)) as k tends to infinity. Second, each of the three series from k = 1 converges: Σ k^(2(1+δ))‖ξₖ‖², Σ k^(δ+1)(Φ(xₖ₊₁) − m), and Σ k‖xₖ − xₖ₋₁‖². The update at k = 1 uses a₁ = 0.",
+        "changes": [
+          {
+            "before": "Corollary 3.5 relies on standing assumptions on H, Φ, and its minimum.",
+            "after": "State completeness of the Hilbert space, properness, convexity, lower semicontinuity, and finiteness and attainment of the minimum explicitly.",
+            "reason": "The corollary inherits these assumptions from Section 3."
+          },
+          {
+            "before": "The coefficients and the IPA trajectory are described using the proximal map and equation (2.8).",
+            "after": "Use the algebraically equal coefficients and quantify over sequences satisfying the subgradient inclusion, including zero extrapolation at k = 1.",
+            "reason": "Equation (2.8) is equivalent to the proximal steps with these positive step sizes."
+          },
+          {
+            "before": "Little-o is indexed by k and the series start at k = 1.",
+            "after": "The Lean little-o statement uses k + 1. The series use natural indices and have a zero term at k = 0.",
+            "reason": "A shift of the asymptotic index and adjoining a zero term preserve the claims."
+          }
+        ],
+        "evidence": [
+          "Corollary 3.5 and Section 3.4 specialize the growth conditions to βₖ = k^δ. Equation (2.8) supplies the inclusion encoding."
+        ],
+        "limitations": [
+          "The real objective gap is used at the eventually finite iterates where the little-o estimate applies and at the proximal iterates in the objective series."
+        ],
+        "nonvacuity": "On ℝ, take Φ(t) = t², x₀ = x₁ = 0, and the constant zero trajectory with ξₖ = 0."
+      }
+    },
+    "thm_5": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "a7b2209d8880d0181bcda19ccc74a0f97f13abc65a077811e9d29d0befad51fb",
+      "statement_revision": {
+        "item_id": "thm_5",
+        "original_statement_sha256": "5166a08718cda617288456fc730085324c8b44648f1fbcd6d79c2be37ab3a371",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex lower semicontinuous function with finite attained minimum m. Suppose α ≥ 1 and βₖ > 0. For k ≥ 1 put aₖ = (k − 1)/(k + α − 1), λₖ = kβₖ/(k + α − 1), and Γₖ = k(k + α − 1)βₖ − (k + 1)²βₖ₊₁. Suppose βₖ₊₁ ≤ k(k + α − 1)βₖ/(k + 1)² for all sufficiently large k. Let x be any perturbed inertial proximal trajectory, with xₖ₊₁ proximal at xₖ + aₖ(xₖ − xₖ₋₁) + eₖ and step size λₖ, and suppose Σₖ≥₁ k‖eₖ‖ converges. Then Φ(xₖ) − m = O(1/(k²βₖ)) and Σₖ≥₁ Γₖ(Φ(xₖ₊₁) − m) converges. If additionally α > 1 and there exist ρ > 0 and k₁ such that βₖ₊₁ ≤ k(k + (α − 1)(1 − ρ))βₖ/(k + 1)² for every k ≥ k₁, then Φ(xₖ) − m = o(1/(k²βₖ)).",
+        "changes": [
+          {
+            "before": "Both parts are stated under α ≥ 1, with strengthened growth in part (ii).",
+            "after": "Part (i) uses α ≥ 1 as printed. Part (ii) requires α > 1 as well as strengthened growth.",
+            "reason": "At α = 1 the strengthened condition does not imply positive damping or a strict growth margin, and the unperturbed quadratic example below violates the little-o conclusion."
+          },
+          {
+            "before": "The trajectory uses the proximal operator in Section 6 and the standing objective assumptions.",
+            "after": "Use proximal optimality at the perturbed input and state the Hilbert and objective assumptions explicitly.",
+            "reason": "The subgradient condition is equivalent to the positive-step proximal update."
+          },
+          {
+            "before": "Asymptotic rates use k and the two series start at k = 1.",
+            "after": "The Lean rate sequences use k + 1, β is extended positively at zero, and the series use natural indices.",
+            "reason": "The asymptotic shift and any single real term at zero do not affect the assertions."
+          }
+        ],
+        "evidence": [
+          "Theorem 6.1 and equations (6.2) and (6.4) supply the objective energy and its forcing bound. Definition 3.2 supplies the strengthened growth condition.",
+          "Mathematical counterexample for part (ii) at α = 1. Take H = ℝ, Φ(t) = t²/2, βₖ = 1/k² for k ≥ 1, eₖ = 0, and x₁ = 1. Both growth hypotheses hold with equality. With vₖ = (k − 1)(xₖ − xₖ₋₁), the update satisfies xₖ₊₁ − xₖ = vₖ₊₁/k and vₖ₊₁ − vₖ = −xₖ₊₁/k. The vector (xₖ,vₖ) is multiplied each step by a rotation through −arctan(1/k) and a factor (1+1/k²)^(−1/2). Its radius tends to a positive limit, while the rotation angles have divergent sum and tend to zero. Consequently xₖ has subsequences with |xₖ| bounded away from zero, but k²βₖ = 1 and the printed little-o conclusion would force xₖ → 0."
+        ],
+        "limitations": [
+          "Part (ii) excludes the endpoint α = 1. Part (i) includes that endpoint."
+        ],
+        "nonvacuity": "For example, α = 4, βₖ = 1, eₖ = 0, and the zero trajectory for Φ(t) = t² satisfy both growth hypotheses and both conclusions."
+      }
+    },
+    "thm_7": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "d178e2ef69d0fa9cbc6f3af5e82202db640e90dd1d099e23a89611397dc541d9",
+      "statement_revision": {
+        "item_id": "thm_7",
+        "original_statement_sha256": "05c55ee5dca6fd10b37946b060a6ec094e16ff18537f681b4544578df2e2ccdd",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex lower semicontinuous function with finite attained minimum m. Suppose α > 1 and α > 1 + θ/2, where θ is real. For each natural k ≥ 1 require Dₖ = k + α − θ ≠ 0 and take aₖ = (k − θ)/Dₖ and λₖ = kβₖ/Dₖ, both positive. Assume there exist k₁ and ρ > 0 such that βₖ₊₁ ≤ k(k + α − θ − ρ(α − 1))βₖ/((k + 1)(k + 2 − θ)) for all k ≥ k₁. Let x and ξ satisfy, at every k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + kβₖξₖ = 0. Then Φ(xₖ) − m = o(1/(k²βₖ)) as k tends to infinity.",
+        "changes": [
+          {
+            "before": "The printed statement assumes only α > 1 + θ/2 and arbitrary real θ.",
+            "after": "Also require α > 1.",
+            "reason": "The printed assumptions admit the divergent trajectory below. Strict α > 1 ensures the strengthened growth condition provides a positive coefficient in (7.4) and matches the corrected Proposition 7.3 used by the proof."
+          },
+          {
+            "before": "The scheme and standing objective hypotheses are referenced by name.",
+            "after": "State the Hilbert and objective hypotheses and make the positive extrapolation and step size and nonzero denominator explicit. Use the equivalent equation (7.2) along with subgradient membership.",
+            "reason": "The positive-parameter conditions come from the general IPA definition, and (7.2) gives its pointwise inclusion formulation."
+          },
+          {
+            "before": "The asymptotic statement is written at index k.",
+            "after": "The Lean rate uses k + 1.",
+            "reason": "Removing a finite prefix does not change the little-o limit."
+          }
+        ],
+        "evidence": [
+          "Theorem 7.4 uses Proposition 7.3. The corrected Proposition 7.3 and Theorem 7.1 interfaces require the explicit parameter conditions.",
+          "Mathematical counterexample to the printed range. Set α = −1, θ = −5, Φ(t) = |t| on ℝ, xₖ = k, ξₖ = 1 and βₖ = 1/k for k ≥ 1, with β₀ = 1. Then α > 1 + θ/2 and all positive-index steps have aₖ = (k+5)/(k+4) and λₖ = 1/(k+4). Equation (7.2) holds because α + kβₖ = 0. With ρ = 2 the growth upper bound is (k+8)/((k+1)(k+7)), greater than βₖ₊₁ = 1/(k+1). The gap is k and k²βₖ = k, contradicting the claimed rate."
+        ],
+        "limitations": [
+          "The corrected theorem covers α > 1. It uses trajectories with the positive extrapolation required by the referenced IPA definition."
+        ],
+        "nonvacuity": "For example, take θ = 0, α = 4, βₖ = 1, Φ(t) = t² on ℝ and the zero trajectory. Strengthened growth holds eventually for ρ = 1/6."
+      }
+    },
+    "thm_8": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "57d85b820fecccc3948a5892eddbbc28fd674bcb715d980de94f76d493c0364e",
+      "statement_revision": {
+        "item_id": "thm_8",
+        "original_statement_sha256": "cc2310c03b90eee77b2c9d4e970655442729c251af6f12c23c91e57656a9e4b4",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and let Φ map H to ℝ ∪ {+∞}. Assume Φ is proper, convex, and lower semicontinuous with finite attained minimum m. Let α and θ be real with α > 1 and α > 1 + θ/2. Let β be a real sequence for which there exists c > 0 with βₖ ≥ c for all sufficiently large k, equivalently with positive liminf in the extended reals. Assume there are k₁ ∈ ℕ and ρ > 0 such that βₖ₊₁ ≤ k(k + α − θ − ρ(α − 1))βₖ / ((k + 1)(k + 2 − θ)) for all k ≥ k₁. For each natural k ≥ 1, require Dₖ = k + α − θ ≠ 0, and set aₖ = (k − θ)/Dₖ > 0 and λₖ = kβₖ/Dₖ > 0. Let x₀ and x₁ be the initial iterates and let x and ξ satisfy, at each k ≥ 1, ξₖ ∈ ∂Φ(xₖ₊₁) and k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + kβₖξₖ = 0. Then xₖ converges weakly to a point z with Φ(z) = m.",
+        "changes": [
+          {
+            "before": "The displayed parameter condition is α > 1 + θ/2.",
+            "after": "Require both α > 1 and α > 1 + θ/2.",
+            "reason": "The counterexample below satisfies the printed parameter range and diverges. This correction agrees with the reviewed Theorem 7.4 and the damping requirement in Lemma A.3."
+          },
+          {
+            "before": "The paper refers to the standing assumptions and to trajectories generated by IPA.",
+            "after": "State the real Hilbert space, objective and attained minimum assumptions, and express IPA by its equivalent subgradient inclusion with nonzero denominator and positive aₖ and λₖ at k ≥ 1.",
+            "reason": "The supplied IPA and theta inclusion definitions specify these step conditions. Index zero is an initial index and its β value is unrestricted."
+          },
+          {
+            "before": "The paper assumes liminf βₖ > 0. The previous Lean declaration used the real-valued Filter.liminf.",
+            "after": "Require a real c > 0 such that βₖ ≥ c eventually.",
+            "reason": "This is the positive extended-real liminf condition and includes sequences whose liminf is +∞. It resolves the semantic review's objection to the previous Lean encoding."
+          }
+        ],
+        "evidence": [
+          "The supplied proof of Theorem 7.5 invokes Theorem 7.4 for objective convergence and Lemma A.3 for summability of the positive distance increments. Both supplied dependency statements require α > 1.",
+          "Counterexample to the printed range. On H = ℝ take Φ identically zero, θ = −2, α = 1/2, βₖ = 1, ρ = 7, x₀ = 0 and x₁ = 1. The IPA parameters are positive for k ≥ 1 and the growth condition holds for k ≥ 4 because k(k + 6) − (k + 1)(k + 4) = k − 4. Since the proximal map is the identity, the increment ratio is (k + 2)/(k + 5/2) ≥ (k + 2)/(k + 3). Thus xₖ − xₖ₋₁ ≥ 3/(k + 2) for k ≥ 1, so the iterates diverge.",
+          "The supplied minimizer, general IPA, theta inclusion, and growth condition definitions identify the standing objects and the step equation.",
+          "By the characterization of the extended-real liminf as the supremum of the infima over tails, an eventual lower bound c > 0 implies liminf βₖ ≥ c. Conversely one can choose a positive real c strictly below a positive extended-real liminf, including when it is +∞, and some tail infimum then exceeds c. The round 1 semantic review identifies βₖ = k as an admissible example excluded by the previous real-valued encoding."
+        ],
+        "limitations": [
+          "The correction requires α > 1. The printed range includes some α ≤ 1, for which weak convergence can fail as shown by the counterexample."
+        ],
+        "nonvacuity": "Take Φ(t) = t² on ℝ, θ = 0, α = 6, ρ = 1/5, and βₖ = k. The growth bound holds for k ≥ 6 since k²(k + 5) − (k + 1)²(k + 2) = k² − 5k − 2 ≥ 0. Both IPA coefficients are positive at k ≥ 1 and the proximal step exists for every initial pair. Here βₖ is eventually bounded below by 1 and its extended-real liminf is +∞."
+      }
+    },
+    "thm_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "1cf29f0b68ec1daf08d00515f60083113914728793da546b3b2076b6464a5d0f",
+      "statement_revision": {
+        "item_id": "thm_4",
+        "original_statement_sha256": "400cad3d547eb9c34c973b86ef33ee4442b7ee70b56522a754ca11aa68248033",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} a proper convex lower semicontinuous function with finite attained minimum. Let α > 3/2 and let β be a positive real sequence satisfying (Hβ⁺). The value β₀ is an arbitrary positive extension at the unused index zero. Suppose that some c > 0 satisfies βₖ ≥ c for all sufficiently large k. For k ≥ 1 set aₖ = (k − 1)/(k + α − 1) and λₖ = kβₖ/(k + α − 1). Let x start at x₀ and x₁ and at each such k use the proximal update at xₖ + aₖ(xₖ − xₖ₋₁) with step λₖ, including a₁ = 0. Equivalently, let ξₖ belong to ∂Φ(xₖ₊₁) and satisfy (xₖ₊₁ − 2xₖ + xₖ₋₁) + ((α − 1)/k)(xₖ₊₁ − xₖ) + (1/k)(xₖ − xₖ₋₁) + βₖξₖ = 0. Then xₖ converges weakly to a point of argmin Φ.",
+        "changes": [
+          {
+            "before": "The source says liminf βₖ > 0.",
+            "after": "Require βₖ ≥ c eventually for some c > 0.",
+            "reason": "This is equivalent to the source condition on the extended-real liminf, even when the liminf is +∞."
+          },
+          {
+            "before": "The theorem refers to the IPA and uses the paper's standing setting.",
+            "after": "State the proper convex lower semicontinuous objective and finite attained minimum, positive scaling, tuned step parameters and their update inclusion explicitly. Give β₀ an arbitrary positive value.",
+            "reason": "The hypotheses of Theorem 3.4 and Proposition 3.3 use this setting and equation (2.8). The arbitrary index-zero value enters no update or eventual condition."
+          }
+        ],
+        "evidence": [
+          "Supplied ext_def_3 gives the proximal-inclusion equivalence, including zero extrapolation at k = 1.",
+          "The supplied proof of Theorem 4.2 invokes Theorem 3.4, Proposition 3.3, Proposition 4.1 and Lemmas A.2 and A.3.",
+          "Mathematical deduction: positive extended-real liminf is equivalent to an eventual positive lower bound."
+        ],
+        "limitations": [
+          "The statement uses the tuned IPA parameters in Theorem 3.4, including its first zero-extrapolation step."
+        ],
+        "nonvacuity": "Take H = ℝ, Φ(u) = u², α = 4, βₖ = 1, and xₖ = ξₖ = 0. For ρ = 1/6 the growth inequality holds for every k ≥ 2, and βₖ has a positive lower bound."
+      }
+    },
+    "cor_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "c4c53a074058b1556b17f5742498f557a4f3ef693f46df77f0eb20dd58565673",
+      "statement_revision": {
+        "item_id": "cor_2",
+        "original_statement_sha256": "d3f2e11e4636d35fd60dc974667e81822f05e6db416be15a001c020586a1e743",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and Φ : H → ℝ ∪ {+∞} be a proper convex lower semicontinuous function with finite attained minimum m. Let θ ∈ ℝ, μ > 0, α > 3, and 0 ≤ δ < α − 3. At every natural step k ≥ 1 require Dₖ = k + α − θ ≠ 0 and take aₖ = (k − θ)/Dₖ > 0 and λₖ = k(μk^δ)/Dₖ > 0. Let x be generated from x₀ and x₁ by the proximal updates with input xₖ + aₖ(xₖ − xₖ₋₁) and step λₖ. Equivalently, use a designated sequence ξ with ξₖ ∈ ∂Φ(xₖ₊₁) and k(xₖ₊₁ − 2xₖ + xₖ₋₁) + (α − θ)(xₖ₊₁ − xₖ) + θ(xₖ − xₖ₋₁) + k(μk^δ)ξₖ = 0 at each step. Then Φ(xₖ) − m = o(1/k^(2 + δ)) as k tends to infinity, and both series Σₖ≥₁ k^(δ+1)(Φ(xₖ₊₁) − m) and Σₖ≥₁ k‖xₖ − xₖ₋₁‖² converge.",
+        "changes": [
+          {
+            "before": "The corollary refers to sequences generated by IPA and leaves its standing assumptions implicit.",
+            "after": "State completeness, the objective and minimum assumptions, and the positive extrapolation and proximal parameters at each update with a defined denominator.",
+            "reason": "The source works in a real Hilbert space, and the supplied IPA definition requires positive extrapolation and proximal parameters at every update. Nonzero denominator follows from a positive proximal parameter in the Lean formula."
+          },
+          {
+            "before": "Parameters appear as 1 − α/Dₖ and μk^(δ+1)/Dₖ. The source uses proximal updates and an unshifted rate.",
+            "after": "Write the algebraically equivalent aₖ = (k − θ)/Dₖ and λₖ = k(μk^δ)/Dₖ and express the updates by the designated subgradient inclusion. The rate uses xₖ₊₁ with the matching scale (k+1)^−(2+δ).",
+            "reason": "Equation (7.2) characterizes the proximal update, and a simultaneous shift of the iterate and rate leaves the asymptotic statement invariant. The sums use a zero term at k = 0 in Lean."
+          }
+        ],
+        "evidence": [
+          "Supplied algo_4, General inertial proximal algorithm, makes the positivity of both parameters explicit starting at k = 1.",
+          "Supplied ext_def_5, equation (7.2), gives the proximal-inclusion equivalence under positive λₖ and nonzero Dₖ.",
+          "Mathematical deduction: at k = ⌊θ⌋ when θ ≥ 1, Dₖ > 0 follows from α > 3 and k > θ − 1 while k − θ ≤ 0. Thus the stipulated strictly positive all-step extrapolation already entails θ < 1."
+        ],
+        "limitations": [
+          "The statement concerns trajectories defined with positive IPA parameters at every k ≥ 1, as in the supplied algorithm. The series and the rate are unaffected by the finite indexing conventions."
+        ],
+        "nonvacuity": "Take H = ℝ, Φ(u) = u², θ = 0, α = 4, μ = 1, δ = 0, and the constant zero trajectory. Both update parameters are positive at every k ≥ 1."
+      }
+    }
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Peypouquet_Convergence_of_inertial_dynamics_and_proximal_algorithms_governed_by_maximally_monotone_operators_2018_correction",
+  "completion_status": "partial_done",
+  "verification": {
+    "pipeline_completed_at": "2026-11-24T01:23:24.227772+00:00",
+    "run_id": "output3-1124-c6e30506",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 34,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_final_semantic_reviews": "passed",
+    "all_transitive_axiom_audits": "passed",
+    "lean_hash_line_endings": "LF"
+  },
+  "scope_note": "The listed Lean items passed the paper build, semantic review and transitive axiom audit. The item records document the scope of corrected and restricted statements.",
+  "unresolved_external_items": [
+    "ext_thm_3"
+  ],
+  "revised_statement_items": [
+    "ext_def_2",
+    "lem_8",
+    "lem_9",
+    "ext_thm_1",
+    "ext_thm_3",
+    "lem_5",
+    "thm_3",
+    "rem_1"
+  ],
+  "items": {
+    "def_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "f5802dfb73e31b4a49c62f5f91c8df090fafe8d75a34e94e7ee911d9b2fde074",
+      "statement_revision": {
+        "item_id": "def_2",
+        "original_statement_sha256": "666d2a29ab8cef292f98491292193fddb1a2a62e5135238c7939df17d03b7fb7",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, A a maximally monotone set-valued operator on H, t₀ > 0, α ∈ ℝ, and λ a continuous positive real-valued function on [t₀,∞). Let x:[t₀,∞) → H be differentiable on this domain, with v its derivative within the domain. Suppose that for every t > t₀, v is differentiable there and v′(t) + (α/t)v(t) + A_{λ(t)}(x(t)) = 0, where A_λ = λ⁻¹(Id − (Id + λA)⁻¹) is the Yosida regularization. For each z ∈ H, define h_z:[t₀,∞) → ℝ by h_z(t) = ½‖x(t)−z‖².",
+        "changes": [
+          {
+            "before": "The extracted definition refers to a solution trajectory of (12).",
+            "after": "The declaration gives the classical damped equation explicitly with α/t, t₀ > 0, a maximally monotone A, and its Yosida regularization with λ positive and continuous on [t₀,∞).",
+            "reason": "Section 2, equation (12) and its accompanying paragraph specify the equation and the continuous-coefficient setting. Positivity of λ is specified in the supplied interpretation of the Yosida parameter."
+          },
+          {
+            "before": "The extracted definition refers to a trajectory and an anchor on the forward time domain. The previous Lean version also imposed the equation at t₀.",
+            "after": "The trajectory derivative is taken within [t₀,∞) and gives the right derivative at t₀. The derivative of the velocity in the equation is required for t > t₀. The anchor is evaluated on [t₀,∞).",
+            "reason": "Equation (12) is imposed strictly after t₀, the accompanying paragraph gives the initial position and velocity at t₀, and equation (13) includes t₀ in the anchor's domain."
+          }
+        ],
+        "evidence": [
+          "Attouch and Peypouquet, Section 2, equation (12), supplied source excerpt from 2019c.correction.md, lines 167 to 190, gives the damped equation and t > t₀ > 0. The accompanying text assumes continuous λ and places the initial position and velocity at t₀.",
+          "The supplied source interpretation specifies the positive Yosida parameter and identifies the constraints from Theorem 2.1 as specific to that theorem.",
+          "Attouch and Peypouquet, Section 2.1, equation (13), in the same excerpt, defines the anchor for an arbitrary z ∈ H on [t₀,∞).",
+          "Mathematical deduction. At t > t₀ the forward domain contains a neighborhood of t, so differentiation within that domain in (12) agrees with ordinary differentiation there."
+        ],
+        "limitations": [
+          "The declaration uses the classical continuous-λ setting in Section 2. The source discusses locally integrable λ separately for some results."
+        ],
+        "nonvacuity": "Take any real Hilbert space, the zero operator A(x) = {0}, t₀ = 1, λ(t) = 1, and any constant trajectory x. Its velocity and acceleration vanish, and the Yosida regularization is zero."
+      }
+    },
+    "def_3": {
+      "source_relation": "original",
+      "lean_sha256": "9d1bf4918156bd2143e0b3df67f572f4048a252525ac5b62a317fe0297b5ba4f"
+    },
+    "ext_lem_1": {
+      "source_relation": "original",
+      "lean_sha256": "46ae42be8bd9ac70968c9cc2efc8db021a1cf188b07677a98dc653928b4d47cb"
+    },
+    "ext_lem_2": {
+      "source_relation": "original",
+      "lean_sha256": "f7b7a3e002bc349577a2d24069d15a43268c270278957658c7e250bafa75252f"
+    },
+    "lem_11": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "91c92f139227660dfa1d47c22baeab74ac9104bbe70df0e5ecd25e0e47cab234",
+      "statement_revision": {
+        "item_id": "lem_11",
+        "original_statement_sha256": "d6dd24dd55d136dacffa1f8e740e2e3ab7d449cc977ac559b48f9ca6e88039d0",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let c ≥ 0 and let a and β be nonnegative real sequences indexed by the natural numbers, with β summable. If aₖ² ≤ c² + ∑_{j=1}^k βⱼaⱼ for every k, then aₖ ≤ c + ∑_{j=1}^∞ βⱼ for every k, where the infinite sum is represented by ∑_{n=0}^∞ β_{n+1}. Empty finite sums have value zero.",
+        "changes": [
+          {
+            "before": "The previous Lean conclusion summed β over all natural numbers.",
+            "after": "The conclusion sums β(n + 1) over the natural numbers.",
+            "reason": "Lemma A.8 starts the summation at 1 in both the recurrence and the bound."
+          }
+        ],
+        "evidence": [
+          "Supplied Lemma A.8 statement and its proof, which explicitly sets B = ∑_{j≥1} βⱼ."
+        ],
+        "limitations": [],
+        "nonvacuity": "The zero sequences satisfy the hypotheses for every c ≥ 0."
+      }
+    },
+    "ext_def_1": {
+      "source_relation": "original",
+      "lean_sha256": "bf8b9ceb3a0cbbe3217adc2e11d6f91aaae985103e5d79f5b09a5f53b1b76ad7"
+    },
+    "ext_def_2": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "dec9cbc6b1613236ba1f0af35f273186fe48ac9baae7cab5781a38c8382f8828",
+      "statement_revision": {
+        "item_id": "ext_def_2",
+        "original_statement_sha256": "f21ad0f41a2a6ff87a26b2ddaf8d58c7eea9c6302364e807fdc9f920b1357147",
+        "kind": "generalized_variant",
+        "revised_statement": "Fix t₀, a real normed vector space H, a specified right-hand side F(t,x,v) in H and initial data x₀,v₀ in H. A strong solution on [t₀,∞) is a map x for which x and its forward-domain derivative v are absolutely continuous on every [t₀,T] with T>t₀, x has derivative v and v has derivative F(t,x(t),v(t)) for almost every t>t₀, and x(t₀)=x₀ with right derivative v₀ at t₀.",
+        "changes": [
+          {
+            "before": "The source names only the specific Cauchy problem (85). The previous Lean version accepted arbitrary propositions for the equation and initial conditions.",
+            "after": "A fixed right-hand side F and fixed data x₀,v₀ are parameters, with an explicit derivative relation and initial position and velocity.",
+            "reason": "This defines the usual class of strong solutions for second-order Cauchy problems without guessing the unprovided coefficients of (85)."
+          },
+          {
+            "before": "The previous Lean regularity fields required absolute continuity on arbitrary intervals on the real line and used the whole-line derivative.",
+            "after": "The regularity fields use compact forward intervals and derivatives within [t₀,∞).",
+            "reason": "Regularity and initial velocity are properties of the forward trajectory."
+          }
+        ],
+        "evidence": [
+          "The supplied definition specifies local absolute continuity of position and velocity, the equation almost everywhere for t>t₀, and prescribed initial conditions. The explicit right-hand-side formulation is a mathematical generalization."
+        ],
+        "limitations": [
+          "The actual right-hand side and full initial data for equation (85) are absent from the supplied statement and context. This definition gives the solution notion for a specified second-order right-hand side."
+        ],
+        "nonvacuity": "For F identically zero and v₀=0, the constant trajectory x=x₀ is a solution."
+      }
+    },
+    "ext_def_3": {
+      "source_relation": "original",
+      "lean_sha256": "843c5b884edd66b8f196bd73de25ed4e4fcedd785b7ff01cac1105c256265808"
+    },
+    "ext_thm_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "fca0f5c2ac299224669b832debb45d56e3c0654e4043ecb059a4686b1354c98c",
+      "statement_revision": {
+        "item_id": "ext_thm_1",
+        "original_statement_sha256": "4e862503e23f6612157a9862e625d41a81cbdeb42e5b638f43a6dd8bee8a3233",
+        "kind": "restricted_variant",
+        "revised_statement": "Let E be a second-countable real Banach space with its Borel measurable structure. For a field F : ℝ × E → E, assume the time section at each state is measurable, the section at the initial state x₀ is integrable on each [0,T], and there is a nonnegative function L integrable on each [0,T] such that for all t≥0, ‖F(t,u)−F(t,v)‖ ≤ L(t)‖u−v‖ for all u,v∈E. Then there is a trajectory x, absolutely continuous on each [0,T], with x(0)=x₀ and x(t)=x₀+∫₀ᵗ F(s,x(s)) ds for all t≥0. Any other such trajectory agrees with it for t≥0.",
+        "changes": [
+          {
+            "before": "The supplied result specifies a Carathéodory field without a separability assumption or a pointwise-in-time convention for the Lipschitz bound.",
+            "after": "The result assumes a second-countable Banach state space, Borel measurability of each time section and a Lipschitz bound at every forward time.",
+            "reason": "These are hypotheses of the existing finite-interval theorem used for the construction. The pointwise bound also supplies continuity in the state variable."
+          },
+          {
+            "before": "The previous Lean version required integrability of the section at every state and used a separate finite-horizon solution and a named regularity predicate.",
+            "after": "Integrability is assumed only at x₀, and a single global solution is given with Mathlib absolute continuity on every finite forward horizon.",
+            "reason": "The integrable Lipschitz bound controls every section by the one at x₀. Finite-horizon uniqueness lets the solutions agree on overlaps."
+          },
+          {
+            "before": "The source describes the Cauchy problem without specifying a normalized initial time or integral equation.",
+            "after": "The initial time is zero and the solution is given by the Bochner integral equation.",
+            "reason": "The time origin can be translated. The integral equation expresses the forward Cauchy problem with locally integrable velocity."
+          }
+        ],
+        "evidence": [
+          "The supplied external reference attributes the one-point integrability and integrable Lipschitz hypotheses to the cited Carathéodory theorem.",
+          "Mathematical deduction: ‖F(t,u)‖ ≤ ‖F(t,x₀)‖+L(t)‖u−x₀‖. On overlapping finite intervals, restricting the longer solution gives a solution on the shorter interval, so finite-interval uniqueness makes them agree there."
+        ],
+        "limitations": [
+          "This result covers separable state spaces and a pointwise Lipschitz bound. The supplied source does not specify these restrictions.",
+          "The time sections and Lipschitz bound are assumed on every finite forward interval, which yields a global solution under those hypotheses."
+        ],
+        "nonvacuity": "In E=ℝ, the field F(t,u)=−u satisfies the assumptions with L=1 for every initial x₀."
+      }
+    },
+    "ext_thm_2": {
+      "source_relation": "original",
+      "lean_sha256": "1d699100112f96df09e8d5ba7aa7cceee75d30041fc612447eff35f4eff51d3f"
+    },
+    "ext_thm_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "fee09f650b3d0f4d7b3a20ca136b1e2dfeeaa17cfbba53e386ce4de461b04a50",
+      "statement_revision": {
+        "item_id": "ext_thm_3",
+        "original_statement_sha256": "6146b53f81ded2385e9d7dd2e2ba3382a0aabee334ad74670b998ff145f8e123",
+        "kind": "corrected_statement",
+        "revised_statement": "Let u : ℝ → ℝ be continuous and nonnegative, and let a,t₀ ∈ ℝ. Let b be Lebesgue integrable on [t₀,∞) and nonnegative almost everywhere there. If u(t) ≤ a + ∫_{t₀}^t b(s)u(s) ds for all t ≥ t₀, then u(t) ≤ a exp(∫_{t₀}^t b(s) ds) for all t ≥ t₀.",
+        "changes": [
+          {
+            "before": "The extracted statement requires only b ∈ L¹ and imposes no sign condition.",
+            "after": "Require b ≥ 0 almost everywhere on [t₀,∞).",
+            "reason": "The comparison of b(s)u(s) with b(s)(a + ∫_{t₀}^s b(r)u(r) dr) requires a nonnegative coefficient."
+          }
+        ],
+        "evidence": [
+          "Mathematical counterexample from the supplied semantic review: for t₀=0, a=1, b=−1 on [0,1] and zero elsewhere, take u(t)=min(1,max(0,t−1)). The product bu vanishes, but the claimed bound at t=2 would give 1 ≤ exp(−1).",
+          "The supplied external reference notes that the paper applies the estimate with b(t)=t|f(t)|/(α−1), a nonnegative coefficient in that application."
+        ],
+        "limitations": [
+          "The signed-coefficient statement has the counterexample given above. The exact statement in Brézis's book was unavailable in the supplied material."
+        ],
+        "nonvacuity": "For example, u=1, a=1, and b=0 satisfy all hypotheses."
+      }
+    },
+    "ext_thm_4": {
+      "source_relation": "original",
+      "lean_sha256": "b65e82b24ee74620ab50e2fed14652085b0a961555dff69d3d0c3de551da34c5"
+    },
+    "lem_8": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "dd96fef815f2c4226e78e1ce4f27a8c638a2a4bcf148c8853485d566ebd7f6cf",
+      "statement_revision": {
+        "item_id": "lem_8",
+        "original_statement_sha256": "ef766714ac11e05fc6dbdad07833ca5f03053505993e008bcb81fb72f4142bf0",
+        "kind": "generalized_variant",
+        "revised_statement": "Let t₀ be real and let w and η be nonnegative real-valued functions on [t₀,∞). Assume that each is absolutely continuous on every compact interval [a,b] with t₀ ≤ a < b. Suppose that η is not Lebesgue integrable on [t₀,∞), that wη is Lebesgue integrable there, and that for almost every t > t₀ the derivative w′(t) exists and satisfies |w′(t)| ≤ η(t). Then w(t) tends to zero as t tends to infinity.",
+        "changes": [
+          {
+            "before": "Lemma A.5 assumes that w and η are absolutely continuous on [t₀,∞). Under the whole-interval definition, a single absolute-continuity modulus applies throughout the ray. The earlier Lean interface imposed absolute continuity on every compact interval of ℝ.",
+            "after": "For both functions the saved Lean statement requires absolute continuity on each compact [a,b] contained in [t₀,∞). The modulus may depend on the compact interval, and the hypotheses impose no regularity below t₀.",
+            "reason": "The finite-interval fundamental theorem of calculus used for w² only needs compact-interval absolute continuity on the ray. The compact-interval assumption admits a strictly larger class under the whole-interval reading of the source."
+          },
+          {
+            "before": "The source writes nonintegrability of η and finiteness of the integral of wη on (t₀,∞).",
+            "after": "Lean expresses these as Lebesgue nonintegrability of η and Lebesgue integrability of wη on [t₀,∞).",
+            "reason": "The integrand wη is nonnegative, so finiteness of its Lebesgue integral is equivalent to integrability. The singleton {t₀} has Lebesgue measure zero."
+          },
+          {
+            "before": "The source states |ẇ(t)| ≤ η(t) for almost every t > t₀.",
+            "after": "Lean explicitly requires a derivative of w and the bound on its absolute value together for almost every t > t₀.",
+            "reason": "Absolute continuity on compact subintervals implies differentiability almost everywhere on the open ray by a countable exhaustion of that ray."
+          }
+        ],
+        "evidence": [
+          "Lemma A.5 states the ray [t₀,∞) and bounds the derivative of w² by 2wη to obtain the limit.",
+          "Final semantic review for lem_8, round 2, found the Lean statement accurate for the revised hypotheses and classified the weaker absolute-continuity assumption as a generalized variant.",
+          "Mathematical deduction using the round 2 review example. With x = t − t₀, let w(t) = exp(−x) and η(t) = (1 + x)². Both functions are smooth on compact subintervals, η has infinite integral, wη has finite integral, and |w′(t)| ≤ η(t). At x = n and x = n + 1/n the time difference tends to zero while the η difference tends to 2. Thus η fails uniform continuity, which whole-interval absolute continuity would imply."
+        ],
+        "limitations": [
+          "The theorem formalizes the compact-interval variant. Under the whole-interval definition of absolute continuity on the ray, its hypotheses cover strictly more pairs than the source wording. The supplied source does not explicitly identify the two conventions."
+        ],
+        "nonvacuity": "Take η(t) = 1 and w(t) = exp(−(t−t₀)) for t ≥ t₀. Both are Lipschitz on the ray, η has infinite integral, wη has integral 1, and |w′(t)| ≤ 1."
+      }
+    },
+    "lem_9": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "57d2d74b414554d5e94e1db68031ae7860b4d330e0557754998a6c9e99090a9c",
+      "statement_revision": {
+        "item_id": "lem_9",
+        "original_statement_sha256": "86d38b1cf52556fe71c77473a77587fe24e7ae22af073d6d4d9b72b03bc5db34",
+        "kind": "corrected_statement",
+        "revised_statement": "Let t₀ > 0 and α > 1. Let w be a real-valued C¹ function on [t₀,∞), bounded below, with w′ absolutely continuous on every compact subinterval of [t₀,∞). The derivative at t₀ is the right derivative. Let θ and k be nonnegative real-valued functions on [t₀,∞), with θ Lebesgue measurable up to almost-everywhere equality and k Lebesgue integrable. If t w″(t) + α w′(t) + θ(t) ≤ k(t) for almost every t > t₀, then the positive part of w′ is Lebesgue integrable on the ray, w has a finite real limit at infinity, and θ is Lebesgue integrable on the ray.",
+        "changes": [
+          {
+            "before": "Lemma A.6 assumes w is C¹ and imposes equation (88) almost everywhere.",
+            "after": "Keep C¹ on the ray and require w′ to be locally absolutely continuous there.",
+            "reason": "This permits the fundamental theorem of calculus for t^α w′ on compact intervals and rules out singular variation invisible to (88)."
+          },
+          {
+            "before": "Lemma A.6 assumes θ is nonnegative.",
+            "after": "Require θ to be nonnegative and Lebesgue measurable up to almost-everywhere equality on the ray.",
+            "reason": "The Lebesgue integral in the conclusion requires measurability, which (88) alone does not imply."
+          },
+          {
+            "before": "The source defines the data on [t₀,∞). The previous Lean interface imposed global C² regularity and global nonnegativity of θ and k.",
+            "after": "Scope regularity and nonnegativity to [t₀,∞) and use the derivative within the ray at the endpoint.",
+            "reason": "The estimates use values on the source domain, including the right derivative in the initial term."
+          }
+        ],
+        "evidence": [
+          "Source. The proof of Lemma A.6 integrates the derivative of t^α w′ to obtain equation (89) from equation (88).",
+          "Mathematical deduction from the supplied semantic review for lem_9, round 1. For t₀ = 1 and α = 2, concatenate the functions G(t) = n² + (2n+1) C(t−n) on [n,n+1], with C the Cantor staircase. Then G is continuous with G′ = 0 almost everywhere and G(t)/t² ≥ 1/4. The primitive w of G(t)/t² is C¹, bounded below, and satisfies (88) with θ = k = 0, while its positive derivative is not integrable and w diverges.",
+          "Mathematical deduction from the supplied semantic review for lem_9, round 1. With w = 0 and k the indicator of [1,2], the indicator θ of a non-Lebesgue-measurable subset of [1,2] satisfies (88) pointwise but lacks the claimed integral.",
+          "Mathematical deduction. Local absolute continuity of w′ makes t^α w′ absolutely continuous on every compact subinterval of the positive ray and gives the product-rule identity almost everywhere."
+        ],
+        "limitations": [
+          "The result assumes local absolute continuity of w′ and measurability of θ. Lemma A.6 as extracted states neither condition."
+        ],
+        "nonvacuity": "For any t₀ > 0 and α > 1, take w(t) = t^(1−α), θ = 0 and k = 0 on the ray. Then w is bounded below by zero and the differential inequality holds with equality."
+      }
+    },
+    "lem_10": {
+      "source_relation": "original",
+      "lean_sha256": "ae293259b801adf7a9c8fe52da46eb64717a723ff870a4036bc9d353b4533422"
+    },
+    "def_1": {
+      "source_relation": "original",
+      "lean_sha256": "fe72987b4adb79a02ada33d927f5fef84842ff23a366b70a2ad07ed8802ee615"
+    },
+    "algo_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "78278651af76c49de1dee9a7717c92ddb52fa168deb19ca25d6a6b27bf82b193",
+      "statement_revision": {
+        "item_id": "algo_1",
+        "original_statement_sha256": "80125090874bdc5d4ddb29dcbadc037e90a97cf2a59dc3be4ee8caf1086ad0ff",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, A a fixed maximally monotone operator on H, α a fixed real scalar, s>0, and λₖ+s>0 for all integers k≥1. For k≥1 set αₖ=1−α/k and yₖ=xₖ+αₖ(xₖ−xₖ₋₁). The recurrence xₖ₊₁=yₖ−sA_{λₖ+s}(yₖ) is equivalent at every step to xₖ₊₁=(λₖ/(λₖ+s))yₖ+(s/(λₖ+s))J_{(λₖ+s)A}(yₖ).",
+        "changes": [
+          {
+            "before": "The operator A and scalar α are denoted by fixed symbols in the recurrence.",
+            "after": "A and α are explicit outer parameters. The recurrence evaluates the canonical Yosida map of A.",
+            "reason": "This keeps the operator and momentum parameter fixed across all iterations."
+          },
+          {
+            "before": "The Yosida parameter is written λₖ+s.",
+            "after": "For every update index k ≥ 1, require λₖ+s > 0.",
+            "reason": "Definition def_1 defines the regularization at positive parameters."
+          },
+          {
+            "before": "The ambient space is written H.",
+            "after": "H is a complete real inner-product space.",
+            "reason": "This is the Hilbert space in def_1."
+          },
+          {
+            "before": "The paper states that the two updates are equivalent.",
+            "after": "State both directions for the same A and the same data at each step.",
+            "reason": "The canonical resolvent formula converts one right-hand side to the other."
+          }
+        ],
+        "evidence": [
+          "The source gives both (RIPA) and (41), using the resolvent and positive-parameter Yosida definitions of def_1."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H=ℝ, A the everywhere zero operator, λₖ=s=1, and xₖ=yₖ=0."
+      }
+    },
+    "algo_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "8c2956d9b499eef758873855a56055bc72193ccb8f1d3b2f055a33c3ed4e08f0",
+      "statement_revision": {
+        "item_id": "algo_2",
+        "original_statement_sha256": "39a1d451ca1979a9b700dc472938339679602376e3311b76671816d9878aaa72",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, A a fixed maximally monotone operator on H, α a fixed real scalar, s>0, and λₖ+s>0 for all integers k≥1. For k≥1 set αₖ=1−α/k and yₖ=xₖ+αₖ(xₖ−xₖ₋₁). Given any perturbation sequence fₖ in H, the recurrence is xₖ₊₁=(yₖ+s fₖ)−s A_{λₖ+s}(yₖ+s fₖ).",
+        "changes": [
+          {
+            "before": "The operator A and scalar α are denoted by fixed symbols in the recurrence.",
+            "after": "A and α are explicit outer parameters. The recurrence evaluates the canonical Yosida map of A.",
+            "reason": "This keeps the operator and momentum parameter fixed across all iterations."
+          },
+          {
+            "before": "The Yosida parameter is written λₖ+s.",
+            "after": "For every update index k ≥ 1, require λₖ+s > 0.",
+            "reason": "Definition def_1 defines the regularization at positive parameters."
+          },
+          {
+            "before": "The ambient space is written H.",
+            "after": "H is a complete real inner-product space.",
+            "reason": "This is the Hilbert space in def_1."
+          }
+        ],
+        "evidence": [
+          "The source gives (69) with the perturbed argument inside the Yosida regularization."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H=ℝ, A the everywhere zero operator, λₖ=s=1, and xₖ=yₖ=fₖ=0."
+      }
+    },
+    "def_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "96d607bbfaa851e7a6290622bd903c4914f7f75b378b7cace1e5ed87e3221701",
+      "statement_revision": {
+        "item_id": "def_4",
+        "original_statement_sha256": "2cf4147c7db31c4d7fda24edb79af78cee167d7db7afa0afbb495250abd3d3e5",
+        "kind": "faithful_clarification",
+        "revised_statement": "On a real Hilbert space, let A be maximally monotone with nonempty zero set S=A⁻¹(0). A has quadratic growth if there exists a single ν>0 such that for every x, x*∈A(x), and z∈S, ⟨x*,x−z⟩≥ν dist(x,S)².",
+        "changes": [
+          {
+            "before": "The existing predicate takes S and ν as arguments.",
+            "after": "Use the zero set of A and existentially quantify a single positive ν in the operator-level predicate.",
+            "reason": "This is the scope of ν in (82)."
+          },
+          {
+            "before": "The space and the distance domain are implicit in (82).",
+            "after": "Require a real Hilbert space and its nonempty zero set.",
+            "reason": "The supplied def_1 uses a Hilbert space and ext_def_1 defines the distance for a nonempty set."
+          }
+        ],
+        "evidence": [
+          "Equation (82) supplies the bound. The source says there is ν>0. The distance convention is in ext_def_1."
+        ],
+        "limitations": [],
+        "nonvacuity": "The identity operator on ℝ has zero set {0} and satisfies (82) with ν=1."
+      }
+    },
+    "lem_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "463e1403e44242334ebefe0cea889b1d60975d9311c870749df59149439b7c17",
+      "statement_revision": {
+        "item_id": "lem_1",
+        "original_statement_sha256": "408f1f4c6b184c9e44a7319f4e32c92af23150905c9e3aea625b7e70e32a25d1",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and A a maximally monotone operator on H. Fix t₀>0, α∈ℝ, z∈A⁻¹(0), and a continuous positive function λ on D=[t₀,∞). Suppose x:D→H is differentiable within D, with v its within-domain derivative, and for every t>t₀ suppose v has within-domain derivative −((α/t)v(t)+A_{λ(t)}(x(t))). Define h_z(t)=½‖x(t)−z‖². For every t≥t₀, h_z''(t)+(α/t)h_z'(t)+λ(t)‖A_{λ(t)}(x(t))‖²≤‖v(t)‖², with derivatives taken within D, in particular from the right at t₀.",
+        "changes": [
+          {
+            "before": "The assumptions of equation (12) and the definition (13) are referenced implicitly.",
+            "after": "Use a positive continuous λ and a trajectory differentiable within the forward ray with the velocity equation at interior times.",
+            "reason": "These are the data and equation in the supplied def_2."
+          },
+          {
+            "before": "The paper writes h_z˙ and h_z¨ on [t₀,∞).",
+            "after": "Use within-ray derivatives and retain the initial-time estimate.",
+            "reason": "The phase equation and continuity imply the needed derivative of the velocity at the endpoint."
+          },
+          {
+            "before": "The existing encoding takes a Yosida selection.",
+            "after": "Use the canonical Yosida map of A.",
+            "reason": "The approximation is single-valued by the canonical graph equality in def_1."
+          }
+        ],
+        "evidence": [
+          "The source gives (13)–(16) and includes t=t₀ in (14). The supplied def_2 fixes the interpretation of (12) on a ray.",
+          "Mathematical deduction: the derivative of v+(α/t)x is −(α/t²)x−A_{λ(t)}(x). A continuous primitive extends this expression for v to t₀, and the derivative of x from the right identifies its endpoint value."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H=ℝ, the zero operator, a constant positive λ, and the constant zero trajectory."
+      }
+    },
+    "lem_6": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "fbe313f560a21d6ad1f83e26abaef0bb0ece50b5b785dac4c06aeb5fed13c573",
+      "statement_revision": {
+        "item_id": "lem_6",
+        "original_statement_sha256": "756def15dc2aa2ab1925512e19944f86cd0900b6df801d19416f3a4a668c61f5",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, A a maximally monotone operator on H, α∈ℝ, and t₀>0. Suppose λ is measurable on [t₀,∞) and satisfies λ(t)≥λ̲>0 there. Suppose f is Bochner integrable on [t₀,T] for every T>t₀. For arbitrary x₀,v₀∈H there exists a unique x on [t₀,∞) such that x and its within-domain derivative v are absolutely continuous on each [t₀,T], v′(t)+(α/t)v(t)+A_{λ(t)}(x(t))=f(t) for almost every t>t₀, x(t₀)=x₀, and x has right derivative v₀ at t₀. Uniqueness is equality at every t in the forward ray.",
+        "changes": [
+          {
+            "before": "The source references the Yosida operator and the strong solution of (85).",
+            "after": "Use the canonical Yosida map of the fixed operator A and the StrongSecondOrderSolution predicate on the ray.",
+            "reason": "Definitions def_1 and ext_def_2 give these meanings."
+          },
+          {
+            "before": "The prior encoding asserted an integral equation on each finite horizon under additional phase-space hypotheses.",
+            "after": "State global existence and uniqueness of the original strong solution under measurability and local integrability of the source data.",
+            "reason": "The finite-horizon phase equation (86) is a proof device for the strong solution in (85)."
+          }
+        ],
+        "evidence": [
+          "The source states global existence and uniqueness in Lemma A.1 and supplies the phase-space formulation in equation (86).",
+          "The initial right derivative and absolute continuity conditions expand ext_def_2."
+        ],
+        "limitations": [],
+        "nonvacuity": "For H=ℝ, the zero operator, constant λ=1, f=0, and v₀=0, a constant x equal to x₀ is a strong solution."
+      }
+    },
+    "lem_7": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "aec5a730c1042d18d868e458b45fc96f1f81f1c976713e55d9735cebfb07da5a",
+      "statement_revision": {
+        "item_id": "lem_7",
+        "original_statement_sha256": "3324f08ca73622cd7448df08f4e3099c86ed0099c2c114018667ae159a42e549",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let A be maximally monotone on a real Hilbert space. For γ,δ>0 and x,y,z in H with z∈A⁻¹(0), ‖γA_γ(x)−δA_δ(y)‖≤2‖x−y‖+2‖x−z‖|γ−δ|/γ.",
+        "changes": [
+          {
+            "before": "The source inequality is quantified over t≥t₀ although no term of (87) depends on t.",
+            "after": "State the same inequality without an unused time variable.",
+            "reason": "The quantifier is equivalent to the unquantified claim since t=t₀ is allowed."
+          },
+          {
+            "before": "The old encoding admitted incomplete real inner-product spaces.",
+            "after": "Require completeness of the real inner-product space.",
+            "reason": "The source H is the Hilbert space of def_1."
+          }
+        ],
+        "evidence": [
+          "Equation (87) and the positive-parameter Yosida graph in def_1 give exactly the listed terms."
+        ],
+        "limitations": [],
+        "nonvacuity": "The zero operator on ℝ has a nonempty zero set and all positive Yosida parameters are available."
+      }
+    },
+    "lem_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "ba41a87494e954656b4e76d824653128657bf6fb95c8a60a6bb5a72c2c5cce7d",
+      "statement_revision": {
+        "item_id": "lem_3",
+        "original_statement_sha256": "db48100d5638f81a0af65296cafdca1dd934d81fbeccb29238e6464894db2ac6",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, xₖ and yₖ sequences in H, z ∈ H, and αₖ real coefficients. For every integer k ≥ 1 assume αₖ ≥ 0 and yₖ = xₖ + αₖ(xₖ − xₖ₋₁). Define hⱼ = ½‖xⱼ − z‖² for all j ≥ 0. Then for every k ≥ 1, (hₖ₊₁ − hₖ) − αₖ(hₖ − hₖ₋₁) − ⟨xₖ₊₁ − yₖ, xₖ₊₁ − z⟩ + ½‖xₖ₊₁ − yₖ‖² = ½(αₖ + αₖ²)‖xₖ − xₖ₋₁‖².",
+        "changes": [
+          {
+            "before": "The extracted lemma uses ℋ, the momentum points yₖ, and the anchors hⱼ by reference.",
+            "after": "The declaration specifies the real Hilbert space and expands yₖ and hⱼ. It requires nonnegative momentum coefficients at positive indices and uses x₀ in the first step.",
+            "reason": "The final review identified the ambient completeness and coefficient-domain mismatches. Equations (43) and (45) specify the anchor and momentum point."
+          }
+        ],
+        "evidence": [
+          "Lemma 3.3, equations (44) and (45), uses k ≥ 1 and the inertial extrapolation from RIPA.",
+          "The supplied final review identifies both Lean encoding discrepancies."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take any real Hilbert space, arbitrary xₖ and z, and αₖ = 0 with yₖ = xₖ."
+      }
+    },
+    "lem_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "92d39b6e507ac1c6eed8e9928371b416c9ada54aa023886aa1f6d3697a0b1e98",
+      "statement_revision": {
+        "item_id": "lem_2",
+        "original_statement_sha256": "31b2699de53eda1d3174bc81d88fbb24d8a3724a8fdd075c94dceb15b9eeb985",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, A a maximally monotone operator on H, z ∈ A⁻¹(0), α ∈ ℝ, and t₀ > 0. Let λ be continuous and positive on D = [t₀,∞), and let x be differentiable within D, with v its within-domain derivative. For each t > t₀ assume v has within-domain derivative −((α/t)v(t) + A_{λ(t)}(x(t))), where A_λ is the Yosida regularization of A. Suppose ε > 0 and λ(t)α²/t² ≥ 1 + ε for all t ≥ t₀. Define h_z(t) = ½‖x(t) − z‖². Then, for every t ≥ t₀, h_z″(t) + (α/t)h_z′(t) + ε‖v(t)‖² + (αλ(t)/t)(‖v‖²)′(t) + λ(t)‖v′(t)‖² ≤ 0, where the derivatives are within D, including the right derivatives at t₀.",
+        "changes": [
+          {
+            "before": "The extracted lemma invokes the trajectory, regularization, and anchor from equations (12) and (13).",
+            "after": "The interface states the monotone operator, the positive continuous λ on the closed ray, the within-ray trajectory derivatives, the interior equation (12) with the canonical Yosida regularization, and the anchor formula.",
+            "reason": "These expansions follow the supplied interfaces for the anchor and Lemma 2.2. The continuous data and equation imply the endpoint derivative."
+          }
+        ],
+        "evidence": [
+          "The supplied revised statement of Lemma 2.2 gives equation (14) on the closed ray with right derivatives at the endpoint.",
+          "Lemma 2.3 substitutes the equation of motion into (14) and expands the Hilbert norm square."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take the zero operator, a constant trajectory, t₀ = 1, α = 1, ε = 1, and λ(t) = 2t² on the ray."
+      }
+    },
+    "thm_3": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "0115c4e7d00e01e94d81bacc9347bab086a443e08e4c617c219c99082808f7ae",
+      "statement_revision": {
+        "item_id": "thm_3",
+        "original_statement_sha256": "d6b3aa7966bda2d1952ce4ecd72cc0b4f86407b195b508d4ffb847ac6a4325d0",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, A a maximally monotone operator on H with S=A⁻¹(0) nonempty, and t₀>0. Let x:ℝ→H be twice continuously differentiable and f:ℝ→H. Let α>2 and ε>2/(α−2), and put λ(t)=(1+ε)t²/α². For all t>t₀ suppose x″(t)+(α/t)x′(t)+A_{λ(t)}(x(t))=f(t), where A_λ is the Yosida regularization. Suppose t↦t³‖f(t)‖² and t↦t‖f(t)‖ are Lebesgue integrable on [t₀,∞). Then x(t) converges weakly as t→∞ to a point of S, and there is a real constant C such that ‖x′(t)‖≤C/t for all t≥t₀.",
+        "changes": [
+          {
+            "before": "The extracted theorem assumes a solution on [t₀,∞) of equation (64).",
+            "after": "The Lean trajectory is given by a globally C² function on ℝ, with the equation required at t>t₀ and its ordinary derivative used at t₀.",
+            "reason": "The existing trajectory regularity yields absolute continuity of the differentiated energy on compact intervals. Under this assumption the ordinary derivative at t₀ equals the within-ray right derivative."
+          },
+          {
+            "before": "The extracted theorem states weighted integrability and an asymptotic O(1/t) estimate.",
+            "after": "The declaration uses Lebesgue integrability on the closed ray and gives one uniform bound C/t for all t≥t₀.",
+            "reason": "The initial singleton has measure zero. For a C² trajectory on a positive ray, continuity of the velocity on compact intervals makes the uniform and eventual O(1/t) forms equivalent."
+          }
+        ],
+        "evidence": [
+          "Theorem 4.1, equation (64), supplies the forced dynamics, parameters and weighted integrability assumptions.",
+          "Theorem 4.1, equations (65), (66) and (68), supplies the pointwise and integrated energy inequalities.",
+          "Mathematical deduction: integrability of the squared scaled residual with weight 1/t guarantees points with small residual in each sufficiently late fixed multiplicative interval. The O(1/t) velocity estimate controls the displacement within such an interval, allowing the weak cluster point argument without an additional hypothesis on the derivative of the residual."
+        ],
+        "limitations": [
+          "This variant covers trajectories that have a globally twice continuously differentiable extension to ℝ. In particular, it does not establish the result for trajectories of lower regularity on the ray."
+        ],
+        "nonvacuity": "Take A to be the zero operator with f and x′ identically zero, t₀=1, α=3 and ε=3. Every constant trajectory meets the hypotheses."
+      }
+    },
+    "lem_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "9c1cf16abfdf9b89ae5c0be9e170523d00919d3697cee3a3f7f15dfa7727b334",
+      "statement_revision": {
+        "item_id": "lem_4",
+        "original_statement_sha256": "0a0a1653a2c6d4ba362cfcedc5900df56ed80b3f804668aa28f0ae693cbd9daa",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let A be a maximally monotone operator on a real Hilbert space H and let z belong to A⁻¹(0). Let x and y be generated by RIPA with s > 0, momentum coefficients αₖ = 1 − α/k satisfying 0 ≤ αₖ ≤ 1, and λₖ + s > 0 at each k ≥ 1. Set hⱼ = ½‖xⱼ − z‖² for j ≥ 0. For every k ≥ 1, (hₖ₊₁ − hₖ) − αₖ(hₖ − hₖ₋₁) + s λₖ ‖A_{λₖ+s}(yₖ)‖² ≤ αₖ ‖xₖ − xₖ₋₁‖².",
+        "changes": [
+          {
+            "before": "The extracted statement invokes the RIPA objects implicitly. The prior Lean interface also required λₖ ≥ 0 at all indices.",
+            "after": "Use the declared RIPA recurrence with s > 0 and λₖ + s > 0 at active indices. State the anchor formula explicitly, including the initial anchor h₀.",
+            "reason": "The round 1 semantic review identified the extra sign requirement. The source estimate drops only the nonnegative term s²‖A_{λₖ+s}(yₖ)‖²/2."
+          }
+        ],
+        "evidence": [
+          "Supplied RIPA statement (41), anchor definition (43), and Lemma 3.4 inequality (46).",
+          "Deduction from the supplied proof: λₖ + s > 0 suffices for cocoercivity, and the discarded square term is nonnegative for any λₖ."
+        ],
+        "limitations": [],
+        "nonvacuity": "The zero operator with constant iterates, α = 1, s = 1 and λₖ = −1/2 satisfies all assumptions."
+      }
+    },
+    "thm_4": {
+      "source_relation": "original",
+      "lean_sha256": "f25ad800b281a3ad5817e866044636746da8b19ff0ba160b51ad199fa27d4f29"
+    },
+    "prop_1": {
+      "source_relation": "original",
+      "lean_sha256": "cf945ba46cdbeda03f1ae50858ca5540af70d91167ea347aa78063b0d063865b"
+    },
+    "lem_5": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "8f173d8ff5a3775da85c37d64359c6f85718149efea6494ac837a3b45ff0994a",
+      "statement_revision": {
+        "item_id": "lem_5",
+        "original_statement_sha256": "9248dacf9b08e9a092b412fc4a3f7dcbb64058098f5b7c825b531c808e07cfc3",
+        "kind": "corrected_statement",
+        "revised_statement": "Let A be a maximally monotone operator on a real Hilbert space and let z belong to S = A⁻¹(0). Let s > 0, α > 2, ε > 0, αₖ = 1 − α/k, λₖ = (1 + ε)s k²/α² and β = (1 + ε)/α. Let x and y satisfy RIPA for k ≥ 1 with these parameters, and set hⱼ = ½‖xⱼ − z‖² for j ≥ 0. For every integer k ≥ 1 with k ≥ α, (hₖ₊₁ − hₖ) − αₖ(hₖ − hₖ₋₁) + ε‖xₖ − xₖ₋₁‖² + βk(‖xₖ₊₁ − xₖ‖² − ‖xₖ − xₖ₋₁‖²) ≤ 0.",
+        "changes": [
+          {
+            "before": "Equation (48) for all integers k ≥ 1.",
+            "after": "Equation (48) at every integer k ≥ 1 satisfying k ≥ α.",
+            "reason": "The norm-square term discarded by the argument has coefficient αₖ, which is nonnegative on this range. The original universal claim has a counterexample."
+          },
+          {
+            "before": "RIPA and h are referenced implicitly, with S assumed nonempty and the claim stated for every z ∈ S.",
+            "after": "Use canonical RIPA and the explicit half-squared-distance formula, including at index zero. Quantify directly over z ∈ S.",
+            "reason": "These are the referenced algorithm and anchor. The chosen point witnesses the nonemptiness needed in the proof."
+          }
+        ],
+        "evidence": [
+          "Lemma 3.5, equations (47)–(50), and Lemma 3.4, equation (46).",
+          "Mathematical deduction: take H = ℝ, A(x) = {0}, α = 3, ε = 1, s = 1, x₀ = 0, x₁ = 1 and z = 0. The RIPA step at k = 1 gives α₁ = −2 and x₂ = y₁ = −1. The left side of (48) is 0 + 1 + 1 + 2 = 4."
+        ],
+        "limitations": [
+          "The corrected estimate covers the entire tail k ≥ α. The original inequality can fail at indices with negative αₖ."
+        ],
+        "nonvacuity": "For every α > 2 this tail contains infinitely many indices. The zero operator with any initial pair gives a RIPA trajectory, and the correction also allows other maximally monotone operators with zeros."
+      }
+    },
+    "rem_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "ed3b1da7864461dd4c081c40e9512f3a756ffe730d7bdb3f191744ec544a807a",
+      "statement_revision": {
+        "item_id": "rem_1",
+        "original_statement_sha256": "04f4cebf2a97da39b2474fd54cdd02b9ee1fb825a38d2e39b7fcf39e976fdaeb",
+        "kind": "restricted_variant",
+        "revised_statement": "Let A be maximally monotone on a real Hilbert space and suppose S = A⁻¹(0) is nonempty. Let s > 0, α > 2, ε > (2 + s)/(α − 2), αₖ = 1 − α/k and λₖ = (1 + s/2 + ε)(2s/α²)k² for k ≥ 1. Let x and y be generated by the perturbed RIPA recurrence with errors f. Suppose there are a real C and a positive p such that ‖fₖ‖ ≤ C/(k + 1)^(2 + p) for all k ≥ 0. For k ≥ 1 the shifted input vₖ = yₖ + sfₖ equals xₖ + αₖ(xₖ − xₖ₋₁) + sfₖ, and the next iterate is λₖ/(λₖ+s) times vₖ plus s/(λₖ+s) times J_{(λₖ+s)A}(vₖ). There is a constant B such that ‖xₖ₊₁ − xₖ‖ ≤ B/k for all k ≥ 1, the series ∑ₖ k‖xₖ − xₖ₋₁‖² is finite, and x and y converge weakly to a common point of S.",
+        "changes": [
+          {
+            "before": "Perturbations of order less than 1/k².",
+            "after": "A bound ‖fₖ‖ ≤ C/(k+1)^(2+p) for some p>0.",
+            "reason": "The positive extra power makes both weighted series in Theorem 4.2 summable. Any eventual bound of that power extends to this shifted bound by enlarging C over the finite initial segment."
+          },
+          {
+            "before": "The two interpretations and preservation of convergence properties are stated in prose.",
+            "after": "Exhibit the common shifted extrapolate and the corresponding weighted resolvent update, then state all iterate estimates and both weak limits of Theorem 4.2.",
+            "reason": "Equation (69) gives the single recurrence behind the two interpretations, and Theorem 4.2 gives the preserved conclusions."
+          }
+        ],
+        "evidence": [
+          "Remark 4.3, Equation (69), Theorem 4.2, and the supplied semantic report.",
+          "Mathematical deduction: the weighted terms are bounded by constant multiples of (k+1)^(-1-p) and (k+1)^(-1-2p). Little-o of inverse square by itself does not imply the required summability, as shown by fₖ = 1/(k² log k) for k ≥ 2 in ℝ."
+        ],
+        "limitations": [
+          "The admissibility assertion concerns a strictly higher power of decay. It does not establish admissibility of every little-o inverse-square error."
+        ],
+        "nonvacuity": "The class includes zero errors, finitely supported errors, and nonzero errors with norm proportional to (k+1)^(-2-p)."
+      }
+    },
+    "thm_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "9f6e5069ca205611877539aef2cc3d8776400c1302236dbe677dd7ecd0ae0710",
+      "statement_revision": {
+        "item_id": "thm_1",
+        "original_statement_sha256": "dfc2dbebfe0d9029f4afec95fcbfe6a0780093d4f5ea57407d457495e75a5845",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let A be a maximally monotone operator on a real Hilbert space H with S = A⁻¹(0) nonempty. Let t₀ > 0, α > 2, ε > 2/(α−2), and λ(t) = (1+ε)t²/α². Let x represent a trajectory in H whose first and second derivatives exist for t > t₀. Suppose x″(t) + (α/t)x′(t) + A_{λ(t)}(x(t)) = 0 for every t > t₀, with A_{λ(t)} the Yosida regularization. Then x(t) converges weakly as t tends to infinity to a point of S, and both ‖x′(t)‖ and ‖x″(t)‖ tend to zero.",
+        "changes": [
+          {
+            "before": "The source calls x a solution on [t₀,∞) and uses the notation A_{λ(t)} in (12).",
+            "after": "Represent x by a function of real time and require both derivatives and the equation on (t₀,∞), using the canonical Yosida regularization.",
+            "reason": "The source states (12) at t > t₀. The extension to other real inputs is arbitrary, and values outside the open ray cannot affect its derivatives or the conclusions at infinity."
+          }
+        ],
+        "evidence": [
+          "Theorem 2.1, Equation (12), Lemma 2.2 and Lemmas A.2, A.4–A.6.",
+          "Mathematical deduction formalized in Lean. Lemma A.4 shows continuity of the scaled residual whenever x is continuous on the open ray. The equation then makes x″ continuous on the ray. A smooth change of time that equals the identity on a tail allows Proposition 2.4 to be applied without assuming global C² regularity or residual derivative bounds."
+        ],
+        "limitations": [],
+        "nonvacuity": "Every constant trajectory at a zero of A is a solution for the stated parameters. The conditions also allow nonconstant solutions, including those of the scalar equation for the zero operator."
+      }
+    },
+    "thm_2": {
+      "source_relation": "original",
+      "lean_sha256": "d55b9f87a09aafd567b9c3d786b28a363be7b9fef0c89b963efd4b88618a3684"
+    },
+    "thm_5": {
+      "source_relation": "original",
+      "lean_sha256": "e2621693fb75284fa7af9486dbc2d6825f3eac4c2f5d19774d6f837277bdc414"
+    },
+    "thm_6": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "b609e19bdb0336a17482dd3ed1e53d033ade465113c2d4c9f101f46eb7623e8b",
+      "statement_revision": {
+        "item_id": "thm_6",
+        "original_statement_sha256": "b056c3d932e678935a990f19f7ec36fcecbb815a4480bd54a8b6708c818c152d",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and A a maximally monotone operator with nonempty zero set S = {z | 0 ∈ A(z)}. Suppose there is a single ν > 0 such that ⟨q, p − z⟩ ≥ ν dist(p,S)² for every p ∈ H, q ∈ A(p), and z ∈ S. Let s > 0, α > 2, and ε > 2/(α − 2). For each integer k ≥ 1, put λₖ = (1 + ε)s k²/α² and μₖ = λₖ + s. Suppose yₖ = xₖ + (1 − α/k)(xₖ − xₖ₋₁) and xₖ₊₁ = yₖ − s A_{μₖ}(yₖ), where A_{μₖ} is the Yosida regularization of A. Then dist(xₖ,S) tends to zero. If S = {z̄}, then xₖ tends to z̄ in norm.",
+        "changes": [
+          {
+            "before": "Equation (82) is assumed for some ν > 0, with its graph-point quantifier and the nonempty zero set supplied by the quadratic-growth definition.",
+            "after": "HasQuadraticGrowth A explicitly packages the nonempty zero set and the existence of a uniform ν > 0 with the graph-point inequality.",
+            "reason": "This uses the current interface of def_4 and exposes the hypotheses needed to interpret the paper's point-to-set distance."
+          },
+          {
+            "before": "The sequence is generated by (RIPA).",
+            "after": "RIPA uses the canonical Yosida map at λₖ + s, with s > 0 and both updates at every k ≥ 1.",
+            "reason": "This uses the current interface of algo_1. For a maximally monotone A and positive parameter, the Yosida graph is the singleton graph of the canonical map."
+          }
+        ],
+        "evidence": [
+          "Supplied def_4 gives equation (82) on graph points with one uniform positive constant and a nonempty zero set.",
+          "Supplied algo_1 gives s > 0, αₖ = 1 − α/k, and the equivalent Yosida and resolvent recurrences for all k ≥ 1.",
+          "The Lean dependency def_1 identifies paperYosidaApproximation with the singleton lift of the canonical Yosida regularization in paperYosidaApproximation_eq_foundation."
+        ],
+        "limitations": [],
+        "nonvacuity": "The identity operator on a real Hilbert space is maximally monotone with S = {0}, satisfies (82) with ν = 1, and its Yosida regularization defines the recurrence for arbitrary initial points and admissible parameters."
+      }
+    }
+  }
+}

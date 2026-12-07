@@ -1,0 +1,866 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Adly_First_order_inertial_algorithms_involving_dry_friction_damping_2021",
+  "completion_status": "partial_done",
+  "verification": {
+    "pipeline_completed_at": "2026-11-24T01:35:10.381559+00:00",
+    "run_id": "output3-1124-f165aebf",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 31,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_final_semantic_reviews": "passed",
+    "all_transitive_axiom_audits": "passed",
+    "lean_hash_line_endings": "LF"
+  },
+  "scope_note": "The listed Lean items passed the paper build, semantic review and transitive axiom audit. The item records document the scope of corrected and restricted statements.",
+  "unresolved_external_items": [
+    "ext_thm_4",
+    "ext_thm_5"
+  ],
+  "revised_statement_items": [
+    "ext_thm_4",
+    "ext_thm_5",
+    "algo_6",
+    "thm_7",
+    "rem_3",
+    "thm_2",
+    "thm_5",
+    "thm_6"
+  ],
+  "items": {
+    "ext_def_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "8e2455a52693fa92ae128c33b1782f8a651b3c27edd24a57943b2da9f1fd7227",
+      "statement_revision": {
+        "item_id": "ext_def_2",
+        "original_statement_sha256": "6506a712f10a62cd5a8d31f9ef84091ea4f58a4a4ee7f354a37c227d9227d0c1",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let F be a function from H to the extended reals with nonempty effective domain, no value −∞, and a convex epigraph in H × ℝ. For each x in the effective domain and each u in H, u belongs to the convex subdifferential ∂F(x) exactly when F(x) + ⟨u, y − x⟩ ≤ F(y) for every y in H. The graph of ∂F is the set of all (x, u) in H × H with u in ∂F(x). The subdifferential is empty off the effective domain.",
+        "changes": [
+          {
+            "before": "The paper specifies a proper convex function F with codomain ℝ ∪ {+∞}.",
+            "after": "Lean uses F with codomain EReal, assumes ERealFunction.IsProper F, and expresses convexity as convexity of the real epigraph.",
+            "reason": "Properness rules out −∞ and requires a nonempty domain. Convexity of the real epigraph expresses extended-real convexity."
+          },
+          {
+            "before": "The paper defines ∂F at points in the effective domain and describes its graph by membership.",
+            "after": "Lean gives the membership equivalence on the effective domain and uses the graph of the canonical, globally defined set-valued operator.",
+            "reason": "The canonical inequality yields an empty fiber off the effective domain for a proper F, so the graph contains exactly the paper's subgradient pairs."
+          }
+        ],
+        "evidence": [
+          "The supplied statement of ext_def_2 gives the membership inequality and the graph formula.",
+          "Foundation defines ERealFunction.IsProper, ERealFunction.effectiveDom, ERealFunction.epigraph, ERealFunction.subdifferential, and SetValuedOperator.graph. Symmetry of the real inner product and commutativity of extended-real addition give the order of terms displayed in the paper.",
+          "Mathematical deduction from properness and the canonical membership inequality. If x is outside the effective domain then F(x) = +∞. At a point y where F(y) is finite, the inequality for a subgradient at x would require +∞ ≤ F(y), which is impossible."
+        ],
+        "limitations": [],
+        "nonvacuity": "The constant zero function on the real Hilbert space ℝ is proper and convex, with effective domain ℝ."
+      }
+    },
+    "ext_def_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "f03923a160227764be4ef0268fd0badf45181c47818d79f5b89f062ee320b59d",
+      "statement_revision": {
+        "item_id": "ext_def_3",
+        "original_statement_sha256": "0b9bf58ea7b1f2e27ba269bfcb618213418832c2029323e695f34ffe9a49bf4b",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and F : H → ℝ ∪ {+∞}. For every g in H, the Fenchel conjugate F*(g) is the extended-real supremum over x in H of ⟨g, x⟩ − F(x).",
+        "changes": [
+          {
+            "before": "The Lean file recalled the conjugate with an arbitrary EReal-valued input on a real inner-product space.",
+            "after": "The pointwise formula is stated on a real Hilbert space with the explicit hypothesis F(x) ≠ −∞ for every x.",
+            "reason": "Excluding −∞ from the input represents precisely the original codomain ℝ ∪ {+∞}. The displayed inner product is in the paper's order."
+          }
+        ],
+        "evidence": [
+          "Supplied paper item ext_def_3 specifies the range of F and the pointwise supremum.",
+          "Final semantic review of ext_def_3 identifies the missing exclusion of −∞ for input values.",
+          "Foundation supplies ERealFunction.conjugate_apply. Symmetry of the real inner product identifies the two supremum expressions."
+        ],
+        "limitations": [],
+        "nonvacuity": "The constant zero function on the real Hilbert space ℝ is an admissible input."
+      }
+    },
+    "ext_thm_2": {
+      "source_relation": "original",
+      "lean_sha256": "d9137d44e8f3116b3afd22e047b21357c6398d4a5c04b95842c8fefab426f0a5"
+    },
+    "def_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "73b6f747f2a68f847dc33538d1c206cd973c026ac557cafe20262fd2693c7905",
+      "statement_revision": {
+        "item_id": "def_4",
+        "kind": "faithful_clarification",
+        "original_statement_sha256": "3423032022ab0001e90113869159e7799a390cfd7acdc083b3f66257011a79db",
+        "revised_statement": "Let H be a real Hilbert space, g : H → ℝ ∪ {+∞} a proper convex function, h > 0 the step size, and x_k ∈ H the iterate at index k. Define g_k : H → ℝ ∪ {+∞} by g_k(x) = (1/h)g(x_k + hx). For every x ∈ H, ∂g_k(x) = ∂g(x_k + hx).",
+        "changes": [
+          {
+            "before": "Equation (55) uses H, g, and h from the surrounding scheme.",
+            "after": "The scaling identity explicitly uses a real Hilbert space, a proper convex g, and a positive step size h.",
+            "reason": "This states the ambient and subdifferential conventions identified in the supplied review and records the step-size sign used by the existing identity."
+          },
+          {
+            "before": "The source writes g_k using an iterate indexed by k.",
+            "after": "The definition and identity take x_k as a parameter.",
+            "reason": "The formula at each index depends only on the iterate at that index, so arbitrary x_k states the same identity pointwise."
+          }
+        ],
+        "evidence": [
+          "Supplied equation (55) and its subdifferential identity.",
+          "Supplied round 1 semantic feedback for def_4 and the declared identification of the convex subdifferential in ext_def_2."
+        ],
+        "limitations": [],
+        "nonvacuity": "Every real Hilbert space admits proper convex functions, including the constant zero function, and the identity allows any positive step size and iterate."
+      }
+    },
+    "ext_def_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "8a106c73b81a83e0322238274c0d1b339221fc9ee6a1d6503392f8fcaad89636",
+      "statement_revision": {
+        "item_id": "ext_def_1",
+        "kind": "faithful_clarification",
+        "original_statement_sha256": "616a616c700422df763492718b2b7f006e58d8ba9d4deff2e65635fef6b0dabc",
+        "revised_statement": "Let H be a real Hilbert space. A function φ : H → ℝ satisfies the dry-friction property (DF) when φ is convex and continuous, its minimum is 0 and is attained at 0, and 0 belongs to the interior of the convex subdifferential ∂φ(0).",
+        "changes": [
+          {
+            "before": "The source denotes the ambient real Hilbert space by H.",
+            "after": "The predicate requires a complete real inner-product space.",
+            "reason": "Completeness makes the source's ambient-space convention explicit."
+          }
+        ],
+        "evidence": [
+          "Supplied dry-friction definition and round 1 semantic feedback for HasDryFriction."
+        ],
+        "limitations": [],
+        "nonvacuity": "The norm on a real Hilbert space is a continuous convex function with minimum 0 at the origin and has the open unit ball in its subdifferential there."
+      }
+    },
+    "ext_thm_1": {
+      "source_relation": "original",
+      "lean_sha256": "407949065734e769e79673541a48a2fd90ce2f223595c382d885f02c202ac9f4"
+    },
+    "ext_thm_3": {
+      "source_relation": "original",
+      "lean_sha256": "7efbd8d231e1ad556adc335afd6f486f96fafa35ca1d61c8495feca115086e89"
+    },
+    "ext_thm_4": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "84499abc97f1ce4cc19915711b0182a77375ed401774f38c8f31d17cbeef854e",
+      "statement_revision": {
+        "item_id": "ext_thm_4",
+        "original_statement_sha256": "7062f5998900b4e62bbb4c0b37560f0eaa13714a487da713c1d64fc21f1ce4a5",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let F : H → ℝ ∪ {+∞} be proper, lower semicontinuous and convex, and let u₀ lie in the effective domain of F. Let γ : ℝ → ℝ be nonnegative and integrable on every [0,T] with T > 0, and let b : ℝ → H be Lipschitz. Assume that F(0) is finite or that γ is square-integrable on every [0,T] with T > 0. For every T > 0 there is a unique trajectory on [0,T], continuous and absolutely continuous there, satisfying u(0) = u₀ and −(u̇(t) + γ(t)u(t) + b(t)) ∈ ∂F(u(t)) for Lebesgue-almost every t ∈ [0,T]. Uniqueness is equality of any two such trajectories at every time in [0,T].",
+        "changes": [
+          {
+            "before": "The statement specifies a proper lower semicontinuous convex F. The previous Lean encoding used a continuous real-valued F.",
+            "after": "The declaration subdifferential_evolution_well_posed_ereal takes an extended-real F with no value −∞, nonempty effective domain, a convex epigraph and lower semicontinuity. The inclusion uses ∂F directly. The real-valued specialization retains the existing declaration name for callers.",
+            "reason": "This restores the function class and subdifferential identified by ext_def_2 and the semantic report."
+          },
+          {
+            "before": "The reference to Theorem 7 leaves the permissible initial data implicit in the supplied statement.",
+            "after": "The initial point u₀ must lie in the effective domain of F, and a strong solution is stated explicitly as an absolutely continuous trajectory with the differential inclusion almost everywhere.",
+            "reason": "Finiteness at u₀ bounds the initial Moreau energy. The available source context does not resolve the initial-data convention of Theorem 7."
+          },
+          {
+            "before": "The extracted statement asks for locally integrable nonnegative γ under the implicit hypotheses of Theorem 7.",
+            "after": "In addition to local integrability and nonnegativity, either F(0) is finite or γ is locally square-integrable.",
+            "reason": "These are sufficient conditions for the uniform L² estimate on the regularized subgradient in this proof."
+          }
+        ],
+        "evidence": [
+          "The supplied statement cites Brézis, Theorem 3.6 and Proposition 3.12, and Attouch–Buttazzo–Michaille, Theorem 17.2.5. The supplied source context does not state the hypotheses of Theorem 7.",
+          "The supplied semantic review identifies extended-real-valued F as part of the target and leaves the initial-data convention unresolved.",
+          "Mathematical deduction in the Lean proof. When F(0) is finite, the subgradient inequality tested at the origin bounds the adverse damping term by an integrable multiple of γ. For square-integrable γ, Young's inequality and the trajectory bound control the same term.",
+          "Mathematical deduction in the Lean proof. Finiteness at the initial point controls the Moreau energy at time zero, and monotonicity gives uniqueness on the finite interval."
+        ],
+        "limitations": [
+          "This variant leaves open existence when F(0) is infinite and γ is locally integrable but fails to be locally square-integrable.",
+          "Initial points outside the effective domain are excluded. The supplied source context does not establish whether the cited result includes such points or whether it uses either sufficient condition on the damping."
+        ],
+        "nonvacuity": "The indicator of a nonempty proper closed convex set containing the origin is a proper extended-real lower semicontinuous convex example with +∞ values and permits locally integrable γ. The indicator of a nonempty closed convex set away from the origin is covered with constant nonnegative γ. Any point in the corresponding set is valid initial data, and constant b is Lipschitz."
+      }
+    },
+    "ext_lem_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "f4ca2e82533d5c4d792d97f1c3b359817d2c44ed0669e98bee9d489e9bccebe5",
+      "statement_revision": {
+        "item_id": "ext_lem_1",
+        "kind": "faithful_clarification",
+        "original_statement_sha256": "7cbf75d2f5caefafffc368a02f77f5d75076e9538573cf0005533acc443e607c",
+        "revised_statement": "Let H be a real Hilbert space and let φ : H → ℝ be convex and lower semicontinuous with minimum 0 attained at 0. The following four conditions are equivalent: (i) 0 belongs to the interior of ∂φ(0); (ii) there exists r > 0 such that the open ball B(0,r) is contained in ∂φ(0); (iii) there exists r > 0 such that φ(ξ) ≥ r‖ξ‖ for every ξ ∈ H; (iv) there exists r > 0 such that 0 ∈ ∂φ*(g) whenever ‖g‖ ≤ r, where φ* is the Fenchel conjugate.",
+        "changes": [
+          {
+            "before": "The source denotes the ambient real Hilbert space by H.",
+            "after": "The Lean ambient space is a complete real inner-product space.",
+            "reason": "Completeness makes the source's Hilbert-space convention explicit."
+          },
+          {
+            "before": "The source says that all four conditions are equivalent. The previous encoding related condition (i) to a conjunction.",
+            "after": "The conclusion pairs (i) with each of (ii), (iii), and (iv) in a separate equivalence.",
+            "reason": "Each condition independently implies (i), as the source requires."
+          },
+          {
+            "before": "Condition (iv) is stated in terms of the Fenchel conjugate. The previous encoding used a shifted primal subgradient.",
+            "after": "Condition (iv) directly uses the canonical Fenchel conjugate and subdifferential.",
+            "reason": "This follows the named construction in the source and uses subgradient inversion in the proof."
+          }
+        ],
+        "evidence": [
+          "Supplied Lemma 1 from Adly (2017), conditions (i)–(iv).",
+          "Supplied round 1 semantic feedback for ext_lem_1, conclusion and ambient-space findings."
+        ],
+        "limitations": [],
+        "nonvacuity": "On any real Hilbert space, the norm is a continuous convex function with minimum 0 at the origin and satisfies the four equivalent conditions."
+      }
+    },
+    "def_1": {
+      "source_relation": "original",
+      "lean_sha256": "acbb5484bf6536a65b455543906d37f2ee46820132cb6af8c025cce473190f43"
+    },
+    "ext_thm_5": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "074f6fc035a9c8a63a2adb5f9b83a0c9c2a76052f8300cb74d32d1cd83529517",
+      "statement_revision": {
+        "item_id": "ext_thm_5",
+        "original_statement_sha256": "a6d143654be31429a635bbd24c7c8a391555aaf7d3ae659225cc05ea5001a79c",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a complete real Hilbert space. Let phi, f : H -> R, with phi convex and continuous, attaining its minimum 0 at the origin, and with 0 in the interior of its convex subdifferential at 0. Suppose f has gradient g everywhere, g is globally Lipschitz, and f is bounded from below. On [t0, infinity), suppose gamma is nonnegative, integrable on every compact initial interval and uniformly bounded in absolute value. Given functions x, v, a defined on all real times with x' = v and v' = a at every real time, suppose at every t >= t0 there is p in the convex subdifferential of phi at v(t) such that a(t) + gamma(t) v(t) + p + g(x(t)) = 0. Assume E(t) = ||v(t)||^2/2 + f(x(t)) is absolutely continuous on every interval [t0,T] with T >= t0. Then ||v|| is integrable on [t0,infinity), x(t) converges to a point xInf, and -g(xInf) belongs to the convex subdifferential of phi at 0. If -g(xInf) is outside the frontier of that subdifferential, there is t1 >= t0 with x(t) = xInf for every t >= t1.",
+        "changes": [
+          {
+            "before": "Damping is nonnegative and locally integrable in the extracted Theorem 7 hypotheses.",
+            "after": "Damping is also uniformly bounded in absolute value on the trajectory ray.",
+            "reason": "The checked counterexample with exponentially growing damping violates the asserted equilibrium inclusion, and the bounded coefficient ensures gamma times v tends to zero."
+          },
+          {
+            "before": "Every solution of (HBDF) under the extracted Theorem 7 hypotheses.",
+            "after": "Use a pointwise differentiable trajectory and velocity on all real times with the inclusion everywhere on the ray and absolute continuity of the energy on compact intervals.",
+            "reason": "These hypotheses cover the pointwise chain-rule and speed-derivative proof, with energy absolute continuity for the integrated dissipation inequality."
+          },
+          {
+            "before": "The extracted hypotheses cite smoothness and Lipschitz continuity of the gradient.",
+            "after": "Require a global lower bound for f, and explicitly use a complete real Hilbert space.",
+            "reason": "The lower bound converts the energy inequality into a uniform bound for the total speed integral. Completeness gives a limit for the trajectory."
+          }
+        ],
+        "evidence": [
+          "Source target ext_thm_5 refers to Theorem 7 for (DF), the damping assumptions and equation (65).",
+          "Item-local source reviews include a Lean-checked unbounded damping counterexample and the bounded damping proof checked in round_4."
+        ],
+        "limitations": [
+          "The result applies to uniformly bounded damping and objectives bounded below.",
+          "The pointwise differentiability and energy regularity assumptions narrow the general strong-solution formulation."
+        ],
+        "nonvacuity": "For example H = R, phi(z) = |z|, f(z) = z^2, gamma(t) = 1 and the constant zero trajectory and velocity satisfy all hypotheses."
+      }
+    },
+    "def_2": {
+      "source_relation": "original",
+      "lean_sha256": "34f1b6526c54a293fd0de967a2847aebae6394f13c8d4ad82ef931d662fb2b7c"
+    },
+    "thm_7": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "dab4cfbe101b9ec15522984bcc76d64ee3dedf76b05cd26f3ddf5c4cc1717ee9",
+      "statement_revision": {
+        "item_id": "thm_7",
+        "original_statement_sha256": "8b9008a052fbb2329696faed12c5dc1b25c586e6aecf25f40fe52970017b6a60",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be continuously differentiable with globally Lipschitz gradient, and let φ : H → ℝ be a continuous convex potential satisfying (DF), meaning φ has minimum 0 at 0 and 0 belongs to the interior of ∂φ(0). Let γ : [t₀,∞) → [0,∞) be integrable on every [t₀,T] with T > t₀. For every x₀,v₀ ∈ H, there exists exactly one strong global solution (x,v) on [t₀,∞) with x(t₀)=x₀ and v(t₀)=v₀. A strong solution has locally absolutely continuous x and v, with x(t)=x₀+∫ₜ₀ᵗ v(s) ds and −(v̇(t)+γ(t)v(t)+∇f(x(t))) ∈ ∂φ(v(t)) for almost every t ≥ t₀, where the integral identity holds at every t ≥ t₀. For every such strong solution, if f is bounded below, then ‖v‖ is integrable on [t₀,∞) and x converges to some x∞. If γ is also uniformly bounded on [t₀,∞), this same limit satisfies −∇f(x∞) ∈ ∂φ(0). Under those two bounds, if −∇f(x∞) is outside the frontier of ∂φ(0), there exists t₁ ≥ 0 such that x(t)=x∞ for all t ≥ t₁ on the forward ray.",
+        "changes": [
+          {
+            "before": "Part (a) states existence and uniqueness of a strong global solution.",
+            "after": "Part (a) uses locally absolutely continuous position and velocity with the integral relation and the almost-everywhere inclusion. Lean represents these functions by constant extensions before t₀.",
+            "reason": "The forward-ray strong solution formulation uses almost-everywhere dynamics for locally integrable damping, and the constant extension fixes its whole-line representative."
+          },
+          {
+            "before": "Part (a) asserts uniqueness of strong solutions and part (b) applies to each strong solution. The previous Lean encoding put the asymptotic conclusions inside the unique existential.",
+            "after": "The unique existential ranges over the strong-solution predicate alone. The asymptotic conclusions are quantified over every strong solution in a separate conjunct.",
+            "reason": "This implements the quantifier scopes of the paper and of the restricted asymptotic statement."
+          },
+          {
+            "before": "Part (b)(i) asserts finite length and convergence for every trajectory.",
+            "after": "Part (b)(i) applies to each strong trajectory when f is bounded below.",
+            "reason": "The energy estimate bounds total travel by the energy above a finite lower bound. The original hypotheses allow constant nonzero velocity."
+          },
+          {
+            "before": "Parts (b)(ii) and (iii) assert equilibrium at the limit and conditional finite-time stabilization under local integrability of γ.",
+            "after": "Parts (b)(ii) and (iii) also require uniform boundedness of γ on the forward ray.",
+            "reason": "For unbounded damping, γv can stay away from zero even as velocity tends to zero, and the equilibrium conclusion can fail."
+          }
+        ],
+        "evidence": [
+          "The supplied Theorem 7 statement asserts uniqueness in part (a) and applies part (b) to every solution. The supplied proof uses frozen-forcing subdifferential evolution. The round-6 source review findings and checked-main-theorem.lean supply the Picard argument, interval gluing and almost-everywhere stabilization used in the current proof.",
+          "Mathematical deduction from the energy proof. The finite-length and convergence estimates precede the first use of bounded damping, so this assumption applies only to the equilibrium and stabilization implications.",
+          "Counterexample to unrestricted finite length. On ℝ with t₀=0, take φ(v)=|v|, f(x)=−2x, γ=1, x(t)=t and v(t)=1. The acceleration, damping, dry-friction subgradient and objective gradient sum to 0, while the speed is constant and positive.",
+          "Counterexample to the equilibrium claim under locally integrable unbounded damping even for lower-bounded f. On ℝ take t₀=0, φ(v)=|v|, f(x)=max(3−x,0)²/2, x(t)=1−e^(−t), v(t)=e^(−t), and γ(t)=2+e^t for t≥0. The four terms of the inclusion sum to 0. The limit is x∞=1, and −f′(1)=2 lies outside ∂φ(0)=[−1,1]."
+        ],
+        "limitations": [
+          "The finite-length and convergence conclusions require a lower-bounded objective.",
+          "The equilibrium-at-the-limit and finite-time stabilization conclusions also require bounded damping."
+        ],
+        "nonvacuity": "On ℝ take φ(v)=|v|, f(x)=x²/2, and γ=1. These satisfy the dry-friction, Lipschitz-gradient, lower-bound and damping assumptions for every initial position and velocity."
+      }
+    },
+    "lem_2": {
+      "source_relation": "original",
+      "lean_sha256": "fd2b984e1dafbebcc9f99b27dd1c95d07cff113c19de50f8efcc906450cf71c0"
+    },
+    "algo_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "a1a88def268631dc24d6b67b4721b40340301c36f67a76ef040c624f85e5633d",
+      "statement_revision": {
+        "item_id": "algo_1",
+        "original_statement_sha256": "f7d57d105378910d4e6e38cbbacd005e872df634cfb69e88a8105231bc6ab684",
+        "kind": "faithful_clarification",
+        "revised_statement": "IPGDF. Let H be a real Hilbert space. Let φ : H → ℝ be a lower semicontinuous convex friction potential, let f : H → ℝ be an objective differentiable at the gradient evaluation points, and let h > 0 be the step size. Put λ = h/(1+hγ), with 1+hγ > 0. Fix independent initial points x_0 and x_1 in H. For every integer k ≥ 1, x_{k+1} = x_k + h prox_{λφ}((x_k − x_{k−1})/[h(1+hγ)] − λ∇f(x_k)). Here the proximal point is the minimizer of the scaled friction potential plus one half the squared distance to the input, as in Definition 2.",
+        "changes": [
+          {
+            "before": "The displayed update uses an implicit proximal operator and an implicit objective gradient.",
+            "after": "The proximal operator minimizes the Definition 2 objective. The gradient is that of f at x_k.",
+            "reason": "The operands determine both operators and the scale belongs to the positive domain in Definition 2."
+          },
+          {
+            "before": "The initialization supplies x_0 and x_1 and the displayed update leaves its first index implicit.",
+            "after": "The initial points are independent and each recurrence equation starts at k = 1.",
+            "reason": "Both predecessor and current iterate are needed for the first update."
+          },
+          {
+            "before": "The sequence and operator conditions use the surrounding space and analytic conventions.",
+            "after": "The ambient space is complete with a real inner product. The step and proximal scale are positive and f is differentiable at the evaluated points.",
+            "reason": "These conditions make the paper's distance, proximal mapping, and gradient explicit."
+          }
+        ],
+        "evidence": [
+          "The supplied algorithm statement gives the initialization, scale, and recurrence. Definition 2 specifies the positive-scale quadratic minimization.",
+          "Mathematical deduction from the supplied statement. Substituting the paper's y_k into (y_k−x_k)/h gives the inertial term (x_k−x_{k−1})/[h(1+hγ)]."
+        ],
+        "limitations": [
+          "The equations specify an algorithm trajectory and do not assert a convergence result."
+        ],
+        "nonvacuity": "On H = ℝ, take φ(v) = |v|, f = 0, h = 1, γ = 1, and x_0 = x_1 = 0. The zero trajectory satisfies the update."
+      }
+    },
+    "algo_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "01dc5d2b1b06815481fffbad235d9ab4463ba9c0281ec0f38bacc73799652b7e",
+      "statement_revision": {
+        "item_id": "algo_2",
+        "original_statement_sha256": "9b34044dd5c3002926d63006deae7d751465dba4b5e4b3e07b1a6655ee3d2162",
+        "kind": "faithful_clarification",
+        "revised_statement": "IPGDF-pert. Let H be a real Hilbert space. Let φ : H → ℝ be a lower semicontinuous convex friction potential, let f : H → ℝ be an objective differentiable at the gradient evaluation points, and let h > 0 be the step size. Let e : ℕ → H be the prescribed perturbations and put λ = h/(1+hγ), with 1+hγ > 0. Fix independent initial points x_0 and x_1 in H. For every integer k ≥ 1, x_{k+1} = x_k + h prox_{λφ}((x_k − x_{k−1})/[h(1+hγ)] − λ∇f(x_k) + λe_k). Here the proximal point is the minimizer of the scaled friction potential plus one half the squared distance to the input, as in Definition 2.",
+        "changes": [
+          {
+            "before": "The displayed update uses an implicit proximal operator and an implicit objective gradient.",
+            "after": "The proximal operator minimizes the Definition 2 objective. The gradient is that of f at x_k.",
+            "reason": "The operands determine both operators and the scale belongs to the positive domain in Definition 2."
+          },
+          {
+            "before": "The initialization supplies x_0 and x_1 and the displayed update leaves its first index implicit.",
+            "after": "The initial points are independent and each recurrence equation starts at k = 1.",
+            "reason": "Both predecessor and current iterate are needed for the first update."
+          },
+          {
+            "before": "The sequence and operator conditions use the surrounding space and analytic conventions.",
+            "after": "The ambient space is complete with a real inner product. The step and proximal scale are positive and f is differentiable at the evaluated points.",
+            "reason": "These conditions make the paper's distance, proximal mapping, and gradient explicit."
+          }
+        ],
+        "evidence": [
+          "The supplied algorithm statement gives the initialization, scale, and recurrence. Definition 2 specifies the positive-scale quadratic minimization.",
+          "Mathematical deduction from the supplied statement. The perturbation is indexed by the active step, so the first perturbation used is e_1."
+        ],
+        "limitations": [
+          "The equations specify an algorithm trajectory and do not assert a convergence result."
+        ],
+        "nonvacuity": "On H = ℝ, take φ(v) = |v|, f = 0, h = 1, γ = 1, and x_0 = x_1 = 0, with e_k = 0. The zero trajectory satisfies the update."
+      }
+    },
+    "algo_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "5ad856998bbe2fb5b7e5620219590a65363a24d31027661e1df3db22db9abcd1",
+      "statement_revision": {
+        "item_id": "algo_3",
+        "original_statement_sha256": "afe5b12f191b25351de26cbe40fac4ff3220026c9ce8dcf1f7848369bd466970",
+        "kind": "faithful_clarification",
+        "revised_statement": "IPGDF-NF. Let H be a real Hilbert space. Let φ : H → ℝ be a lower semicontinuous convex friction potential, let f : H → ℝ be an objective differentiable at the gradient evaluation points, and let h > 0 be the step size. Put λ = h/(1+hγ), with 1+hγ > 0. Fix independent initial points x_0 and x_1 in H. For every integer k ≥ 1, y_k = x_k + (x_k − x_{k−1})/(1+hγ) and x_{k+1} = x_k + h prox_{λφ}((y_k − x_k)/h − λ∇f(y_k)). Here the proximal point is the minimizer of the scaled friction potential plus one half the squared distance to the input, as in Definition 2.",
+        "changes": [
+          {
+            "before": "The displayed update uses an implicit proximal operator and an implicit objective gradient.",
+            "after": "The proximal operator minimizes the Definition 2 objective. The gradient is that of f at y_k.",
+            "reason": "The operands determine both operators and the scale belongs to the positive domain in Definition 2."
+          },
+          {
+            "before": "The initialization supplies x_0 and x_1 and the displayed update leaves its first index implicit.",
+            "after": "The initial points are independent and each recurrence equation starts at k = 1.",
+            "reason": "Both predecessor and current iterate are needed for the first update."
+          },
+          {
+            "before": "The sequence and operator conditions use the surrounding space and analytic conventions.",
+            "after": "The ambient space is complete with a real inner product. The step and proximal scale are positive and f is differentiable at the evaluated points.",
+            "reason": "These conditions make the paper's distance, proximal mapping, and gradient explicit."
+          }
+        ],
+        "evidence": [
+          "The supplied algorithm statement gives the initialization, scale, and recurrence. Definition 2 specifies the positive-scale quadratic minimization.",
+          "Mathematical deduction from the supplied statement. The extrapolation and the update share the same active index, and the objective gradient is taken at the extrapolation."
+        ],
+        "limitations": [
+          "The equations specify an algorithm trajectory and do not assert a convergence result."
+        ],
+        "nonvacuity": "On H = ℝ, take φ(v) = |v|, f = 0, h = 1, γ = 1, and x_0 = x_1 = 0. The zero trajectory satisfies the update."
+      }
+    },
+    "algo_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "3dc4ad0bda7c98832b77f07d559842118718cc551a949fe730275ea19a3216f8",
+      "statement_revision": {
+        "item_id": "algo_4",
+        "original_statement_sha256": "2951fe2faeb3409429a47254d3c5cbf3600dbadbdc302506ced4af50082cdbe8",
+        "kind": "faithful_clarification",
+        "revised_statement": "IPGDF-NV. Let H be a real Hilbert space. Let φ : H → ℝ be a lower semicontinuous convex friction potential, let f : H → ℝ be an objective differentiable at the gradient evaluation points, and let h > 0 be the step size. For each k ≥ 1 put λ_k = kh/(k+α), with k+α > 0 for these indices. Fix independent initial points x_0 and x_1 in H. For every integer k ≥ 1, y_k = x_k + k(x_k − x_{k−1})/[h(k+α)] and x_{k+1} = x_k + h prox_{λ_kφ}(y_k − x_k − λ_k∇f(y_k)). Here the proximal point is the minimizer of the scaled friction potential plus one half the squared distance to the input, as in Definition 2.",
+        "changes": [
+          {
+            "before": "The displayed update uses an implicit proximal operator and an implicit objective gradient.",
+            "after": "The proximal operator minimizes the Definition 2 objective. The gradient is that of f at y_k.",
+            "reason": "The operands determine both operators and the scale belongs to the positive domain in Definition 2."
+          },
+          {
+            "before": "The initialization supplies x_0 and x_1 and the displayed update leaves its first index implicit.",
+            "after": "The initial points are independent and each recurrence equation starts at k = 1.",
+            "reason": "Both predecessor and current iterate are needed for the first update."
+          },
+          {
+            "before": "The sequence and operator conditions use the surrounding space and analytic conventions.",
+            "after": "The ambient space is complete with a real inner product. The step and proximal scale are positive and f is differentiable at the evaluated points.",
+            "reason": "These conditions make the paper's distance, proximal mapping, and gradient explicit."
+          }
+        ],
+        "evidence": [
+          "The supplied algorithm statement gives the initialization, scale, and recurrence. Definition 2 specifies the positive-scale quadratic minimization.",
+          "Mathematical deduction from the supplied statement. When h > 0 and k ≥ 1, the stated denominator condition is equivalent to positivity of the proximal parameter."
+        ],
+        "limitations": [
+          "The equations specify an algorithm trajectory and do not assert a convergence result."
+        ],
+        "nonvacuity": "On H = ℝ, take φ(v) = |v|, f = 0, h = 1, α = 1, and x_0 = x_1 = 0. The zero trajectory satisfies the update."
+      }
+    },
+    "def_3": {
+      "source_relation": "original",
+      "lean_sha256": "4c5b3a73895a62f722b1e337b65342efb47d6bcd94635f142fa3dc068a10e2c4"
+    },
+    "algo_6": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "d6997fac715094bb32e5f7752d29cbe8de02debe7df22afa226d3bd0c1b688e7",
+      "statement_revision": {
+        "item_id": "algo_6",
+        "original_statement_sha256": "f0400d22aadc76b5f6dc2fdf6946ba154b6831502d6b58e21a28fbfd0dc9c150",
+        "kind": "restricted_variant",
+        "revised_statement": "IPGDF-composite. Let H be a finite-dimensional real inner-product space, let φ : H → ℝ be a lower semicontinuous convex friction potential, and let g : H → ℝ ∪ {+∞} be proper and convex. Let h > 0 and γ ∈ ℝ satisfy 1+γh > 0, and set λ = h/(1+γh). Fix independent initial values x₀,x₁ ∈ H. A trajectory is a sequence starting at those values such that, for every integer k ≥ 1, the objective f : H → ℝ is differentiable at xₖ, and the following step is defined and satisfied. Put gₖ(v) = g(xₖ+hv)/h and zₖ = (xₖ−xₖ₋₁)/[h(1+γh)] − λ∇f(xₖ). The step is defined only when the objective v ↦ λ(φ(v)+gₖ(v)) + ‖zₖ−v‖²/2 attains its minimum on H. In that case the update is xₖ₊₁ = xₖ+hpₖ for a minimizer pₖ of this objective. A full trajectory therefore has a minimizer at every active step.",
+        "changes": [
+          {
+            "before": "The displayed update uses the proximal mapping of φ+gₖ and the gradient of f.",
+            "after": "Use the Definition 2 minimization objective for the iterate-dependent penalty φ+gₖ from Definition 4, and the gradient of f at xₖ.",
+            "reason": "The referenced definitions specify the operands and the positive proximal scale."
+          },
+          {
+            "before": "The initialization supplies x₀ and x₁ and leaves the first update index implicit.",
+            "after": "The initial points are independent and the update starts at k = 1.",
+            "reason": "The first step uses both initial values."
+          },
+          {
+            "before": "The recurrence uses the surrounding conventions for the Euclidean space, friction potential, composite penalty, scale and gradient.",
+            "after": "The space is finite-dimensional and real, φ is finite, convex and lower semicontinuous, and g is proper and convex. The step size and denominator are positive, and f is differentiable at the evaluated iterates.",
+            "reason": "These conditions make the stated domains and operations explicit."
+          },
+          {
+            "before": "The displayed recurrence calls the proximal mapping at every step without an attainment condition.",
+            "after": "The update is partial and applies at a differentiable iterate only if the composite objective attains its minimum. Each step of a full trajectory supplies a minimizer.",
+            "reason": "Proper convex g can yield a nonattained composite minimum even at the first step."
+          }
+        ],
+        "evidence": [
+          "The supplied algorithm statement gives the initialization, scale and recurrence. Definition 2 gives the quadratic minimization, and Definition 4 gives the translation and rescaling of g.",
+          "Counterexample from the round-2 semantic feedback. On ℝ take φ(v)=|v|, f=0, h=γ=1, x₀=x₁=0, and g the extended-real indicator of (0,∞). At k=1 the proximal objective is v/2+v²/2 for v>0 and +∞ otherwise. Its infimum is 0 and is unattained."
+        ],
+        "limitations": [
+          "An empty composite argmin leaves the corresponding step undefined. The statement specifies full trajectories only where all their active steps are defined."
+        ],
+        "nonvacuity": "On H = ℝ, take φ(v)=|v|, f=0, g=0, h=γ=1 and x₀=x₁=0. The zero trajectory uses pₖ=0 at every step, which minimizes |v|/2+v²/2."
+      }
+    },
+    "rem_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "8a86ce707cfcc008350d2a20eb139ebd9749eb620a5a4a76bc41bf85ee8ef00e",
+      "statement_revision": {
+        "item_id": "rem_3",
+        "original_statement_sha256": "27acf16910ec65a2f9d246b55d0fbac855ceafcb8e66a9db7a06d4df966eb685",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ have a globally Lipschitz gradient and let φ : H → ℝ satisfy (DF). Let γ be nonnegative and integrable on every finite interval of a forward ray [a,∞). Let (x,v) be a strong HBDF trajectory there. In particular v is locally absolutely continuous, x(t) = x(a) + ∫ₐᵗ v(s) ds, and almost everywhere x′(t) = v(t) and −(v′(t) + γ(t)v(t) + ∇f(x(t))) ∈ ∂φ(v(t)). Suppose x tends strongly to x∞, and put z = −∇f(x∞) and S = ∂φ(0). Assume z ∈ S and z lies outside the frontier of S. If that frontier is nonempty, let d be the distance from z to it and let t₀ be the infimum of t ≥ a such that ‖∇f(x(s)) − ∇f(x∞)‖ < d/2 for all s ≥ t. Then there is t₁ ≥ t₀ with t₁ ≤ t₀ + 2‖v(t₀)‖/d and x(t) = x∞ for all t ≥ t₁. If the frontier is empty, x(t) = x∞ throughout [a,∞), and one can take t₀ = t₁ = a.",
+        "changes": [
+          {
+            "before": "The HBDF trajectory from Theorem 7 is implicit",
+            "after": "The objective, dry-friction potential, damping, strong solution equations, strong limit and equilibrium are stated explicitly",
+            "reason": "These definitions identify the same trajectory and equilibrium to which the remark applies."
+          },
+          {
+            "before": "t₀ is the first time with the strict open-ball tail condition",
+            "after": "t₀ is the infimum of all times satisfying that condition",
+            "reason": "The strict tail set may be open at its left endpoint. The original bound still holds at its infimum, where the differential estimate is needed only almost everywhere."
+          },
+          {
+            "before": "Distance to the frontier under the off-frontier condition",
+            "after": "A separate instantaneous-stabilization interpretation for an empty frontier",
+            "reason": "The finite positive distance is available when the frontier is nonempty. If the frontier is empty, the equilibrium condition and connectedness force S = H, which for a finite-valued potential forces H to be trivial."
+          }
+        ],
+        "evidence": [
+          "The supplied Remark 8 specifies the half-distance neighborhood and the coefficient 2 in the time bound.",
+          "The supplied Theorem 7 interface specifies the strong HBDF trajectory and identifies its limit and equilibrium.",
+          "The semantic review supplies a one-dimensional HBDF trajectory for which the qualifying times form an open ray.",
+          "Mathematical deduction. For every time strictly above the infimum, the strict tail condition holds. A null exceptional set at the infimum does not affect integration of the speed inequality."
+        ],
+        "limitations": [
+          "The source does not supply an endpoint convention for the strict tail condition or a real-valued distance convention for an empty frontier."
+        ],
+        "nonvacuity": "For example on ℝ, choose φ(v) = |v|, f ≡ 0, γ = 0, and a constant trajectory with zero velocity. Then the equilibrium is 0, strictly inside the subdifferential [−1,1]."
+      }
+    },
+    "thm_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "3eed59a68b5d55a2ca555c9fe00af260ed16888ddd502ad4a1322b780fb273a9",
+      "statement_revision": {
+        "item_id": "thm_1",
+        "original_statement_sha256": "ae50ab96e6a27db6e048c5ef13e31e2427a55186d151b4d9e76a723cdd0aaa80",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be bounded below and have an L-Lipschitz gradient, with the gradient existing at every point. Let r > 0 and let φ : H → ℝ be convex and continuous with φ(0) = 0 and φ(v) ≥ r‖v‖ for every v. Let h > 0, γ > 0 and assume h ≤ 2γ/L. Start with arbitrary x₀ and x₁. For every integer k ≥ 1 require −h⁻²(xₖ₊₁ − 2xₖ + xₖ₋₁) − (γ/h)(xₖ₊₁ − xₖ) − ∇f(xₖ) to belong to ∂φ(h⁻¹(xₖ₊₁ − xₖ)). Write E₁ = ½‖h⁻¹(x₁ − x₀)‖² + f(x₁) − inf f. Then the successive differences are absolutely summable and xₖ converges strongly to some x∞. The sum of the lengths from k = 1 is at most E₁/r, the sum of the squared second differences from k = 1 is at most 2h²E₁, and −∇f(x∞) belongs to ∂φ(0).",
+        "changes": [
+          {
+            "before": "Definition (DF)ᵣ referenced by name",
+            "after": "Convexity, continuity, normalization at zero and the radial lower bound with r > 0",
+            "reason": "The radial inequality is equivalent to the subdifferential containing the open ball of radius r under normalization at zero. Convexity is stated explicitly."
+          },
+          {
+            "before": "A sequence defined by (IPGDF)",
+            "after": "The scaled proximal optimality inclusion for each k ≥ 1",
+            "reason": "The paper’s proximal update gives this inclusion and starts from two independent initial values."
+          }
+        ],
+        "evidence": [
+          "Definition 1 and the supplied Dry Friction dependency give the convexity, continuity, normalization and ball conditions.",
+          "Mathematical deduction. Under φ(0) = 0, testing subgradients at 0 against v and taking the supremum over the open r-ball gives r‖v‖. The converse follows from Cauchy–Schwarz.",
+          "The supplied Theorem 1 proof uses the same inclusion as equation (2), with the estimates starting at k = 1."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ, take f ≡ 0, φ(v) = r|v|, L = 1, h = γ = 1 and constant iterates."
+      }
+    },
+    "algo_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "758f979620872efc56e4bef5688d6c6be80bcef3301cd5930870f1e6fe5fd6c4",
+      "statement_revision": {
+        "item_id": "algo_5",
+        "original_statement_sha256": "8bd105d3d665d869defc12ef3128a329544611692baa9368c872c8b51ba176e2",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let φ, f : H → ℝ. Let h > 0, λ > 0 and 1 + hγ > 0. Start with independent x₀, x₁ in H. At each integer k ≥ 1 let pₖ be a proximal point of λf at xₖ and set yₖ = (xₖ − xₖ₋₁)/(h(1 + hγ)) − h(xₖ − pₖ)/(λ(1 + hγ)). Let qₖ be a proximal point of (h/(1 + hγ))φ at yₖ and set xₖ₊₁ = xₖ + hqₖ. A proximal point of aF at z is any minimizer of u ↦ aF(u) + ½‖z − u‖². The recurrences do not constrain y₀.",
+        "changes": [
+          {
+            "before": "Two proximal operators written symbolically",
+            "after": "Two proximal minimizer conditions for f and φ, applied at their respective inputs and scales",
+            "reason": "Expands Definition 2 and binds both steps to the actual objective and friction potential."
+          },
+          {
+            "before": "Two initial values and displayed update formulas",
+            "after": "Both recurrences apply only at k ≥ 1",
+            "reason": "The source initializes x₀ and x₁ independently."
+          },
+          {
+            "before": "Displayed formulas use denominators and proximal scales",
+            "after": "h > 0, λ > 0 and 1 + hγ > 0",
+            "reason": "These are the step-size domain and positive scales needed for the two proximal minimizations."
+          }
+        ],
+        "evidence": [
+          "The supplied IPP-DF recurrence specifies both scales, evaluation points and initial values.",
+          "Definition 2 gives the scaled proximal minimization. Definition 3 identifies the proximal point used in the Moreau gradient."
+        ],
+        "limitations": [
+          "The algorithm specifies the updates on trajectories with proximal minimizers at the stated evaluation points."
+        ],
+        "nonvacuity": "For f = φ = 0, h = λ = 1 and γ = 1, both proximal minimizers are unique for every input, and the recurrence produces iterates from every initial pair."
+      }
+    },
+    "thm_2": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "274b37ee72f8fe5138a936f13897552118300b8105665aeec479991ac11fbd50",
+      "statement_revision": {
+        "item_id": "thm_2",
+        "original_statement_sha256": "2a696bac31d06b583d9f8691b38f479a6ef9505736171d254b03627ca55bbf5e",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space. Assume f is bounded below and differentiable everywhere with L-Lipschitz gradient and that φ is convex and continuous, with φ(0) = 0 and B(0,r) ⊆ ∂φ(0) for r > 0. Take h, γ > 0 with h ≤ 2γ/L. From independent initial points x₀ and x₁, apply the IPGDF update for k ≥ 1 with λ = h/(1+hγ): xₖ₊₁ = xₖ + h prox_{λφ}((xₖ−xₖ₋₁)/(h(1+hγ)) − λ∇f(xₖ)). Let x∞ be the strong limit from Theorem 1. Put q = 1/√(1+2hγ), so 0 < q < 1. (i) If −∇f(x∞) ∈ int ∂φ(0), there is k₀ ≥ 1 such that for every k ≥ k₀, ‖xₖ₊₁−xₖ‖ ≤ q^(k−k₀) ‖xₖ₀₊₁−xₖ₀‖ and ‖xₖ−x∞‖ ≤ q^(k−k₀) ‖xₖ₀₊₁−xₖ₀‖/(1−q). (ii) If ‖∇f(x∞)‖ < r, the iterates reach x∞ in finitely many steps. An index k₀ ≥ 1 can be chosen with the bounds in (i) such that, for every k ≥ k₀+1, the iterates equal x∞ from k onward whenever q^(k−1−k₀)(h⁻²+Lq/(1−q))‖xₖ₀₊₁−xₖ₀‖ ≤ r−‖∇f(x∞)‖.",
+        "changes": [
+          {
+            "before": "The source gives q^k in both rate bounds, multiplying the increment at k₀.",
+            "after": "Both bounds use q^(k−k₀), with k₀ ≥ 1.",
+            "reason": "Iterating the one-step contraction from index k₀ accrues k−k₀ factors. The printed bound at k = k₀ would demand 1 ≤ q^k₀ for a nonzero reference increment."
+          },
+          {
+            "before": "The source uses a quotient with the reference increment in the denominator and exponent k−1, for k ≥ k₀.",
+            "after": "Use the product inequality with exponent k−1−k₀ and k ≥ k₀+1.",
+            "reason": "The bound uses the previous increment at k−1. The product is equivalent to the corrected quotient for a positive reference increment, and defines the zero case where the criterion holds automatically."
+          },
+          {
+            "before": "Theorem 1 and IPGDF hypotheses are inherited by reference.",
+            "after": "The declaration gives r > 0 and the recurrence only for k ≥ 1.",
+            "reason": "Theorem 1 supplies the specified positive radius and IPGDF starts with two independently chosen iterates."
+          },
+          {
+            "before": "The supplied Lean declaration made the strict interior assumption a premise of both parts.",
+            "after": "The interior and radius-margin conditions are premises of their respective conclusions.",
+            "reason": "The two conditions in the original are stated separately. The strict radius margin implies the interior condition via the open ball inclusion."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 2 proof, equations (17) and (18), and its note on iteration producing exponent k−k₀.",
+          "Mathematical deduction from proximal nonexpansiveness. Once −∇f(xₖ) ∈ ∂φ(0), the proximal update contracts the previous increment by at most (1+hγ)⁻¹ ≤ q.",
+          "Lemma 2 supplies the zero proximal output from the scaled radius bound. The stopping estimate bounds the gradient norm at xₖ by r as well, so the zero step propagates.",
+          "The prior checker identified the incorrect update domain, exponent normalization, and undefined zero-increment quotient."
+        ],
+        "limitations": [
+          "This revision establishes the rate with the exponent normalized at the reference index. It gives the stopping test only once the previous increment is covered by that rate, from k = k₀+1 onward."
+        ],
+        "nonvacuity": "On ℝ take f = 0, φ(v) = |v|, and r = L = h = γ = 1. The hypotheses allow distinct initial states. For x₀ = 0 and x₁ = 4 the update increments are 3/2, 1/4, and then zero, after which the sequence stays constant."
+      }
+    },
+    "rem_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "8ff424916600ad86c45f02f5e89d163df6874c1d6e5472bdc94ab85defd6b2b3",
+      "statement_revision": {
+        "item_id": "rem_1",
+        "original_statement_sha256": "e95d0f60d5f4e5e9e434d47625b51c218745139dbbe0cdae01eb442bfae12ab7",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a finite-dimensional real Hilbert space. Assume the objective f and the convex continuous friction potential φ satisfy the hypotheses of Theorem 1, with dry-friction radius r > 0 and B(0,r) ⊆ ∂φ(0). For h, γ > 0 with h ≤ 2γ/L, let x be an IPGDF sequence with independently chosen x₀ and x₁. For k ≥ 1 set xₖ₊₁ = xₖ + h prox_{λφ}((xₖ − xₖ₋₁)/(h(1+hγ)) − λ∇f(xₖ)), where λ = h/(1+hγ). Let x∞ be its strong limit. If −∇f(x∞) belongs to the interior of ∂φ(0), some K satisfies xₖ = x∞ for every k ≥ K.",
+        "changes": [
+          {
+            "before": "Remark 2 refers to the IPGDF sequence without repeating its update domain.",
+            "after": "The proximal recurrence starts at k = 1 and x₀ and x₁ are independent.",
+            "reason": "Algorithm 1 specifies two initial states."
+          },
+          {
+            "before": "Theorem 1 background is implicit.",
+            "after": "The specified dry-friction radius is positive.",
+            "reason": "Theorem 1 supplies r > 0."
+          }
+        ],
+        "evidence": [
+          "Supplied Remark 2 statement and Theorem 1 dependency statement.",
+          "The prior checker identified the spurious k = 0 recurrence and the missing radius positivity."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ take f = 0, φ(v) = |v|, and r = L = h = γ = 1. Constant trajectories satisfy the hypotheses and the strict interior condition."
+      }
+    },
+    "thm_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "165f607cdd09d6e3266314392ee84ed0242b142cffcf9c264ba3943607f7b6c2",
+      "statement_revision": {
+        "item_id": "thm_4",
+        "original_statement_sha256": "c69fc515399816e27dfa08154d2d6d93297f7d0e0605f54b1962fee6f2f78ef4",
+        "kind": "faithful_clarification",
+        "revised_statement": "In a real Hilbert space let f be bounded below and differentiable everywhere with L-Lipschitz gradient for L > 0. Let φ be convex and continuous, with φ(0) = 0 and φ(v) ≥ r‖v‖ for all v, where r > 0. Take h, γ > 0 with h < 2γ/(3L) and arbitrary x₀ and x₁. For each k ≥ 1 let yₖ = xₖ + (xₖ − xₖ₋₁)/(1+hγ), and let −h⁻²(xₖ₊₁ − 2xₖ + xₖ₋₁) − (γ/h)(xₖ₊₁ − xₖ) − ∇f(yₖ) belong to ∂φ((xₖ₊₁ − xₖ)/h). Then the successive differences are absolutely summable, xₖ tends strongly to x∞, and the sum of ‖xₖ₊₁ − xₖ‖ from k = 1 is at most E₁/r, where E₁ = (1+hγ−Lh²/2)‖x₁−x₀‖²/(2h²) + f(x₁)−inf f. Moreover −∇f(x∞) ∈ ∂φ(0).",
+        "changes": [
+          {
+            "before": "Theorem 4 inherits the hypotheses on f and φ from Theorem 1.",
+            "after": "The inherited hypotheses are stated explicitly, including global convexity of φ.",
+            "reason": "Theorem 1 requires a convex continuous friction potential. The step-size quotient uses a positive Lipschitz bound."
+          },
+          {
+            "before": "The statement refers to IPGDF-NF.",
+            "after": "The extrapolate and the subgradient inclusion are given at every k ≥ 1. Lean stores yₖ at index k−1.",
+            "reason": "The proximal optimality condition gives the inclusion, with independent initial states as in Algorithm 3."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 4 statement, Theorem 1 and Algorithm 3 dependency statements, and Theorem 4 proof reference to equation (36).",
+          "The prior checker found that continuity and the dry-friction lower bound alone do not imply convexity."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ take f = 0, φ(v) = |v|, r = L = γ = 1 and h = 1/2. Constant trajectories satisfy the scheme and all its hypotheses."
+      }
+    },
+    "thm_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "accb1a78a0517be6f2a5c4ee94cdcbd96a1e5e0535849c2f302bf93beca15605",
+      "statement_revision": {
+        "item_id": "thm_3",
+        "original_statement_sha256": "df5abc631571ae08dd6f8ace1414feed16cbf9922c77e26c22efa0c6684eb420",
+        "kind": "faithful_clarification",
+        "revised_statement": "Under Theorem 1's real Hilbert space, dry-friction property with positive radius r, bounded-below differentiable objective f with an L-Lipschitz gradient, and positive stepsize h and damping gamma with h <= 2 gamma / L, let lambda = h/(1+h gamma). Given initial iterates x_0 and x_1, use the perturbed update x_(k+1) = x_k + h prox_(lambda phi)((x_k-x_(k-1))/(h(1+h gamma))-lambda grad f(x_k)+lambda e_k) for k >= 1. If e_k tends in norm to zero, the sum of ||x_(k+1)-x_k|| is finite and x_k converges strongly to xInf with -grad f(xInf) in the convex subdifferential of phi at zero. If the negative limit gradient is interior to that subdifferential, some k0 gives ||x_k-xInf|| <= q^k ||x_(k0+1)-x_k0|| / (1-q) for all k >= k0, with q=1/sqrt(1+2h gamma). If ||grad f(xInf)|| < r, the iterates are identically xInf from some index onward.",
+        "changes": [
+          {
+            "before": "The theorem refers to (IPGDF-pert) for the recurrence.",
+            "after": "Quantify the recurrence over k >= 1 and leave x_0 and x_1 unconstrained by an earlier update.",
+            "reason": "The source algorithm initializes x_0 and x_1 independently, then uses x_(k-1)."
+          },
+          {
+            "before": "The theorem refers to Theorem 1 for its assumptions and uses prox notation.",
+            "after": "State the objective and parameter hypotheses explicitly, and provide the standard proper, lsc, convex witness for the real-valued continuous convex friction function to the library proximal operator.",
+            "reason": "The dry-friction structure supplies convexity and continuity, and real-valuedness supplies properness."
+          }
+        ],
+        "evidence": [
+          "Paper Theorems 1 and 3 and the two-initial-point (IPGDF-pert) update. The geometric estimate keeps the q^k factor in the extracted statement."
+        ],
+        "limitations": [],
+        "nonvacuity": "For H = R, f(z) = z^2, phi(z) = |z|, r = h = gamma = 1, the zero initial iterates and perturbation give the zero orbit."
+      }
+    },
+    "thm_5": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "2828ea8df1464afd16139bd16d8fe1122e5ee0362f0ed5549f4bf1d6b720a8cf",
+      "statement_revision": {
+        "item_id": "thm_5",
+        "original_statement_sha256": "b1151d9ce46329da628b6e001c827d192abf3d6a2b48ffac2ebcacdd6eee0c7c",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and let F : H → ℝ ∪ {+∞} be proper, lower semicontinuous and convex, with a real lower bound. Let φ be a convex continuous dry-friction potential with φ(0)=0 and B(0,r) ⊆ ∂φ(0) for r>0. Let h, γ, λ>0 with h≤2γλ. Write Fλ for the Moreau envelope of F, G(z)=(z−prox_{λF}(z))/λ, and τ=h/(1+hγ). From independent x₀,x₁, let x satisfy xₖ₊₁=xₖ+h prox_{τφ}((xₖ−xₖ₋₁)/(h(1+hγ))−τG(xₖ)) for every k≥1. Let E₁=½‖(x₁−x₀)/h‖²+Fλ(x₁)−inf F and q=1/√(1+2hγ). The displacements have summable norms, the sum starting at k=1 is at most E₁/r, and E₁≤½‖(x₁−x₀)/h‖²+F(x₁)−inf F in the extended reals. The iterates converge strongly to some x∞ with −G(x∞)∈∂φ(0). If −G(x∞)∈int ∂φ(0), some k₀≥1 satisfies both ‖xₖ₊₁−xₖ‖≤q^(k−k₀)‖xₖ₀₊₁−xₖ₀‖ and ‖xₖ−x∞‖≤q^(k−k₀)‖xₖ₀₊₁−xₖ₀‖/(1−q) for k≥k₀. If ‖G(x∞)‖<r, the iterates are eventually equal to x∞. A k₀≥1 can be chosen with both geometric bounds and such that, for every k≥k₀+1, q^(k−1−k₀)(h⁻²+λ⁻¹q/(1−q))‖xₖ₀₊₁−xₖ₀‖≤r−‖G(x∞)‖ implies xⱼ=x∞ for every j≥k.",
+        "changes": [
+          {
+            "before": "The previous Lean theorem used a directly supplied smooth objective and imposed its friction inclusion at k=0 as well.",
+            "after": "Use the Moreau envelope and the exact IPP-DF proximal update for k≥1 from independent x₀ and x₁, with proper lower semicontinuous convex F, convex dry friction, and h≤2γλ.",
+            "reason": "The proximal update is IPGDF with the canonical envelope gradient. The Moreau Lipschitz constant is λ⁻¹."
+          },
+          {
+            "before": "The previous Lean theorem used the smooth objective infimum and included the squared second-difference bound from Theorem 1.",
+            "after": "Use the original infimum of F in E₁, restore the comparison with F(x₁), and state the length bound without the auxiliary squared second-difference bound.",
+            "reason": "Theorem 5 states this energy comparison and the length bound. The envelope and original objective have the same infimum."
+          },
+          {
+            "before": "The geometric estimates refer to the stated bounds inherited from Theorem 2.",
+            "after": "Use the corrected geometric factors q^(k−k₀) with the displacement at k₀.",
+            "reason": "Iterating the one-step contraction from k₀ yields the relative exponent."
+          },
+          {
+            "before": "The printed stopping test uses q^(k−1), the displacement from x₀ to x₁, and hq/(λ(1−q)).",
+            "after": "Use k≥k₀+1 and the product q^(k−1−k₀)(h⁻²+λ⁻¹q/(1−q))‖xₖ₀₊₁−xₖ₀‖, compared to r−‖G(x∞)‖.",
+            "reason": "Substituting L=λ⁻¹ into the corrected Theorem 2 gives this test. The preceding velocity uses index k−1, and the gradient error is bounded by λ⁻¹ times the iterate error. Product form includes zero normalization displacement."
+          }
+        ],
+        "evidence": [
+          "The supplied proof of Theorem 5 directs substitution of the Moreau envelope into Theorems 1 and 2. Definition 3 supplies its gradient formula and the proximal mapping facts supply the λ⁻¹ Lipschitz bound.",
+          "Mathematical deduction from Definition 3: choosing y=z gives Fλ(z)≤F(z) and the nonnegative quadratic gives inf F≤Fλ(z) for all z. Taking both infima gives inf Fλ=inf F.",
+          "The supplied correction of Theorem 2 gives the displacement at k₀, the exponent k−1−k₀ and the coefficient h⁻²+Lq/(1−q). Taking L=λ⁻¹ yields the revised estimate.",
+          "The supplied review exhibits a counterexample to the printed estimate. With H=ℝ, F the indicator of {0}, φ(t)=|t|, r=h=λ=1, γ=1/2, x₀=121/100 and x₁=6/5, the printed test holds at k=1 and k=2, yet x₂=53/50 and x₃=139/150 are distinct from their preceding iterates. The orbit stops at x₄=133/150."
+        ],
+        "limitations": [
+          "The corrected stopping bound is expressed using an index from the eventual geometric regime. The original initial-displacement test fails for the scalar example in the supplied review."
+        ],
+        "nonvacuity": "On H=ℝ, take F to be the convex indicator of {0} and φ(t)=r|t| with r>0. The inner proximal point is 0 for every input and the outer proximal point is defined for every input. Zero initialization yields a trajectory satisfying the strict radius condition and the corrected stopping test for any positive h, γ and λ with h≤2γλ."
+      }
+    },
+    "thm_6": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "d4b17047e0e68f9076cd035a6dd59af0efbb3d52b7c110eb9321f3f572f2e47e",
+      "statement_revision": {
+        "item_id": "thm_6",
+        "original_statement_sha256": "8196b6fa75be8a6fd58d7debd23ab2f38fe9a659ef19276bc0969180be2bb8b5",
+        "kind": "generalized_variant",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be differentiable everywhere with L-Lipschitz gradient for L ≥ 0, and let g : H → ℝ ∪ {+∞} be proper, lower semicontinuous and convex. Suppose f+g has a real lower bound. Let φ be a convex continuous dry-friction potential with φ(0)=0 and B(0,r) ⊆ ∂φ(0) for r>0. Take h, γ>0 with hL≤2γ and put τ=h/(1+hγ). For independent x₀,x₁, suppose each step k≥1 satisfies the composite subgradient inclusion. Explicitly there are ξₖ∈∂φ((xₖ₊₁−xₖ)/h) and ηₖ∈∂g(xₖ₊₁) with ξₖ+ηₖ=−h⁻²(xₖ₊₁−2xₖ+xₖ₋₁)−(γ/h)(xₖ₊₁−xₖ)−∇f(xₖ). Equivalently, given this split, the update is xₖ₊₁=xₖ+h prox_{τφ}((xₖ−xₖ₋₁)/(h(1+hγ))−τ(∇f(xₖ)+ηₖ)). Then the successive displacements have summable norms and the iterates converge strongly to x∞. There exist ξ∈∂φ(0) and η∈∂g(x∞) with ξ+∇f(x∞)+η=0. If H is finite dimensional and −(∇f(x∞)+∂g(x∞)) ⊆ int ∂φ(0), there is K such that xₖ=x∞ for every k≥K.",
+        "changes": [
+          {
+            "before": "Theorem 6 refers to the composite IPGDF algorithm, whose initialization in Algorithm 6 is given in ℝⁿ and whose supplied Lean relation assumes finite dimension.",
+            "after": "Prescribe the composite step by its split subgradient optimality condition for trajectories in any real Hilbert space. Parts (i) and (ii) apply in that domain, and part (iii) retains finite dimension.",
+            "reason": "Theorem 6 uses Hilbert-space notation and states finite dimension specifically for part (iii). The split condition agrees with the proximal update on the domain of Algorithm 6 and gives a trajectory relation in arbitrary real Hilbert spaces."
+          },
+          {
+            "before": "The referenced algorithm uses the composite proximal objective with gₖ, and the previous Lean trajectory imposed an active step at k=0.",
+            "after": "Use the split inclusion and the equivalent friction-only proximal update with the g-subgradient, at k≥1 with independent x₀ and x₁.",
+            "reason": "The initialization in Algorithm 6 gives both points independently. The split is the composite proximal optimality condition. It supplies finiteness of g at x₂, where the finite-energy telescope starts."
+          },
+          {
+            "before": "The paper states h≤2γ/L.",
+            "after": "Use hL≤2γ for L≥0.",
+            "reason": "The two forms agree for L>0. For L=0 the descent estimate requires no additional upper bound on h."
+          },
+          {
+            "before": "Theorem 6(iii) writes −(∇f(x∞)+∂g(x∞)) ∈ int ∂φ(0).",
+            "after": "Require −(∇f(x∞)+∂g(x∞)) ⊆ int ∂φ(0).",
+            "reason": "The translated subdifferential is a set. The proof may extract any cluster point of the g-subgradients along active steps, so the hypothesis places each such limit inside the friction subdifferential."
+          }
+        ],
+        "evidence": [
+          "The supplied Algorithm 6 initializes in ℝⁿ, and the Lean relation in algo_6.lean assumes FiniteDimensional ℝ H. Theorem 6 states parts (i) and (ii) in Hilbert-space notation and explicitly requires finite dimension in part (iii).",
+          "Theorem 6 proof equation (59), as described in the supplied item, uses split subgradients ξₖ and ηₖ. The supplied semantic review identifies this split with the composite proximal optimality condition by the subdifferential sum rule for the continuous convex friction term and the scaling identity for gₖ.",
+          "Mathematical deduction from the active inclusion: g(xₖ₊₁) is finite for k≥1. Telescoping from x₂ allows even x₁ outside the effective domain.",
+          "The supplied semantic review gives a nonterminating scalar orbit xₖ=−(3/4)ᵏ for h=γ=r=1, f(t)=t²/12, g(t)=max(−t,0), and φ(t)=|t|. At its limit, the translated g-subdifferential is [0,1], which meets the interior of [−1,1] and also contains its boundary point 1.",
+          "Mathematical deduction: along any sequence of late steps failing the friction proximal zero test, bounded g-subgradients have a strongly converging subsequence in finite dimension. The closed subdifferential graph puts its limit in ∂g(x∞). Set inclusion puts the limit of the zero-test inputs in the interior, contradicting failure along that subsequence."
+        ],
+        "limitations": [
+          "The Hilbert-space extension concerns convergence and equilibrium for trajectories satisfying the stated step relation. Finite termination still requires finite dimension and the corrected interior hypothesis.",
+          "Set inclusion is a mathematically sufficient reading of the printed expression. The supplied source leaves the authors' intended quantifier unconfirmed."
+        ],
+        "nonvacuity": "On any real Hilbert space, take f=g=0, φ(v)=r‖v‖ with r>0, and a constant trajectory initialized with x₀=x₁. For any positive h and γ the split holds with ξₖ=ηₖ=0, and the translated g-subdifferential is {0}, contained in the interior of the friction subdifferential at zero."
+      }
+    },
+    "prop_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "e7f0af3d19fdcbec10c1e5707da0c5ce974ce11092a1277e70d049313a28a946",
+      "statement_revision": {
+        "item_id": "prop_1",
+        "original_statement_sha256": "3e932daed2b29f31d10d5a745b59ce7f9066df9db8b619d2637ab6d45080e83b",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, let φ be a convex continuous dry-friction potential with φ(0)=0 and B(0,r) contained in ∂φ(0) for r>0, and let f be a bounded-below differentiable real-valued objective with L-Lipschitz gradient for L>0. Take h,γ>0 with h≤2γ/L and λ=h/(1+hγ). From independent initial values x₀,x₁, let x satisfy the update xₖ₊₁=xₖ+h prox_{λφ}((xₖ−xₖ₋₁)/(h(1+hγ))−λ∇f(xₖ)+λeₖ) for every k≥1. If 0<r′<r and ‖eₖ‖≤r′ for every k∈ℕ, then the series of successive displacement norms is finite, xₖ converges strongly to some x∞, and there exists e with ‖e‖≤r′ and e−∇f(x∞)∈∂φ(0).",
+        "changes": [
+          {
+            "before": "The proposition refers to the perturbed trajectory and the dry-friction threshold.",
+            "after": "The Lean statement makes the inherited dry-friction, smoothness, stepsize, and perturbed update conditions explicit. The update starts at k=1 and the error bound holds for all k∈ℕ.",
+            "reason": "Theorem 3 supplies the perturbed scheme and source initialization. Imposing the update at k=0 would add a constraint on the initial pair."
+          },
+          {
+            "before": "The residual belongs to ∂φ(0)+∇f(x∞).",
+            "after": "The Lean statement expresses this as e−∇f(x∞)∈∂φ(0).",
+            "reason": "Translation by ∇f(x∞) gives an equivalent membership."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 3 dependency statement gives the IPGDF-pert update for k≥1 and independent initial iterates.",
+          "The Proposition 1 statement and proof bound the perturbations for every natural index and characterize the residual by the translated subdifferential.",
+          "The supplied semantic review identifies the extra initial-value constraint in the previous Lean encoding."
+        ],
+        "limitations": [],
+        "nonvacuity": "On H=ℝ one can take φ(t)=|t|, f=0, h=γ=L=r=1, r′=1/2, and eₖ=0, with arbitrary independent initial values and the remaining iterates defined by the proximal update."
+      }
+    },
+    "rem_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "5269c50ca0822f486a54997ee9c5e8bcfcbb768a95589c0c368936e989ee4d2f",
+      "statement_revision": {
+        "item_id": "rem_2",
+        "original_statement_sha256": "48d61c9c7e0887a85fcafa9c9fc3e20b8e2deaeba91127d5e515a2fa0dd73c01",
+        "kind": "faithful_clarification",
+        "revised_statement": "Under the hypotheses of Theorem 5, let H be a real Hilbert space, F:H→ℝ∪{+∞} a proper lower semicontinuous convex objective with a real lower bound, and φ a convex continuous dry-friction potential at radius r>0. Take h,γ,λ>0 with h≤2γλ. Set τ=h/(1+hγ), P=prox_{λF}, and G(z)=λ⁻¹(z−P(z)). Let x start from independent x₀,x₁ and satisfy xₖ₊₁=xₖ+h prox_{τφ}((xₖ−xₖ₋₁)/(h(1+hγ))−τG(xₖ)) for every k≥1. Set pₖ=P(xₖ). The sums of the successive displacement norms of p and x are finite, with the sum for p at most the sum for x. There exists x∞ such that xₖ converges strongly to x∞, pₖ converges strongly to P(x∞), and 0 belongs to ∂F(P(x∞))+∂φ(0).",
+        "changes": [
+          {
+            "before": "The remark refers to the objective, proximal map, and trajectory of Theorem 5.",
+            "after": "The statement makes the inherited objective class, dry-friction assumptions, parameter bounds, and IPP-DF recurrence explicit and uses the canonical scaled proximal operator of that extended-real objective.",
+            "reason": "These referents establish which points are the proximal images and include objectives that take +∞."
+          },
+          {
+            "before": "The paper writes p∞=prox_{λf}(x∞) and combines the Moreau subgradient relation with friction stationarity.",
+            "after": "The conclusion uses P(x∞) directly and asserts membership of zero in the sum of the two subdifferentials, with both subgradient facts derived in the proof.",
+            "reason": "The definition of P fixes the endpoint and the proximal optimality condition supplies the objective subgradient."
+          }
+        ],
+        "evidence": [
+          "Supplied Remark 6 states the comparison of total lengths, the strong proximal image limit, and membership of zero in the sum.",
+          "Supplied Theorem 5 states the inherited IPP-DF conditions, finite length, strong convergence, and friction stationarity for the Moreau gradient.",
+          "Supplied external proximal theorem gives nonexpansiveness and characterizes the proximal point by its convex subdifferential condition.",
+          "The supplied semantic review identifies the arbitrary nonexpansive map, real-valued objective, and separate endpoint premise in the previous Lean encoding."
+        ],
+        "limitations": [],
+        "nonvacuity": "On H=ℝ one can take F to be the indicator of the closed interval [−1,1], φ(t)=|t|, h=γ=λ=r=1, and independent initial iterates, then define later iterates by the IPP-DF update."
+      }
+    }
+  }
+}

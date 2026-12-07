@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Balhag_Chbani_Riahi_Hessian_Driven_Inertial_Dynamics_2022",
+  "completion_status": "partial_done",
+  "verification": {
+    "pipeline_completed_at": "2026-11-24T17:14:31.652443+00:00",
+    "run_id": "output3-1124-b251bafe",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 25,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_final_semantic_reviews": "passed",
+    "all_transitive_axiom_audits": "passed",
+    "lean_hash_line_endings": "LF"
+  },
+  "scope_note": "The listed Lean items passed the paper build, semantic review and transitive axiom audit. The item records document the scope of corrected and restricted statements.",
+  "unresolved_external_items": [],
+  "revised_statement_items": [
+    "def_4",
+    "thm_1",
+    "thm_2",
+    "prop_1",
+    "thm_3",
+    "ext_thm_2",
+    "ext_def_3",
+    "thm_4",
+    "thm_5",
+    "thm_6",
+    "thm_9",
+    "cor_1",
+    "ext_def_4",
+    "thm_7",
+    "ext_def_5"
+  ],
+  "items": {
+    "def_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "55a0e20157b372fe3af9e596118559c49a6245627efe98dc86124271c2880477",
+      "statement_revision": {
+        "item_id": "def_1",
+        "original_statement_sha256": "efd9a0acc6f3089a0ebb2dbec9819320143728dcb1701e046e83cc0891cdea27",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be the objective, let x : ℝ → H be a trajectory, and let γ, β, b : ℝ → ℝ. The pointwise inertial gradient equation at time t is ẍ(t) + γ(t)ẋ(t) + β(t)D(∇f)(x(t))[ẋ(t)] + b(t)∇f(x(t)) = 0. Here D(∇f)(x(t)) is the Hessian of f as a continuous linear operator on H. The all-time predicate requires the pointwise equation at every real t.",
+        "changes": [
+          {
+            "before": "Both ∇f and ∇²f are written in the paper equation. The prior Lean encoding supplied an arbitrary vector field grad in place of ∇f.",
+            "after": "The parameters include the scalar objective f on a real Hilbert space. The force uses Mathlib's gradient f.",
+            "reason": "The force is the Hilbert gradient of the objective appearing in the paper."
+          },
+          {
+            "before": "The Hessian in the paper acts on the velocity at x(t). The prior Lean encoding differentiated grad along the trajectory.",
+            "after": "The Hessian operator is fderiv ℝ (gradient f) (x t) and is applied to deriv x t.",
+            "reason": "This expresses the displayed Hessian-vector product directly and ties it to the same objective as the force."
+          }
+        ],
+        "evidence": [
+          "The supplied def_1 equation writes ∇²f(x(t))ẋ(t) and ∇f(x(t)) using the same f. Its remark describes the item as the equation and points to ext_def_2 for differentiability used in energy calculations.",
+          "Mathematical identification in a real Hilbert space: the Fréchet derivative of the Hilbert gradient is the Hessian operator acting on the indicated vector."
+        ],
+        "limitations": [
+          "Lean uses totalized derivatives in this equation. The classical interpretation applies at times where the displayed derivatives exist. Solution regularity is specified separately."
+        ],
+        "nonvacuity": "On H = ℝ, the quadratic objective f(y) = y²/2 and the constant trajectory x(t) = 0 are smooth and satisfy the equation for any coefficients."
+      }
+    },
+    "def_3": {
+      "source_relation": "original",
+      "lean_sha256": "c87568dba10fb28854bce57bda8433f2465a6eab87f4b8a4edcc66a3307e6bf9"
+    },
+    "def_5": {
+      "source_relation": "original",
+      "lean_sha256": "d30e436333dd78fd9b8db04cdf14d4d21553711a187ea20fc33438088ae37e76"
+    },
+    "ext_def_1": {
+      "source_relation": "original",
+      "lean_sha256": "30e95ebbd4ab8aa498403fb1a7459904059670670a0418c92cf527604ef872aa"
+    },
+    "ext_def_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "22de1cc39684f00be1c63d28daf23fed56f34f731ee8c312fd1ffe384983d4bd",
+      "statement_revision": {
+        "item_id": "ext_def_2",
+        "original_statement_sha256": "60b88fbe74771c759e69af26e839b7c92bd798cb72a0f654c86ebaa09ba828b4",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ, t₀ ∈ ℝ, and γ, β, b : ℝ → ℝ. A classical solution on [t₀,∞) is a trajectory x, represented as a map ℝ → H, whose restriction to [t₀,∞) is of class C² and whose gradient path t ↦ ∇f(x(t)) is differentiable on that interval. For each t ≥ t₀, f is Fréchet differentiable at every point of some ambient neighborhood of x(t), and the ambient Fréchet derivative D(∇f)(x(t)) of that classical gradient exists at x(t). At each such t, ẍ(t) + γ(t)ẋ(t) + β(t)D(∇f)(x(t))[ẋ(t)] + b(t)∇f(x(t)) = 0. The velocity is the derivative of x within [t₀,∞), and the acceleration is the derivative of that velocity within [t₀,∞). Time differentiability is taken within this interval, with right derivatives at t₀.",
+        "changes": [
+          {
+            "before": "The trajectory and its time regularity are stated on [t₀,∞).",
+            "after": "Represent the trajectory by a map on ℝ and evaluate time regularity and all time derivatives within [t₀,∞), including right derivatives at t₀.",
+            "reason": "The equation includes t₀, where the supplied trajectory has forward-time data."
+          },
+          {
+            "before": "The pointwise equation uses ∇f(x(t)) and ∇²f(x(t)).",
+            "after": "At each t ≥ t₀, require f to be Fréchet differentiable throughout some ambient neighborhood of x(t) and require the ambient Fréchet derivative of its gradient to exist at x(t). Apply that derivative to ẋ(t) in the equation.",
+            "reason": "The ambient Hessian differentiates the classical gradient, which must be defined on a neighborhood of the differentiation point."
+          }
+        ],
+        "evidence": [
+          "The supplied ext_def_2 statement and chain-rule remark specify a C² trajectory, a differentiable gradient path, and the pointwise Hessian equation on [t₀,∞).",
+          "The supplied def_1 dependency identifies the Hessian with the ambient Fréchet derivative of the gradient.",
+          "The round 2 semantic review gives an objective that is differentiable at the visited point and discontinuous at every other point. The totalized Lean gradient is zero everywhere in that example, so differentiating it can accept a trajectory for which no classical gradient is defined on an ambient neighborhood."
+        ],
+        "limitations": [
+          "The convention at t₀ is inferred from the forward domain of the supplied statement.",
+          "The neighborhood of Fréchet differentiability may depend on the visited point."
+        ],
+        "nonvacuity": "Take H = ℝ, f identically zero, and x constant. The objective is Fréchet differentiable on every neighborhood. The gradient and all time derivatives are zero, so the equation holds for arbitrary coefficient functions."
+      }
+    },
+    "def_4": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "3134581a125fdf7b9948e8e0b9e01b1acebacb4b71b8348c55121318473b256e",
+      "statement_revision": {
+        "item_id": "def_4",
+        "original_statement_sha256": "2b3fad903f8101e77c36f52872b79c3f479e5e5537b5af1f227871bec9402a7f",
+        "kind": "corrected_statement",
+        "revised_statement": "Let t₀ be real and let pγ(t)=exp(∫ from t₀ to t of γ). Define Γγ(t)=pγ(t)∫ from t to infinity of 1/pγ(u) du. If 1/pγ is integrable on [t₀,∞), then Γγ(t)/pγ(t) tends to zero as t tends to positive infinity. If in addition γ is continuous on [t₀,∞), then for every t≥t₀ the derivative of Γγ within [t₀,∞) satisfies Γ̇γ(t)−γ(t)Γγ(t)+1=0, using the right derivative at t₀.",
+        "changes": [
+          {
+            "before": "Equations (9) and (10) give pγ and Γγ.",
+            "after": "The Lean scale is constructed from pGamma t₀ γ and the identity predicate ties its arguments to those canonical functions.",
+            "reason": "Equation (11) and the limit concern the specific scale from Equation (10)."
+          },
+          {
+            "before": "The extracted item displays a pointwise differential identity under (H₀) with implicit regularity and time domain.",
+            "after": "The pointwise differential identity uses continuity of γ on the forward interval and uses the right derivative at t₀.",
+            "reason": "Tail integrability alone permits a jump in γ and a corresponding corner in Γγ. Continuity supports the pointwise fundamental theorem of calculus."
+          },
+          {
+            "before": "The limit is stated under (H₀).",
+            "after": "The limit is also proved separately from (H₀) alone, represented by integrability of the positive reciprocal on [t₀,∞).",
+            "reason": "The ratio cancels to the tail integral of an integrable function."
+          }
+        ],
+        "evidence": [
+          "Supplied def_3 Equation (9) and def_4 Equations (10) and (11) fix the factor, scale, and ODE. The supplied (H₀) is finiteness of the positive reciprocal tail integral.",
+          "The latest semantic review provides the example t₀=0 with γ=1 before t=1 and γ=2 thereafter. Its scale has distinct one-sided derivatives at t=1.",
+          "Mathematical deduction: the fundamental theorem and product rule yield the ODE under continuity, and integrable tails tend to zero."
+        ],
+        "limitations": [
+          "Continuity is a sufficient regularity repair rather than an attributed standing hypothesis from the supplied excerpt. Discontinuous damping and any almost-everywhere identity are outside the pointwise ODE assertion. The forward interval and right endpoint convention are inferred from the problem domain."
+        ],
+        "nonvacuity": "For constant γ=1, pγ(t)=exp(t−t₀), its reciprocal is integrable on [t₀,∞), and Γγ=1 on the forward interval."
+      }
+    },
+    "ext_def_3": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "cab43c0a074714084e1af2d2da0b5bd6c4d91474fcdb3ff13c0ecf5d91ed6e06",
+      "statement_revision": {
+        "item_id": "ext_def_3",
+        "original_statement_sha256": "4c0f1b76cc4bd65165304bf0747931222cd074e677f0b6b9c244a47036f81051",
+        "kind": "restricted_variant",
+        "revised_statement": "On [t₀,∞), take real coefficient functions γ, β, b with b(t)>0 and γ integrable on every [t₀,t]. Let 0<r≤1/3 and 2r≤m≤1−r. Put pγ(t)=exp(∫ from t₀ to t of γ), σ=mγ+ḃ/(3b), ξ₀=((1−2(r+m))γ+σ)σ−σ̇, w=b−β̇+βσ+(1−2r−2m)γβ, and θ=pγ^(2r)b^(−2/3). Require b, β, σ, ξ₀ and θ(w+βσ) to be differentiable on [t₀,∞), using right derivatives at t₀. The four inequalities, at every t≥t₀, are ξ₀≥0, ξ₀(2σ−(m+r)γ)−ξ̇₀/2+(m−(1−r))γσ²≥0, b−β̇+β(σ−γ)≥0, and (θ(w+βσ))̇≤θbσ.",
+        "changes": [
+          {
+            "before": "The time quantifier and boundary derivative convention are implicit.",
+            "after": "The four inequalities and all displayed time derivatives are on [t₀,∞), with right derivatives at t₀.",
+            "reason": "This is the forward evolution interval used for trajectories in the supplied paper items."
+          },
+          {
+            "before": "The quotient, real power, integrating-factor integral and derivatives are written as classical expressions.",
+            "after": "Require b>0 for the positive-base real-power convention and the quotient, γ integrable on each [t₀,t], and existence of all displayed derivatives.",
+            "reason": "These guards give the displayed expressions their classical meanings."
+          }
+        ],
+        "evidence": [
+          "The supplied ext_def_3 formulas contain ḃ/b, b^(−2/3) and the five displayed derivatives. Supplied dependency def_3 defines pγ by the integral from t₀.",
+          "Supplied ext_def_2 gives [t₀,∞) as the trajectory domain for the same system. Applying it to the growth hypotheses and using right derivatives are inferred conventions.",
+          "The latest semantic review identifies the all-time quantifier and undefined classical expressions.",
+          "The supplied semantic review gives a negative-b example under the real cube-root interpretation. For r=1/3, m=2/3, γ=0, b=−1 and β(t)=−(t−t₀), one has σ=ξ₀=w=0 and θ=1, so all four inequalities hold with equality."
+        ],
+        "limitations": [
+          "The supplied Section 4 excerpt omits its standing coefficient domain and endpoint conventions. This encoding uses positive b for the real power and [t₀,∞) for the time domain.",
+          "Requiring b(t) > 0 throughout the forward interval excludes negative-b cases allowed under the real cube-root interpretation of b^(−2/3)."
+        ],
+        "nonvacuity": "For r=1/3 and m=2/3 take γ=β=0 and b=1. Then σ=ξ₀=0, pγ=θ=w=1, and the four inequalities hold."
+      }
+    },
+    "def_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "804ea02eebc595f671ba9209e95df61077fbbf5bcecfa09420b6c5c27308f66f",
+      "statement_revision": {
+        "item_id": "def_2",
+        "original_statement_sha256": "a68b643cf65b25f52cb5dba971ae50bf95af556152573a86e7f86395abbf695b",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ, x : ℝ → H, t₀ ∈ ℝ, and let b, c, θ, σ, ξ, β and γ be real-valued time coefficients. On I = [t₀, ∞), at each time t where x is differentiable within I, f is differentiable at x(t), and σ(t) ≠ 0, set v(t) = x(t) − z + (ẋ(t) + β(t)∇f(x(t)))/σ(t). For a fixed z ∈ argmin f, define E(t) = c(t)² b(t)(f(x(t)) − f(z)) + θ(t)σ(t)² ‖v(t)‖²/2 + ξ(t) ‖x(t) − z‖²/2. The coefficient conditions require βθσ, c²b + βθσ, βθ, θσ, θσ² + ξ, θ and β to be differentiable on I. At every t ∈ I they require (βθσ)′ − θbσ ≤ 0, (c²b + βθσ)′ − θbσ ≤ 0, b(c² − θ) + βθ(σ − γ) + (βθ)′ = 0, (θσ)′ + θσ(σ − γ) + ξ = 0, (θσ² + ξ)′ ≤ 0, θ′ + 2(σ − γ)θ ≤ 0, and β(βθ′ + 2(β′ − b)θ) ≤ 0. All time derivatives are within I, including the right derivatives at t₀.",
+        "changes": [
+          {
+            "before": "The original formula uses the trajectory and the objective gradient, a minimizer z and the reciprocal of σ.",
+            "after": "The source-facing declarations compute the gradient from f and x, require a minimizer for the energy, and require differentiability and a nonzero denominator at the evaluation time.",
+            "reason": "The supplied semantic review identified unconstrained gradient and reference-point arguments and a totalized reciprocal."
+          },
+          {
+            "before": "The time domain and existence of the time derivatives were implicit.",
+            "after": "The source-facing declarations use [t₀, ∞) and derivatives within it, with differentiability of each differentiated expression.",
+            "reason": "This uses the same classical endpoint convention as ext_def_2."
+          }
+        ],
+        "evidence": [
+          "Equation (1) and its seven coefficient conditions.",
+          "The supplied semantic review of def_2 and the classical trajectory interface in ext_def_2."
+        ],
+        "limitations": [
+          "The original ambient expressions remain available to existing calculations. The source-facing declarations are lyapunovVelocityOn, lyapunovEnergyOn and LyapunovConditionsOn."
+        ],
+        "nonvacuity": "Take x and f constant, σ = θ = b = c = γ = 1, and β = ξ = 0."
+      }
+    },
+    "ext_cor_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "88828838a89b18433e61b0a41eecba931fc63c145eb2d0a86cfdbd9e90989d50",
+      "statement_revision": {
+        "item_id": "ext_cor_1",
+        "original_statement_sha256": "9557c0e6e532472b52074c66369349d9bc10eda092ffaa2050e584a72cfe091c",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable with a nonempty minimizer set S, and let f* = min_H f. Let t₀ > 0 and let x be a classical solution on [t₀,∞), with right derivatives at the initial time. Suppose α > 3 and β > 0 and x satisfies ẍ + (α/t)ẋ + β D(∇f)(x)[ẋ] + ∇f(x) = 0. Then f(x(t)) − f* = O(t⁻²) at positive infinity, and both t ↦ t(f(x(t)) − f*) and t ↦ t²‖∇f(x(t))‖² are integrable on [t₀,∞).",
+        "changes": [
+          {
+            "before": "The extracted corollary uses the objective, its minimum and the equation with α/t in the surrounding setting.",
+            "after": "State a convex differentiable objective with an attained minimum, t₀ > 0 and the declared classical solution on the closed ray explicitly.",
+            "reason": "These fix the standing domain, objective and trajectory conventions used by the corollary."
+          }
+        ],
+        "evidence": [
+          "Supplied Corollary 1 excerpt, HAL PDF p. 16, states the equation and all three conclusions. The supplied external reference resolution identifies the nonempty minimizer hypothesis and continuity of the trajectory and gradient on the compact initial interval."
+        ],
+        "limitations": [],
+        "nonvacuity": "For arbitrary t₀ > 0, α > 3 and β > 0, the squared norm objective and the constant trajectory at the origin satisfy the assumptions."
+      }
+    },
+    "ext_cor_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "a6a5638568bb234fe00610d9ce59c638d9eaaa5e8fc7c315d310911280d69b2f",
+      "statement_revision": {
+        "item_id": "ext_cor_2",
+        "original_statement_sha256": "a9cc07b736fc7b461e4671b809a7dd6bdeb9797d147bc89fcf7dd734f30d34b9",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable with a nonempty minimizer set S, and let f* = min_H f. Let t₀ > 0 and let x be a classical solution on [t₀,∞), with right derivatives at the initial time. Suppose α ≥ 3 and β > 0 and x satisfies ẍ + (α/t)ẋ + β D(∇f)(x)[ẋ] + (1 + β/t)∇f(x) = 0. Then f(x(t)) − f* = O(t⁻²) at positive infinity and t ↦ t²‖∇f(x(t))‖² is integrable on [t₀,∞). If α > 3, then t ↦ t(f(x(t)) − f*) is also integrable on [t₀,∞).",
+        "changes": [
+          {
+            "before": "The extraction lists α ≥ 3 and refers to a trajectory of the displayed system.",
+            "after": "State t₀ > 0, constant positive Hessian damping β, convex differentiability, attainment of the minimum and the declared classical solution explicitly.",
+            "reason": "The external reference resolution identifies constant positive β and a nonempty minimizer set as ambient hypotheses. The dynamics use the positive-time ray."
+          }
+        ],
+        "evidence": [
+          "Supplied Corollary 2 excerpt, HAL PDF p. 16, gives the system and distinguishes the strict α > 3 case for the objective-gap integral. The supplied external reference resolution for ext_cor_2 takes β constant and positive."
+        ],
+        "limitations": [],
+        "nonvacuity": "A squared norm objective with a constant trajectory at its minimizer works for every t₀ > 0, β > 0 and α ≥ 3, including α = 3."
+      }
+    },
+    "ext_thm_2": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "1b5324f1a3825eab420c9c99db935a1df284533110e74ec5538269a46c6507a6",
+      "statement_revision": {
+        "item_id": "ext_thm_2",
+        "original_statement_sha256": "5ae65520ef44c0c2f21bcc3bf5a4adcdb3d226779d1c0077d7a8c44cee69552c",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, t₀ ∈ ℝ and c₀ > 0. Let f : H → ℝ be convex and Fréchet differentiable, with an attained minimum f*. Let γ : [t₀,∞) → ℝ be nonnegative, nonincreasing and of class C². Let x : [t₀,∞) → H be of class C² and satisfy ẍ(t) + γ(t)ẋ(t) + c₀∇f(x(t)) = 0 for every t ≥ t₀, using right derivatives at t₀. For any r > 0 such that γ̈(t) ≥ 2r²γ(t)³ for all sufficiently large t, f(x(t)) − f* = O(exp(−2 min(r,1/3) ∫ from t₀ to t of γ(s) ds)) as t → +∞.",
+        "changes": [
+          {
+            "before": "Equation (47) leaves the sign of c₀ implicit and has an unclosed parenthesis.",
+            "after": "Use the positive constant gradient coefficient c₀ in ẍ(t) + γ(t)ẋ(t) + c₀∇f(x(t)) = 0.",
+            "reason": "The external reference resolution treats c₀ as a constant gradient coefficient. Positivity is necessary for the rate in general."
+          },
+          {
+            "before": "The extracted statement describes nonincreasing C² damping and uses the minimum of f. It states the tail condition by existentially quantifying r and uses r in the rate.",
+            "after": "Require nonnegative damping on [t₀,∞) and a convex Fréchet differentiable objective that attains its minimum. State the rate for each positive r satisfying the tail inequality.",
+            "reason": "The proof uses nonnegative damping, the convex supporting inequality, and a minimizer. Binding r in both places specifies the dependence of the rate on the witness."
+          },
+          {
+            "before": "The extracted statement refers to a solution trajectory of equation (47).",
+            "after": "Require a C² trajectory on [t₀,∞) satisfying the reduced equation pointwise, with velocity and acceleration taken within the half-line.",
+            "reason": "Equation (47) uses only the objective gradient. The round 2 semantic review identified the extra ambient gradient differentiability and gradient-path differentiability conditions inherited from the previous encoding of the more general equation."
+          }
+        ],
+        "evidence": [
+          "The supplied external reference resolution for Theorem 5.2 invokes Theorem 5.1 with b(t) = c₀ and explicitly uses γ ≥ 0. Equation (47) and the tail condition appear in the supplied item.",
+          "Mathematical deduction for the need for positive gradient scaling. If c₀ = 0, f(u) = u², x(t) = 1, t₀ = 0 and γ(t) = 1/(1+t), then γ̈ = 2γ³. The rate scale for r = 1 tends to zero while f(x(t)) − min f stays equal to one.",
+          "The round 2 semantic review identified a C² trajectory of equation (47) for the convex differentiable objective f(u,v) = u²/2 + max(v,0)²/2 along which the gradient lacks an ambient Fréchet derivative."
+        ],
+        "limitations": [
+          "The result is stated for positive constant gradient coefficients and convex Fréchet differentiable objectives with attained minima, with nonnegative C² damping on the half-line."
+        ],
+        "nonvacuity": "Take H = ℝ, t₀ = 0, f(u) = u², x(t) = 0 and γ(t) = 1/(1+t) on [0,∞). Every c₀ > 0 gives a solution, and r = 1 satisfies the damping inequality with equality."
+      }
+    },
+    "ext_def_4": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "34245a310338181ec91182d5ca3b3e3fde19bb29284858e49fb29eda1ff8eb8f",
+      "statement_revision": {
+        "item_id": "ext_def_4",
+        "original_statement_sha256": "c605599e89eed5a4f230aea5481f7131a7f77c9b0f183916ab39f36f923dd8fb",
+        "kind": "restricted_variant",
+        "revised_statement": "Let t₀, c₀, and p₀ be real with p₀ ≥ 0, and let γ be a real-valued time coefficient. At each t ≥ t₀ where γ is Lebesgue interval integrable from t₀ to t, set pγ(t) = exp(∫ from t₀ to t of γ(s) ds). The model coefficient is b(t) = c₀ pγ(t)^(3p₀) = c₀ exp(3p₀ ∫ from t₀ to t of γ(s) ds). For a trajectory x in a real Hilbert space and an objective f from that space to ℝ, the forward model for equation (43) requires x to be C² on [t₀,∞). At every t ≥ t₀ it requires γ to be Lebesgue interval integrable from t₀ to t, f to be differentiable at x(t), and ẍ(t) + γ(t)ẋ(t) + b(t)∇f(x(t)) = 0. Both time derivatives are taken within [t₀,∞).",
+        "changes": [
+          {
+            "before": "The item displays the integral defining pγ and the coefficient in equation (43) without an explicit domain or integrability condition.",
+            "after": "The coefficient identity at a forward time requires γ to be Lebesgue interval integrable from t₀ to t. The model predicate requires this condition at every forward time.",
+            "reason": "The displayed real integral must exist wherever the model uses it, including at the upper endpoint of each finite forward interval."
+          },
+          {
+            "before": "Equation (43) uses the classical gradient and time derivatives without explicitly giving their differentiability domains.",
+            "after": "The objective is differentiable at each trajectory point, and the time derivatives are taken within the forward interval [t₀,∞).",
+            "reason": "These conditions specify the gradient and the derivative convention, including the initial time."
+          },
+          {
+            "before": "The supplied equation (43) has a pointwise second derivative and does not require continuous acceleration.",
+            "after": "The model predicate requires a C² trajectory on the forward interval.",
+            "reason": "The current model is restricted to C² trajectories. As shown in the round 2 review, the pointwise equation also admits twice differentiable solutions with discontinuous acceleration."
+          }
+        ],
+        "evidence": [
+          "Source equations (9) and (43) give the integrating factor and exponential coefficient.",
+          "Mathematical deduction. For a = ∫ from t₀ to t of γ(s) ds, the positive-base real power formula and log(exp a) = a give (exp a)^(3p₀) = exp(3p₀a).",
+          "Round 2 semantic review and mathematical deduction. In ℝ, perturb x(t) = t by a small multiple of a smooth cutoff times (t−a)⁴ sin(1/(t−a)), extended by zero at the interior point a and with cutoff identically one near a. The perturbation is twice differentiable with bounded discontinuous second derivative, and its small amplitude keeps ẋ positive and bounded away from zero. Taking f constant and γ = −ẍ/ẋ gives locally integrable damping and a pointwise solution with discontinuous acceleration."
+        ],
+        "limitations": [
+          "The C² condition excludes pointwise solutions of (43) with twice differentiable trajectories whose acceleration is discontinuous.",
+          "The Lean expression modelCoefficient is total through pGamma. The coefficient identity and model predicate state the forward Lebesgue integrability domain explicitly."
+        ],
+        "nonvacuity": "Take γ = 0 and x and f constant. The damping is integrable on every finite interval, and the C² trajectory satisfies (43) for any p₀ ≥ 0 and any c₀."
+      }
+    },
+    "ext_def_5": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "c622183bdefd959ac02341c0b598d50a69e1e5398e4319396d83e98081e204ed",
+      "statement_revision": {
+        "item_id": "ext_def_5",
+        "original_statement_sha256": "e0ba88472f285869baba7d192934f112d7951aa418910ff77cbbd691577975b8",
+        "kind": "generalized_variant",
+        "revised_statement": "Let t₀ > 0, c₀ > 0, q ≥ 0, and α > 0. For a C² trajectory x on [t₀,∞) in a real Hilbert space and a real objective f differentiable at its trajectory points, equation (48) asserts ẍ(t) + (α/t)ẋ(t) + c₀t^q∇f(x(t)) = 0 for every t ≥ t₀, using derivatives within [t₀,∞). Separately, for every real α and every t ≥ t₀ > 0, the damping γ(s) = α/s has integrating factor pγ(t) = exp(∫ from t₀ to t of α/s ds) = (t/t₀)^α.",
+        "changes": [
+          {
+            "before": "Equation (48) and its integrating factor use division by time and include the ratio t/t₀.",
+            "after": "The positive initial time t₀ > 0 and the forward interval t ≥ t₀ are explicit in the equation and the integrating-factor identity.",
+            "reason": "On this domain the reciprocal is integrable on each interval [t₀,t] and the power base t/t₀ is positive."
+          },
+          {
+            "before": "Equation (48) uses the classical gradient and time derivatives without explicitly giving their differentiability domains.",
+            "after": "The objective is differentiable at each trajectory point, and the time derivatives are taken within the forward interval [t₀,∞).",
+            "reason": "These conditions specify the gradient and the derivative convention, including the initial time."
+          },
+          {
+            "before": "The supplied equation (48) has a pointwise second derivative and does not require continuous acceleration.",
+            "after": "The model predicate requires a C² trajectory on the forward interval.",
+            "reason": "The current model is restricted to C² trajectories. As shown in the round 2 review, the pointwise equation also admits twice differentiable solutions with discontinuous acceleration on the same positive time domain."
+          },
+          {
+            "before": "The item presents the integrating-factor formula with α > 0.",
+            "after": "The standalone integrating-factor identity holds for every real α. Equation (48) retains α > 0.",
+            "reason": "The integral of α/s on a positive interval is α log(t/t₀) for any real α."
+          }
+        ],
+        "evidence": [
+          "Source equations (9) and (48) give the integrating factor and the polynomially scaled equation.",
+          "Mathematical deduction. On [t₀,t] with t ≥ t₀ > 0 the integral of α/s is α log(t/t₀). Exponentiating gives (t/t₀)^α for every real α.",
+          "Round 2 semantic review and mathematical deduction. Set t₀ = c₀ = α = 1 and q = 0, and choose a strictly increasing twice differentiable real trajectory with positive velocity v and discontinuous acceleration at an interior time. Such a trajectory is obtained by adding to x(t) = t a small smooth-cutoff multiple of (t−a)⁴ sin(1/(t−a)), extended by zero at a with the cutoff identically one near a. Define f on the trajectory range by f(x(t)) = −v(t)²/2 − ∫₁ᵗ v(s)²/s ds and extend below x(1) by the tangent line there. The chain rule gives f′(x(t)) = −v′(t) − v(t)/t, so (48) holds pointwise."
+        ],
+        "limitations": [
+          "The generalized scope is the standalone integrating-factor identity for α ≤ 0. The model equation retains the positive damping regime.",
+          "The C² condition restricts the model equation by excluding pointwise solutions of (48) with twice differentiable trajectories whose acceleration is discontinuous."
+        ],
+        "nonvacuity": "Take t₀ = c₀ = α = 1 and q = 0 with x and f constant. This C² trajectory satisfies (48). The standalone identity also applies with α = −1 and t₀ = 1."
+      }
+    },
+    "ext_thm_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "da4058fe071d33195a4cf1a5bcd48fd287d1a121ad1d6a92cdbd0656f7798cc6",
+      "statement_revision": {
+        "item_id": "ext_thm_1",
+        "original_statement_sha256": "3aa464ae905b6e0005c3cbb3dfa1e32d10c0019ff8c12baf38ff2233e6164cd6",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and f : H → ℝ convex and Fréchet differentiable with nonempty minimizer set S and minimum f*. Fix t₀ ∈ ℝ. Let γ be continuous and b positive and C¹ on [t₀,∞). Set p(t) = exp(∫ from t₀ to t of γ(s) ds) and assume 1/p is integrable on [t₀,∞). Define Γ(t) = p(t) ∫ from t to ∞ of 1/p(u) du, with Γ̇ = γΓ − 1 and Γ/p tending to zero at positive infinity. Suppose Γ ḃ ≤ b(3−2γΓ) on [t₀,∞), and let x be a classical solution of ẍ + γ ẋ + b∇f(x) = 0 on that ray. All derivatives at t₀ are right derivatives. For any z ∈ S the energy E_z(t) = Γ(t)² b(t)(f(x(t))−f(z)) + ‖x(t)−z+Γ(t)ẋ(t)‖²/2 is nonincreasing. For every t ≥ t₀, Γ(t)² b(t)(f(x(t))−f(z)) ≤ E_z(t₀), and Γ(t)² b(t)(f(x(t))−f*) ≤ Γ(t₀)²b(t₀)(f(x(t₀))−f*) + dist(x(t₀),S)² + Γ(t₀)²‖ẋ(t₀)‖². In particular f(x(t))−f* = O(1/(Γ(t)²b(t))) at positive infinity. The function t ↦ Γ(t)[b(t)(3−2γ(t)Γ(t))−Γ(t)ḃ(t)](f(x(t))−f*) is integrable on [t₀,∞).",
+        "changes": [
+          {
+            "before": "The item refers to the canonical scale by (10), to a solution trajectory, and to a minimum.",
+            "after": "State the integrating factor, inverse integrability, scale identities, convex differentiable objective, positive C¹ coefficient b, continuous γ and the classical solution explicitly. Use right derivatives at t₀.",
+            "reason": "The scale dependency supplies the endpoint conventions and integrability setting. The energy calculation uses the indicated coefficient regularity and positivity."
+          },
+          {
+            "before": "The extraction refers to (15) and the integral estimate without expanding them.",
+            "after": "Include the explicit bound by initial distance to S and the weighted dissipation integral, alongside the bound by the initial energy for any z.",
+            "reason": "These are the initial-distance and weighted dissipation consequences identified in the supplied external reference resolution."
+          }
+        ],
+        "evidence": [
+          "Supplied item, equations (12)–(14), and dependency def_4, equations (10)–(11), identify the equation, energy, rate and right derivative identity. The supplied external reference resolution for Theorem 3.1 specifies the derivation of (15) by minimizing the initial distance and gives the integral weight explicitly.",
+          "Mathematical deduction: the canonical scale is positive and C¹ under continuity of γ and inverse integrability. The energy is locally absolutely continuous by regularity along the declared trajectory."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take a squared norm objective, a constant trajectory at its minimizer, constant damping γ > 0 and b = 1. Then Γ = 1/γ and the coefficient inequality holds."
+      }
+    },
+    "thm_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "b7ba5a5f512923a3e19aab9c4af82052096fadcbc97fe5af59d720f1e4426b29",
+      "statement_revision": {
+        "item_id": "thm_1",
+        "original_statement_sha256": "64a41d06a408a0f092b1776be6734b85ca5b7579ce5e76699bcf9a6b237a57c3",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable, and fix a global minimizer z of f. On I = [t₀, ∞), let γ, β, and b be C¹. Let x : I → H be a classical IGS solution. Thus x is C² on I, the gradient path is differentiable on I, the gradient of f is Fréchet differentiable at x(t), and ẍ + γẋ + βD(∇f)(x)[ẋ] + b∇f(x) = 0 throughout I. Derivatives on I are taken from the right at t₀. Let c, θ, σ, and ξ be real-valued time coefficients with σ nonzero, c²b positive, and θ and ξ nonnegative throughout I. Require βθσ, c²b + βθσ, βθ, θσ, θσ² + ξ, θ, and β to be differentiable on I and impose the seven conditions (βθσ)′ − θbσ ≤ 0, (c²b + βθσ)′ − θbσ ≤ 0, b(c² − θ) + βθ(σ − γ) + (βθ)′ = 0, (θσ)′ + θσ(σ − γ) + ξ = 0, (θσ² + ξ)′ ≤ 0, θ′ + 2(σ − γ)θ ≤ 0, and β(βθ′ + 2(β′ − b)θ) ≤ 0. Set v = x − z + (ẋ + β∇f(x))/σ and E = c²b(f(x) − f(z)) + θσ²‖v‖²/2 + ξ‖x − z‖²/2. Then E is nonincreasing on I, and for every t ∈ I, c(t)²b(t)(f(x(t)) − f(z)) ≤ E(t₀) and f(x(t)) − f(z) ≤ E(t₀)/(c(t)²b(t)). Both (θbσ − (c²b + βθσ)′)(f(x) − min f) and (bθβ − (θβ²)′/2)‖∇f(x)‖² are Lebesgue integrable on I.",
+        "changes": [
+          {
+            "before": "The trajectory and conditions are referenced by name, and E is given by equation number.",
+            "after": "Use the classical Hessian equation, the coefficient inequalities (i)–(vii), and equation (5) on I with right derivatives at t₀.",
+            "reason": "The Lean declaration theorem_2_1_on follows the supplied classical-solution and Lyapunov definitions on the trajectory interval. The earlier ambient-time declaration theorem_2_1 is a corollary for existing callers."
+          },
+          {
+            "before": "The extraction refers to equation (5) and the bounds without listing the sign and division domain.",
+            "after": "State σ ≠ 0, c²b > 0, θ ≥ 0, and ξ ≥ 0 on I explicitly.",
+            "reason": "The reciprocal and quotient need a defined denominator, and the supplied derivation of (6) uses nonnegative energy terms and division by the positive objective weight."
+          },
+          {
+            "before": "Conclusions (6), (7), and (8) are referenced only by number.",
+            "after": "Give both forms of the objective gap estimate and state Lebesgue tail integrability for the two explicit dissipations.",
+            "reason": "This spells out the value and gradient coefficients from (ii) and (vii) in the supplied proof, with the same minimum value because z is a minimizer."
+          }
+        ],
+        "evidence": [
+          "Supplied dependency ext_def_2 gives the ambient Hessian chain rule setting and the right endpoint derivative convention.",
+          "Supplied dependency def_2 specifies the energy and conditions (i)–(vii).",
+          "Supplied Theorem 2.1 derivation states that all three energy terms are nonnegative and that the value and gradient bounds follow by integrating the corresponding coefficients in (3).",
+          "Mathematical deduction: β(βθ′ + 2(β′ − b)θ)/2 = (θβ²)′/2 − bθβ, and f(z) = min f."
+        ],
+        "limitations": [
+          "The explicitly stated coefficient signs and nonzero reciprocal apply throughout the trajectory interval."
+        ],
+        "nonvacuity": "On H = ℝ, take f(u) = u²/2, z = 0, γ = b = c = θ = σ = 1, and β = ξ = 0. All seven coefficient conditions hold, and the constant zero trajectory and the nonzero solutions of ẍ + ẋ + x = 0 are classical solutions."
+      }
+    },
+    "thm_2": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "5e8b99d51490303effdff5dac2f5b626c15e0d054938bb58acc8f812bba7a8db",
+      "statement_revision": {
+        "item_id": "thm_2",
+        "original_statement_sha256": "a78cc168fd3274f63a6c0af1431ddd144013396cfd7491dc2e51197d15444c19",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable, and fix a global minimizer z of f. Let I = [t₀,∞) with t₀ > 0, let α > 1, and let x be a classical solution of IGS with damping α/t and coefficients β and b on I. Assume β and b are C¹ on I, β ≥ 0 and b > 0 there, and w = b − β′ − β/t is differentiable on I. Primes denote derivatives within I, including the right derivative at t₀. If β′ + β/t < b and t w′ ≤ (α − 3)w throughout I, then w is positive there, f(x(t)) − min f = O(1/(t²w(t))) as t tends to infinity, and both t((α − 3)w − t w′)(f(x) − min f) and t²βw‖∇f(x)‖² are Lebesgue integrable on I.",
+        "changes": [
+          {
+            "before": "The extracted statement refers to an IGS solution and uses f(x) − min f.",
+            "after": "The Hilbert space, objective class, minimizer, and classical solution are explicit.",
+            "reason": "These are the data used by the cited Theorem 2.1."
+          },
+          {
+            "before": "The extracted statement differentiates the coefficients on the trajectory interval.",
+            "after": "The time origin is positive, b and β are C¹ on I, b is positive, β is nonnegative, and w is differentiable, all with within-interval derivatives.",
+            "reason": "The reciprocal time scaling and the nonnegative Lyapunov weights use these domain and sign conditions. The supplied excerpt does not independently list all standing coefficient conditions."
+          }
+        ],
+        "evidence": [
+          "The supplied proof of Theorem 3.2 fixes Γ = t/(α−1), θ = Γ², σ = 1/Γ, and c²b = Γ²w.",
+          "Mathematical deduction from Theorem 2.1. Its two dissipation coefficients specialize to t((α−3)w−tw′)/(α−1)² and t²βw/(α−1)²."
+        ],
+        "limitations": [
+          "This formulation covers nonnegative Hessian damping and strictly positive b on a positive time interval. It leaves signed coefficients and time intervals reaching zero outside its scope."
+        ],
+        "nonvacuity": "Take t₀ = 1, α = 4, b = 1, and β = 0. Then w = 1, both growth inequalities hold, and the constant path at the minimizer of f(u) = u² is a classical solution."
+      }
+    },
+    "thm_3": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "e1daf0c219f4a99ff765d0d73c3008000604707abc545dc049e12227f7f11788",
+      "statement_revision": {
+        "item_id": "thm_3",
+        "original_statement_sha256": "96b7ae40cfed7d448a278c31f198ae82c380b00d02d2cfa988f3649fc8e7ffd9",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable, and let z be a global minimizer. On I = [t₀,∞), let γ₀ and b be C¹, with b > 0. Set p₀(t) = exp(∫ from t₀ to t of γ₀), γ = γ₀ + 1/p₀, and let x be a classical solution of IGS with coefficients γ, 0, b on I. All time derivatives are within I. If p₀ b′ + (2γ₀p₀ − 1)b ≤ 0 throughout I, then f(x(t)) − min f = O(1/(p₀(t)²b(t))) as t tends to infinity. The function −p₀[p₀b′ + (2γ₀p₀ − 1)b](f(x) − min f) is Lebesgue integrable on I.",
+        "changes": [
+          {
+            "before": "The extraction uses a classical trajectory and leaves standing data implicit.",
+            "after": "The objective, minimizer, C¹ coefficients γ₀ and b, and positivity of b are explicit on I.",
+            "reason": "The cited Lyapunov theorem uses these data and division by its positive rate weight."
+          },
+          {
+            "before": "The source promises a stated integral estimate without giving its formula in the supplied excerpt.",
+            "after": "The statement gives integrability of the nonnegative dissipation from Theorem 2.1 after the indicated substitution.",
+            "reason": "The supplied proof identifies the substitution and gives an independent derivation of this integral."
+          },
+          {
+            "before": "The saved Lean interface assumed global regularity and a separately absolutely continuous auxiliary energy.",
+            "after": "The domain is I and p₀ is defined canonically. The proof uses the within-interval energy of Theorem 2.1.",
+            "reason": "The reviewer identified restrictions on prehistory and a spurious left endpoint premise."
+          }
+        ],
+        "evidence": [
+          "Equation (23) and the choice c = p₀, θ = p₀², σ = 1/p₀, ξ = β = 0 come from the supplied statement and proof of Theorem 4.1.",
+          "Mathematical deduction. The fundamental theorem of calculus gives p₀′ = γ₀p₀ on I. Consequently p₀b − (p₀²b)′ = −p₀[p₀b′ + (2γ₀p₀ − 1)b], the value dissipation in Theorem 2.1."
+        ],
+        "limitations": [
+          "The supplied excerpt omits the source integral formula and any quantitative bound. This record certifies neither its exact wording nor a quantitative bound. The statement explicitly requires positive b and C¹ coefficients on I."
+        ],
+        "nonvacuity": "Take γ₀ = 0 and b = 1. Then p₀ = 1, inequality (23) is −1 ≤ 0, and a constant classical trajectory at the minimizer of f(u) = u² satisfies all hypotheses."
+      }
+    },
+    "thm_4": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "c8bf1d43f0a07e409a1810984eb856127d3300ec33e7dd647700b3fd9ee829c7",
+      "statement_revision": {
+        "item_id": "thm_4",
+        "original_statement_sha256": "1ae1715612f6e1d270c829dd52c9cb396f87c4477cde7067b846c20f989dce81",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ convex and Fréchet differentiable, z a global minimizer, and x a classical IGS solution with coefficients γ, β, b on I = [t₀,∞). On I assume γ, β are C¹, b is nondecreasing and C², γ > 0, β ≥ 0, and b > 0. Let 0 < r ≤ 1/3 and 2r ≤ m ≤ 1−r. Use derivatives within I. Set pγ(t) = exp(∫ from t₀ to t of γ), σ = mγ + b′/(3b), ξ₀ = [(1−2(r+m))γ+σ]σ−σ′, w = b−β′+βσ+(1−2r−2m)γβ, θ = pγ^(2r)b^(−2/3), and F = θ(w+βσ). Require b, β, σ, ξ₀ and F to be differentiable, and impose the four inequalities ξ₀ ≥ 0, ξ₀(2σ−(m+r)γ)−ξ₀′/2+(m−(1−r))γσ² ≥ 0, b−β′+β(σ−γ) ≥ 0, and F′ ≤ θbσ throughout I. Suppose w > 0 on I. Then f(x(t))−min f = O(1/(θ(t)w(t))) as t tends to infinity, and (θbσ−F′)(f(x)−min f) and [bθβ−(θβ²)′/2]‖∇f(x)‖² are Lebesgue integrable over I.",
+        "changes": [
+          {
+            "before": "The extraction specifies (26)–(29) and H₁–H₄ and leaves other standing coefficient conditions implicit.",
+            "after": "The within-interval definitions and H₁–H₄ are used through Section4Hypotheses. Damping γ is positive, β is nonnegative, and w is positive on I.",
+            "reason": "The proof derives σ > 0 from γ > 0 and monotone b, uses β ≥ 0 in the signs of (i) and (vii), and uses strict positivity of w for the reciprocal rate in Theorem 2.1."
+          },
+          {
+            "before": "The extracted source refers to (30)–(32) by number and supplies a formula for Υ.",
+            "after": "The rate and both integrability estimates are stated as the values delivered directly by Theorem 2.1, with value coefficient θbσ−F′.",
+            "reason": "The supplied material does not identify (30)–(32). The reviewer showed the previous asserted equality to pγ^(2r)Υ fails under H₁–H₄."
+          },
+          {
+            "before": "The source says f is C¹ and a minimizer exists.",
+            "after": "Differentiability of the objective and a chosen global minimizer suffice with a classical solution.",
+            "reason": "The classical solution provides the needed path regularity. The derivative argument only uses differentiability of f outside the trajectory."
+          }
+        ],
+        "evidence": [
+          "Supplied Section4Hypotheses and proof of Theorem 4.2 identify θ, σ, w, ξ₀, and c²b = θw.",
+          "Mathematical deduction. If k = r+m, then θ′ = 2θ(kγ−σ). Theorem 2.1 supplies the value coefficient θbσ−[θ(w+βσ)]′ and the gradient coefficient bθβ−(θβ²)′/2. Expanding the value coefficient and dividing by θ gives Υ+βξ₀+2(1−k)γ(1−βσ), where Υ is the expression supplied with the source statement.",
+          "The supplied semantic review gives data r=1/6, m=1/3, b=1, β=0 and γ(t)=1/(1+t) for which the previous value coefficient equality fails.",
+          "Mathematical deduction. With t₀=0, r=1/3, m=2/3, b=1, γ(t)=1/(1+t), and β(t)=3(1+t)/4, the four growth inequalities allow w=0 everywhere. Indeed σ=2/(3(1+t)), ξ₀=4/(9(1+t)²), H₃ is equality, and F′=θ/(3(1+t))≤θbσ. The inverse of θw is then identically zero in Lean. For f(u)=u²/2, a scalar classical solution with x(0)=1 exists by the linear ODE and cannot eventually vanish by uniqueness. Hence the rate with the totalized inverse cannot hold for all the supplied growth data."
+        ],
+        "limitations": [
+          "The supplied excerpt omits the exact formulas and bounds in (30)–(32). This variant leaves their identification open and does not assert an estimate with the previous Υ weight.",
+          "The case w = 0 at any time and cases outside the explicit damping signs are excluded."
+        ],
+        "nonvacuity": "Take t₀=0, r=1/6, m=1/3, b=1, β=0 and γ(t)=1/(1+t) on I. The reviewer verifies H₁–H₄ for these data, w=1, and x=0 is a solution for f(u)=u²."
+      }
+    },
+    "prop_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "3a3c957d7d26219b5ceef348431447dc64964b69cb68ba89909faddedc78e59d",
+      "statement_revision": {
+        "item_id": "prop_1",
+        "original_statement_sha256": "2c89538cc51a917b3b1088cc96e3bb87dc97e77b41821ae2b9f9deae8ef7e06d",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space and let f : H → ℝ be convex and Fréchet differentiable with a global minimizer. On I = [t₀,∞), let t₀ > 0, α > 1, β > 0 be constant, and let d be positive, nonincreasing and C¹ on I. Let x be a classical IGS solution on I with damping α/t, Hessian coefficient β and gradient coefficient β/t + d(t)t^(α−3). Then f(x(t)) − min f = O(1/(t^(α−1)d(t))) as t → ∞. The functions −d′(t)t^(α−1)(f(x(t)) − min f) and t^(α−1)d(t)‖∇f(x(t))‖² are Lebesgue integrable on I. The derivative d′ is taken within I.",
+        "changes": [
+          {
+            "before": "The extracted proposition specifies a positive nonincreasing d and refers to Theorem 3.2.",
+            "after": "The standing data t₀ > 0, α > 1, convex differentiable f with an attained minimum, and the classical solution interpretation are explicit.",
+            "reason": "These are the hypotheses of the supplied Theorem 3.2 and its solution definition."
+          },
+          {
+            "before": "The extracted proposition does not explicitly specify the derivative regularity of d or the sign of the constant β.",
+            "after": "Require d to be C¹ on I and β > 0, and use within-I derivatives throughout.",
+            "reason": "The supplied Theorem 3.2 requires a C¹ coefficient b. The proof of the third conclusion divides its weighted integral by β."
+          }
+        ],
+        "evidence": [
+          "Proposition 1, equation (19) and its supplied proof express w = d(t)t^(α−3) and invoke Theorem 3.2.",
+          "Direct differentiation gives tw′ = (α−3)w + t^(α−2)d′, so monotonicity of d yields the growth condition."
+        ],
+        "limitations": [
+          "The result covers β > 0 and C¹ d. It does not address β = 0 or less regular d."
+        ],
+        "nonvacuity": "Take a constant objective and constant trajectory, any t₀ > 0, α > 1, β > 0 and any positive constant d."
+      }
+    },
+    "thm_5": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "f695e420e27566a410e57247936438cc8b3fc89d3e96d0960ee67d079947eb16",
+      "statement_revision": {
+        "item_id": "thm_5",
+        "original_statement_sha256": "fa8d04ed4e82ea871cdd7ccc40ab6314b6faba58af3717c8d3ba571ac440899c",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ convex and Fréchet differentiable, z a global minimizer, and x a classical IGS solution with zero Hessian coefficient on I = [t₀,∞). Assume γ is positive and C¹ on I, b is positive, nondecreasing and C² on I, 0 < r ≤ 1/3, and 2r ≤ m ≤ 1−r. Set pγ(t) = exp(∫ from t₀ to t of γ), σ = mγ + b′/(3b), and ξ₀ = ((1−2(r+m))γ+σ)σ−σ′. Take derivatives within I. Suppose ξ₀ is differentiable on I and H₁ and H₂ hold there: ξ₀ ≥ 0 and ξ₀(2σ−(m+r)γ)−ξ₀′/2+(m−(1−r))γσ² ≥ 0. Then f(x(t))−min f = O(1/(pγ(t)^(2r)b(t)^(1/3))) as t → ∞. If m > 2r, pγ(t)^(2r)b(t)^(1/3)γ(t)(f(x(t))−min f) is Lebesgue integrable on I.",
+        "changes": [
+          {
+            "before": "The theorem refers to H₁ and H₂ of Theorem 4.2 and its standing data.",
+            "after": "State H₁ and H₂ directly on I, including differentiability of ξ₀, and spell out the data, including monotone C² b and positive C¹ γ.",
+            "reason": "This instantiates the supplied Theorem 4.2 interface and the derivative convention of the supplied Section 4 hypotheses."
+          },
+          {
+            "before": "The rate and integral are stated as (37) and (38).",
+            "after": "Use Big-O at infinity and Lebesgue integrability on I, with the same weights and m > 2r condition.",
+            "reason": "This fixes the analytic interpretation and the time domain."
+          }
+        ],
+        "evidence": [
+          "Theorem 4.3, equations (37) and (38), gives the two conclusions under H₁ and H₂.",
+          "The supplied Theorem 4.2 and Section 4 hypotheses give σ, ξ₀ and the within-interval derivative conventions.",
+          "For β = 0, w = b and θbσ − (θb)′ = (m−2r)pγ^(2r)b^(1/3)γ. Positivity proves H₃ and this identity proves H₄."
+        ],
+        "limitations": [
+          "The result uses the supplied classical IGS solution definition and the strict positivity of γ in the available Theorem 4.2."
+        ],
+        "nonvacuity": "Take t₀ = 1, r = 1/6, m = 1−r, γ(t) = 1/t, and b(t) = 1 on I, with a constant objective and constant trajectory. Then σ = m/t, ξ₀ = m²/t², and the H₂ left side equals 2m³/t³, so all conditions hold."
+      }
+    },
+    "thm_7": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "a3e9486e9fca439f4e0f35e5f2932db76a385553c5d5a5d2e59e7e7853388787",
+      "statement_revision": {
+        "item_id": "thm_7",
+        "original_statement_sha256": "3daa6a23e5e24a6f6ffebd9a8a83f98fc2c7fec74b5c43980d2e0ba676b28698",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable with a global minimizer z, and let I = [t₀,∞). Let c₀ > 0 and p₀ ≥ 0. Let γ be nonnegative, nonincreasing and C² on I. Suppose 0 < r ≤ 1/3 and γ″(t) ≥ 2 min(0,p₀−r)²γ(t)³ for every t in I, with derivatives within I. Set pγ(t) = exp(∫ from t₀ to t of γ(s) ds), and let x be a C² solution on I of x″ + γx′ + c₀pγ^(3p₀)∇f(x) = 0 as in equation (43). Then f(x(t))−min f = O(pγ(t)^(−(2r+p₀))) as t → ∞.",
+        "changes": [
+          {
+            "before": "The extracted theorem refers to (43) and does not specify the sign of its coefficient c₀ or the objective data in the theorem sentence.",
+            "after": "State c₀ > 0, p₀ ≥ 0 and the inherited convex differentiable objective with an attained minimum explicitly.",
+            "reason": "Positive c₀ gives the nonzero function-value weight needed for decay. The supplied statement of Theorem 4.2 provides the objective hypotheses."
+          },
+          {
+            "before": "The extracted theorem uses γ in ℝ₊ and derivatives on the ray.",
+            "after": "Use nonnegative γ and within-I derivatives, including at t₀, with the model solution definition IsModel43.",
+            "reason": "A zero damping value is allowed by the energy calculation. This convention fixes the interpretation of equation (44)."
+          }
+        ],
+        "evidence": [
+          "Theorem 5.1, equations (44) and (45), supplies the damping inequality and rate, and the supplied model definition expands equation (43).",
+          "With m = 1−r and q = p₀−r, the Section 4 coefficient inequalities reduce to nonnegativity of (1+q)(qγ²−γ′) and of 2q(1+2q)γ³−(2+6q)γγ′+γ″. When q < 0, the damping inequality implies −γ′ ≥ −qγ².",
+          "If c₀ = 0, constant positive damping admits a stationary nonoptimal trajectory even when pγ grows without bound, so the claimed rate can fail."
+        ],
+        "limitations": [
+          "The coefficient c₀ is strictly positive. The result states the objective hypotheses explicitly."
+        ],
+        "nonvacuity": "Take p₀ ≥ r, constant positive γ, positive c₀, a constant convex objective, and a constant trajectory. Equation (44) and equation (43) then hold."
+      }
+    },
+    "thm_6": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "5e003cf90a57de53e07abcb37347b7a3b61dc9196ad511e8c81d893de886d267",
+      "statement_revision": {
+        "item_id": "thm_6",
+        "original_statement_sha256": "35356315dd4a9600865208a16e0704d8ca3269e9910b028e5fb5dd3c8bde504c",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ convex and Fréchet differentiable with a global minimizer, and x a classical solution of x″ + γx′ + b∇f(x) = 0 on I = [t₀,∞). Assume γ is positive, C¹ and nonincreasing on I, and b is positive, C² and nondecreasing on I. Let 0 < r ≤ 1/3 and 2r ≤ m ≤ 1−r. With derivatives taken within I, set σ = mγ + b′/(3b) and ξ₀ = ((1−2(r+m))γ+σ)σ−σ′. Assume σ′ is differentiable on I and that ξ₀ ≥ 0, (log b)″ ≤ 0, and σ(σ−(r+m)γ)(2σ+(1−2(r+m))γ) + σ″/2 ≥ 0 throughout I. Write pγ(t) = exp(∫ from t₀ to t of γ(s) ds). Then f(x(t))−min_H f = O(1/(pγ(t)^(2r)b(t)^(1/3))) as t → ∞. If m > 2r, then pγ(t)^(2r)b(t)^(1/3)γ(t)(f(x(t))−min_H f) is Lebesgue integrable on I.",
+        "changes": [
+          {
+            "before": "The hypotheses and conclusions of Theorem 4.3 are incorporated by reference.",
+            "after": "The standing Hilbert space, objective, minimizer, zero-Hessian solution, coefficient, parameter and H₁ hypotheses and both conclusions are explicit.",
+            "reason": "The supplied Theorem 4.3 interface gives their meanings and uses derivatives within the time domain."
+          },
+          {
+            "before": "The scalar inequality uses σ″ and the log-concavity condition uses (log b)″.",
+            "after": "σ′ is required to be differentiable on I. The existence of (log b)″ follows from positive C² b.",
+            "reason": "This makes the derivatives in the sufficient condition mathematical derivatives, including right derivatives at t₀."
+          },
+          {
+            "before": "The extracted statement does not explicitly state the direction of monotonicity of γ.",
+            "after": "γ is nonincreasing on I.",
+            "reason": "The prior Lean statement included this sign condition. It gives nonnegative terms involving γ′ in the decomposition. The supplied source context leaves its status as a standing assumption unresolved."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 4.3 and Section 4 hypotheses for the setting, parameters and inequalities.",
+          "Supplied proof of Theorem 4.4, equations (39)–(41), for the decomposition and sufficient condition.",
+          "Mathematical deduction. For q = b′/b, subtracting the H₂⁺ left side from the H₂ left side gives C = −mγ′γ(1−3r) − ((4m−2r+1)/6)γ′q − (q′/6)((1+2(m−2r))γ+2q). Positivity and monotonicity yield q ≥ 0 and γ′ ≤ 0. Log-concavity gives q′ ≤ 0. The bounds on r and m make the remaining coefficients nonnegative."
+        ],
+        "limitations": [
+          "The statement is limited to the classical regularity of the supplied Theorem 4.3 interface and to damping with γ′ ≤ 0 on I."
+        ],
+        "nonvacuity": "Take t₀ = 1, γ(t) = 1/t, b(t) = 1, r = 1/6 and m = 1/2. Then σ = 1/(2t), ξ₀ = 7/(12t²) and the H₂⁺ left side is 4/(9t³). Log-concavity holds with equality and m > 2r. In H = ℝ, f(y) = y² and x(t) = 0 satisfy the objective and solution hypotheses."
+      }
+    },
+    "thm_8": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "81bd9d86de2bc23fd2b8695f54d7f551e119cdd808ea2b658d41988f79f766a0",
+      "statement_revision": {
+        "item_id": "thm_8",
+        "original_statement_sha256": "7b4b0a6af136197b307f34f78d612e1c89cfab84466ce5488308d487c2d96cc6",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let f : H → ℝ be convex and Fréchet differentiable with an attained global minimum. Let t₀ > 0, c₀ > 0, q ≥ 0 and 1 < α ≤ 3 + q. If x is a C² solution on [t₀,∞) of x″(t) + (α/t)x′(t) + c₀t^q∇f(x(t)) = 0, with derivatives within the time interval, then f(x(t)) − min_H f = O(t^{−(2α+q)/3}) as t → ∞.",
+        "changes": [
+          {
+            "before": "A solution trajectory of equation (48) is referenced.",
+            "after": "The trajectory satisfies IsModel48, with positive t₀ and c₀, a C² trajectory and derivatives within [t₀,∞).",
+            "reason": "This is the supplied definition of the classical polynomially scaled model."
+          },
+          {
+            "before": "The objective and its minimum are referred to through the model and the rate statement.",
+            "after": "The objective is a convex Fréchet differentiable real-valued function on a real Hilbert space, with a global minimizer.",
+            "reason": "These are the objective assumptions of the supplied Theorem 5.1 interface used for the reduction."
+          }
+        ],
+        "evidence": [
+          "Supplied equation (48) interface ext_def_5, including pΓ(t) = (t/t₀)^α.",
+          "Supplied Theorem 5.1, equations (44) and (45).",
+          "Mathematical deduction. For p₀ = q/(3α) and r = 1/3, α ≤ 3 + q implies −1/α ≤ min(0,p₀−r) ≤ 0. Thus 2 min(0,p₀−r)²(α/t)³ ≤ 2α/t³ = γ″(t). The model normalization is c₀t₀^q and the rate exponent is α(2r+p₀) = (2α+q)/3."
+        ],
+        "limitations": [
+          "The statement is for the classical equation (48) with the objective assumptions of Theorem 5.1."
+        ],
+        "nonvacuity": "Take H = ℝ, f(y) = y², x(t) = 0, t₀ = c₀ = 1, q = 0 and α = 2. These parameters and this solution satisfy the hypotheses."
+      }
+    },
+    "thm_9": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "cfff2d5d31416fc0de66ef126ba605b9c7f8f13ff38fae45b173c3f165b964fb",
+      "statement_revision": {
+        "item_id": "thm_9",
+        "original_statement_sha256": "4aca5732c1746cf800b442cff8a7add21adb468f0c87b6882f3b676e4ac081c9",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space and let f : H → ℝ be convex and Fréchet differentiable with a global minimizer z. Let t₀ > 0, α > 0, μ ≥ 0, and 0 < q ≤ 1 satisfy α ≤ μq. Let x : [t₀,∞) → H be a classical solution of x″(t) + (α/t^(1−q))x′(t) + exp(μt^q)∇f(x(t)) = 0. Here x is C² on the time interval, the gradient path t ↦ ∇f(x(t)) is differentiable there, and at each trajectory point x(t), f is differentiable on an ambient neighborhood and the classical gradient is Fréchet differentiable at x(t). Time derivatives at t₀ are taken from the right. Then f(x(t)) − min_H f = O(exp(−((2α+μq)/3)t^q)) as t → ∞.",
+        "changes": [
+          {
+            "before": "The extracted theorem gives α ≤ μq and does not give a separate sign or range for t₀, α, μ, or q.",
+            "after": "Require t₀ > 0, α > 0, μ ≥ 0, and 0 < q ≤ 1, alongside α ≤ μq.",
+            "reason": "These are the parameter conditions already enforced by the existing Lean interface. On this range the damping is positive and nonincreasing and the exponential scaling is log-concave, as required by the available Theorem 4.4."
+          },
+          {
+            "before": "The extracted statement uses the objective gradient and the attained minimum without spelling out the objective hypotheses.",
+            "after": "Require that f is convex and Fréchet differentiable on H and has a global minimizer z.",
+            "reason": "The supplied Theorem 4.4 interface requires these hypotheses and gives the bound for the attained minimum."
+          },
+          {
+            "before": "The extracted statement refers to a solution trajectory of equation (50).",
+            "after": "Use the supplied classical solution definition with the Hessian-damping coefficient set to zero, including its ambient gradient differentiability and time-interval conventions.",
+            "reason": "This is the classical solution notion in ext_def_2 and in the supplied Theorem 4.4 interface."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 5.4 states equation (50), α ≤ μq, and the exponent (2α+μq)/3.",
+          "Supplied dependencies ext_def_1 and ext_def_2 define the minimum and the classical solution, respectively. The supplied restricted Theorem 4.4 gives the weight (pγ(t)^(2r)b(t)^(1/3))⁻¹.",
+          "Mathematical deduction. Taking r=q/3 and m=2r gives σ(t)=(mα+μq/3)t^(q−1). On the stated parameter range σ is nonnegative, σ′≤0, σ″≥0, and the remaining algebraic factors in the required coefficient inequalities are nonnegative.",
+          "Mathematical deduction. On the stated interval pγ(t)=exp((α/q)(t^q−t₀^q)), so the inverse weight is a fixed positive constant times exp(−((2α+μ)/3)t^q). The inequality μq≤μ gives the displayed Theorem 5.4 rate."
+        ],
+        "limitations": [
+          "The supplied extract does not establish the paper's standing parameter ranges or objective assumptions. The result covers the explicit parameter and objective hypotheses above.",
+          "The solution hypothesis includes the ambient gradient differentiability required by ext_def_2, even with zero Hessian damping."
+        ],
+        "nonvacuity": "Take H=ℝ, f(y)=y², z=0 and x(t)=0. The classical solution and parameter hypotheses hold, for example, with t₀=1, α=1, μ=2, and q=1/2."
+      }
+    },
+    "cor_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "2c96656308e5add597f7fc0058fc80f58483da93790890278e10088bb0b3daa7",
+      "statement_revision": {
+        "item_id": "cor_1",
+        "original_statement_sha256": "48a05132108eeb2c8003e8e63aaf86188b39a5be51ce0c29cb8c1bdbbb2ec766",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, let f : H → ℝ be convex and Fréchet differentiable with a global minimizer z, and let t₀ > 0, α > 0 and μ ≥ 0 satisfy α ≤ μ. Let x : [t₀, ∞) → H be C² on its time interval and satisfy x″(t) + α x′(t) + exp(μt) ∇f(x(t)) = 0 for every t ≥ t₀. Suppose the gradient path t ↦ ∇f(x(t)) is differentiable on [t₀, ∞), and at each trajectory point x(t), f is differentiable on an ambient neighborhood and ∇f is Fréchet differentiable at x(t). Time derivatives at t₀ are taken from the right. Then f(x(t)) − min_H f = O(exp(−((2α + μ)/3)t)) as t → ∞.",
+        "changes": [
+          {
+            "before": "The extracted corollary leaves the ambient standing assumptions implicit.",
+            "after": "The real Hilbert space, convex and Fréchet differentiable objective with a global minimizer, and coefficient assumptions t₀ > 0, α > 0 and μ ≥ 0 are explicit.",
+            "reason": "These are the standing hypotheses of the supplied Theorem 5.4 interface at q = 1. The inequality α ≤ μ is retained."
+          },
+          {
+            "before": "The extracted corollary specifies a solution trajectory of equation (51) without spelling out the regularity of the gradient.",
+            "after": "The trajectory is C², the gradient path is differentiable on the time interval, and ∇f is Fréchet differentiable at each trajectory point, with f differentiable in an ambient neighborhood. Time derivatives at t₀ are taken from the right.",
+            "reason": "The Lean dependency applies to IsClassicalIGSSolution. Its gradient regularity remains part of the predicate when the Hessian damping coefficient is zero."
+          }
+        ],
+        "evidence": [
+          "Corollary 3, supplied expanded proof, sets q = 1 in Theorem 5.4.",
+          "The supplied thm_9 dependency statement specifies both trajectory and ambient gradient regularity. The Lean declaration theorem_5_4 expresses them via IsClassicalIGSSolution as defined in items/ext_def_2.lean.",
+          "Mathematical deduction from q = 1. The factor t^(1−q) equals 1, t^q equals t, and μq equals μ. The Hessian term has coefficient zero."
+        ],
+        "limitations": [
+          "This specialization covers the classical solution class of the supplied restricted Theorem 5.4. It leaves open solutions of equation (51) whose gradient path lacks differentiability or whose ambient gradient lacks Fréchet differentiability at a trajectory point."
+        ],
+        "nonvacuity": "For H = ℝ, f(y) = y²/2, t₀ = α = μ = 1 and x(t) = 0, the objective has the minimizer z = 0, all trajectory and gradient regularity hypotheses hold, and every term in the equation vanishes."
+      }
+    }
+  }
+}

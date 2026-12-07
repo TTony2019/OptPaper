@@ -1,0 +1,1107 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Adly_Le_Threshold_dry_friction_2023",
+  "completion_status": "partial_done",
+  "verification": {
+    "pipeline_completed_at": "2026-11-24T13:37:41.357809+00:00",
+    "run_id": "output3-1124-49156b4d",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 44,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_final_semantic_reviews": "passed",
+    "all_transitive_axiom_audits": "passed",
+    "lean_hash_line_endings": "LF"
+  },
+  "scope_note": "The listed Lean items passed the paper build, semantic review and transitive axiom audit. The item records document the scope of corrected and restricted statements.",
+  "unresolved_external_items": [
+    "ext_cor_1",
+    "ext_thm_3",
+    "ext_thm_4"
+  ],
+  "revised_statement_items": [
+    "ext_def_6",
+    "ext_thm_4",
+    "ext_thm_3",
+    "thm_9",
+    "thm_3",
+    "ext_cor_1",
+    "rem_2",
+    "rem_4",
+    "thm_10",
+    "thm_6",
+    "rem_5",
+    "rem_1"
+  ],
+  "items": {
+    "def_1": {
+      "source_relation": "original",
+      "lean_sha256": "db431e5f6377a62a53cc468ce21bdd70805243488d96c26c79fa5ab760c99c41"
+    },
+    "lem_2": {
+      "source_relation": "original",
+      "lean_sha256": "631c5cbbaaf30cff13be5647be213d6cbff03ad7008d78793c0bbb170c76d756"
+    },
+    "ext_def_1": {
+      "source_relation": "original",
+      "lean_sha256": "a050e88f01e56dca78c0f8ed18aae7b3934a961d775aa4c8c15188f242df4fc6"
+    },
+    "ext_def_2": {
+      "source_relation": "original",
+      "lean_sha256": "da9b6e09debf59fb8d9f2ec81ad328c3db779a41a6f21fa4eeff7c019ddc5fd7"
+    },
+    "ext_def_4": {
+      "source_relation": "original",
+      "lean_sha256": "1003419c06270fa4c296e024303373afe4b3ba2c7ba109aebf30cdeaed2c6b6b"
+    },
+    "ext_def_6": {
+      "source_relation": "generalized_variant",
+      "lean_sha256": "314e1957806fa9f532b9df90cd8e0ae92db29d18930a68ba078822987f3963ab",
+      "statement_revision": {
+        "item_id": "ext_def_6",
+        "original_statement_sha256": "d6a346058432132c12c56b60d5309575f212a492c4a0645d5d733379aadbe949",
+        "kind": "generalized_variant",
+        "revised_statement": "Let H be a real module with an arbitrary topology, with no compatibility required between the topology and the module operations. Let f be any function from H to the extended reals ℝ ∪ {−∞, +∞}. The following criteria hold independently. (1) The function f is proper if and only if f(x) differs from −∞ at every x and there exists x at which f(x) is finite. (2) The real-height epigraph {(x, r) ∈ H × ℝ | f(x) ≤ r} is closed in the product topology if and only if f is lower semicontinuous. (3) The function f is convex in the extended-real Jensen sense if and only if, for every x, y ∈ H and every real t ∈ [0, 1], f((1 − t)x + ty) ≤ (1 − t)f(x) + tf(y). The argument of f uses the real module operations. The right-hand side uses Mathlib's extended-real arithmetic, with 0 · (−∞) = 0 · (+∞) = 0 and (−∞) + (+∞) = (+∞) + (−∞) = −∞. The combined predicate for being proper, closed, and convex is the conjunction of properness, lower semicontinuity, and this convexity.",
+        "changes": [
+          {
+            "before": "The paper states the criteria on a real Hilbert space.",
+            "after": "The criteria apply to any real module with an independently supplied topology.",
+            "reason": "The Jensen criterion needs only module operations. The epigraph and lower semicontinuity criterion needs only the topology on H."
+          },
+          {
+            "before": "The paper considers functions with values in ℝ ∪ {+∞}.",
+            "after": "Each criterion applies to functions into all of EReal, including functions that take −∞, +∞, or both.",
+            "reason": "The Lean statement quantifies over all EReal-valued functions. Properness itself checks exclusion of −∞."
+          },
+          {
+            "before": "The paper describes properness by excluding −∞ everywhere and requiring that the function is not identically +∞.",
+            "after": "Properness is an independent equivalence with exclusion of −∞ everywhere and existence of a finite value.",
+            "reason": "Under the exclusion of −∞, a value below +∞ is finite, and conversely."
+          },
+          {
+            "before": "The paper calls the function closed when it is lower semicontinuous.",
+            "after": "Closedness of the real-height epigraph in H × ℝ is equivalent to lower semicontinuity.",
+            "reason": "The Foundation epigraph equivalence gives both directions under the stated topology."
+          },
+          {
+            "before": "The paper uses the Jensen inequality with t in [0, 1] for a codomain that excludes −∞.",
+            "after": "The Jensen inequality characterizes the standalone Foundation convexity predicate with the paper's ordering of the coefficients. In the extended-real arithmetic, zero times either infinity is zero and a sum of opposite infinities in either order is −∞.",
+            "reason": "Exchanging the endpoints and commuting addition preserves the inequality. The endpoint and mixed-infinity rules specify the arithmetic for every pair allowed by the expanded codomain."
+          },
+          {
+            "before": "The paper states the criteria for the three properties separately.",
+            "after": "The Lean file also provides a combined predicate that conjoins properness, lower semicontinuity, and the same Foundation convexity predicate.",
+            "reason": "The conjunction gives the joint property while the theorem states all three equivalences independently."
+          }
+        ],
+        "evidence": [
+          "The supplied ext_def_6 statement and round 2 semantic feedback establish the original real Hilbert space and ℝ ∪ {+∞} scope and identify the two scope extensions in Lean.",
+          "Foundation.Analysis.ExtendedRealFunctions defines ERealFunction.IsProper and ERealFunction.epigraph and proves ERealFunction.lowerSemicontinuous_iff_isClosed_epigraph.",
+          "Foundation.Convex.Gamma0 defines ERealFunction.IsConvex by the extended-real Jensen inequality, with the two endpoint roles exchanged relative to the displayed paper inequality.",
+          "Mathlib.Data.EReal.Basic proves EReal.zero_mul. Mathlib.Data.EReal.Operations proves EReal.bot_add and EReal.add_bot, whose specialization to +∞ gives the two mixed-infinity sums."
+        ],
+        "limitations": [
+          "The enlarged domain includes real modules equipped with topologies unrelated to their module operations. The paper's real Hilbert spaces with their norm topologies are included.",
+          "The mixed-infinity convention belongs to the EReal extension. Functions in the paper's original codomain never invoke it."
+        ],
+        "nonvacuity": "On any real module with any topology, the constant-zero function is proper, has the closed epigraph H × [0, +∞) with real heights, and satisfies the Jensen inequality with equality."
+      }
+    },
+    "ext_def_7": {
+      "source_relation": "original",
+      "lean_sha256": "6a12cd12f4f040a47264fe04a2bb4dc8e9cc584fb82705feb0d5258f6f5af6df"
+    },
+    "def_2": {
+      "source_relation": "original",
+      "lean_sha256": "105b1b10142834abfc43f90c6e494fe7abf76d88c23b0bf3a8fd4dc8b2d3fb8c"
+    },
+    "ext_def_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "f3023a317d1c948318e2dea6447ed8264401c545f57bfe054a50cde673172e97",
+      "statement_revision": {
+        "item_id": "ext_def_5",
+        "original_statement_sha256": "e7d40774e8acc7eae990925e4257b0ca9ba43dc104f55fd09854c2fa28861818",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. For f : H → ℝ, a point x is critical if f has gradient zero at x. In particular, for f differentiable at x, this means ∇f(x) = 0. For a specified decomposition f = g − h of real-valued functions on H with g and h convex, a point u is Toland critical if 0 ∈ ∂g(u) − ∂h(u), where ∂ is the convex subdifferential and subtraction is the pointwise set difference of vectors {v − w | v ∈ ∂g(u), w ∈ ∂h(u)}.",
+        "changes": [
+          {
+            "before": "The Lean predicate tested an arbitrary vector map for a zero.",
+            "after": "The predicate uses Mathlib's HasGradientAt f 0 x on a real Hilbert space.",
+            "reason": "This identifies the gradient with the derivative of f and requires differentiability at the point."
+          },
+          {
+            "before": "The Lean predicate used the intersection of arbitrary set-valued maps.",
+            "after": "The predicate carries the real-valued convex decomposition f = g − h and tests zero membership in the vector difference of the canonical subdifferentials.",
+            "reason": "This identifies the subdifferentials with the given convex components."
+          }
+        ],
+        "evidence": [
+          "The extracted ext_def_5 statement gives the two zero conditions and specifies the d.c. decomposition.",
+          "Dependency ext_def_1 identifies ERealFunction.subdifferential for real-valued functions with the convex subgradient inequality."
+        ],
+        "limitations": [
+          "The named decomposition is part of the input to Toland criticality."
+        ],
+        "nonvacuity": "On ℝ, the constant zero function has gradient zero everywhere. Taking f = g = h = 0 gives a convex decomposition with 0 in each subdifferential."
+      }
+    },
+    "ext_def_3": {
+      "source_relation": "original",
+      "lean_sha256": "f689d294d1c607a6e4072a18599edd6db12ce1dcb7bc3cb25cefa05d0970b4be"
+    },
+    "ext_thm_1": {
+      "source_relation": "original",
+      "lean_sha256": "907c75cd6a76fba1dfcb354ef7eb82700786b78315050d92e116e82d12421dd1"
+    },
+    "ext_thm_4": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "5be9a12a9e4c131122fe27b1d0cea827503c5587ddedc94d734e2c7f2597a5d3",
+      "statement_revision": {
+        "item_id": "ext_thm_4",
+        "original_statement_sha256": "734a72364817bdde669bb048fc30be996096f8fab10133fdaa2dd5719787a7e2",
+        "kind": "restricted_variant",
+        "revised_statement": "For real parameters a,b ≥ 0, u,v,c,d ∈ ℝ, and λ > 0, let g(x)=a(x−u)²/2+c and h(x)=b(x−v)²/2+d. Define Mλ f(x)=inf_y(f(y)+|x−y|²/(2λ)). The graphs of Mλ g and Mλ h are given respectively by 2(1+λa)(y−c)−a(x−u)²=0 and 2(1+λb)(y−d)−b(x−v)²=0. The difference Mλ g−Mλ h satisfies the differentiable Kurdyka–Łojasiewicz property. Separately, for a function on any finite-dimensional real Hilbert space with real-field-definable strict epigraph, its Moreau envelope has a real-field-definable strict epigraph.",
+        "changes": [
+          {
+            "before": "The original theorem permits any finite-dimensional real Hilbert space and proper, lower-semicontinuous, convex semialgebraic inputs.",
+            "after": "The joint graph and KL conclusions hold for pairs of real scalar convex quadratics with arbitrary shifts and constants. A separate declaration proves strict epigraph definability in the general finite-dimensional setting.",
+            "reason": "The general KL argument still needs real-field quantifier elimination. The scalar quadratic conclusion follows by completing the square and proving the KL inequality directly for the resulting quadratic, linear, or constant difference."
+          },
+          {
+            "before": "The two envelope graphs are asserted semialgebraic without a choice of representation.",
+            "after": "Each graph in the scalar claim is represented by an explicit polynomial equation in the input and value coordinates.",
+            "reason": "This gives a direct semialgebraic description for the restricted family."
+          }
+        ],
+        "evidence": [
+          "The extracted ext_thm_4 statement supplies the two envelope assertions and the KL claim.",
+          "Completing the square gives the two canonical envelope formulas. Their difference is a scalar polynomial of degree at most two, with any sign of its quadratic coefficient.",
+          "First-order definability under finite existential quantification gives the general strict epigraph assertion via the Moreau infimum.",
+          "The combined scratch module passed Lean. Both declarations depend only on propext, Classical.choice, and Quot.sound."
+        ],
+        "limitations": [
+          "The KL conclusion in higher dimensions and for general semialgebraic convex inputs remains open in this formalization.",
+          "The general envelope declaration formalizes strict epigraph definability. It does not formalize the equivalence with a quantifier-free polynomial sign description."
+        ],
+        "nonvacuity": "The family includes distinct positive curvatures, zero curvature, arbitrary centers and additive constants. For example a=2, b=1, u=1, v=0, c=d=0, and λ=1 gives a nonconstant difference."
+      }
+    },
+    "algo_1": {
+      "source_relation": "original",
+      "lean_sha256": "7845ea650cf3e64bb395de4aaebe5079fafdc8105fd7f3dbc8ffb20f7fb1bc3b"
+    },
+    "lem_1": {
+      "source_relation": "original",
+      "lean_sha256": "d77d7a3989a2dcbee0c86ef3525d9c0365c448c12ea1e32f8dbe751183873a69"
+    },
+    "def_3": {
+      "source_relation": "original",
+      "lean_sha256": "0b7d952d90812e299cfbece433470a412a09e76d4bb7ede51fa4c7dafa6d521f"
+    },
+    "def_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "09d8e71176021adb75f7fda268da31a2e0f863753bed92e39e9c0abaf94ba5f5",
+      "statement_revision": {
+        "item_id": "def_5",
+        "original_statement_sha256": "c7a642969de6ab563b671ffb927c2c26cc30e778cbe95ed13355179ef361e1a8",
+        "kind": "faithful_clarification",
+        "revised_statement": "In the finite-dimensional Euclidean setting of Section 8, take a proper lower-semicontinuous convex extended-real objective f, λ > 0, and a symmetric positive definite operator M. The graph of the real-valued metric Moreau envelope at x consists of the value of the attained minimum of f(ξ) + ‖x−ξ‖²_M/(2λ) over ξ in the space, where ‖u‖_M = √⟨Mu,u⟩.",
+        "changes": [
+          {
+            "before": "The displayed extracted formula uses H.",
+            "after": "Lean uses a finite-dimensional real inner product space, including ℝⁿ.",
+            "reason": "The setup preceding the formula says Take H = ℝⁿ."
+          },
+          {
+            "before": "The displayed formula denotes the value of a minimum.",
+            "after": "Lean represents its graph as IsLeast of the range of the penalized objective with a real-valued result.",
+            "reason": "IsLeast requires that the chosen real value be attained and be a lower bound for every candidate."
+          },
+          {
+            "before": "The extracted display leaves the standing assumptions implicit.",
+            "after": "The definition takes properness, lower semicontinuity, convexity, λ > 0 and symmetry and positive definiteness of M explicitly.",
+            "reason": "These are the assumptions in the surrounding Section 8 text."
+          }
+        ],
+        "evidence": [
+          "Author PDF Section 8, pp. 21–22 immediately before (8.1), as transcribed in source_content.md and bound to this item in source_context.json."
+        ],
+        "limitations": [
+          "The item formalizes the graph of the envelope. A separate existence theorem is outside the extracted definition."
+        ],
+        "nonvacuity": "In H = ℝ with M the identity and f identically zero, the minimum is zero, attained at ξ=x for every λ > 0."
+      }
+    },
+    "ext_thm_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "ec6797e783af5f7b7ee8bb9da510e49153ca0a876b410162c9befc17881f8276",
+      "statement_revision": {
+        "item_id": "ext_thm_3",
+        "original_statement_sha256": "5ae9755a7cd14a65a09ad0aca272265ad100783f3a458ab602bb58239b578563",
+        "kind": "corrected_statement",
+        "revised_statement": "Let N be a natural number and let f : ℝ^N → ℝ be differentiable with continuous gradient g and the Kurdyka–Łojasiewicz property at every critical point. Let (x_k) be a bounded sequence satisfying x_{k+1} = x_k − s_k g(x_k) for positive steps s_k. Suppose there are constants a > 0 and b > 0 such that, for every k ≥ 0, f(x_{k+1}) + a ‖x_{k+1} − x_k‖² ≤ f(x_k) and ‖g(x_{k+1})‖ ≤ b ‖x_{k+1} − x_k‖. Then the sequence converges to a point x_* at which f has gradient zero, and its total length ∑_{k≥0} ‖x_{k+1} − x_k‖ is finite.",
+        "changes": [
+          {
+            "before": "The extraction specifies sufficient decrease and relative error and omits boundedness of the iterates.",
+            "after": "The exact gradient descent sequence is bounded. Its convergent subsequence and convergence of the corresponding objective values follow in finite dimension by compactness and continuity.",
+            "reason": "Boundedness is explicit in the cited Theorem 3.2 and ensures H3 of its abstract convergence theorem. The round 1 review gives a divergent gradient descent sequence when this premise is absent."
+          },
+          {
+            "before": "The extraction assumes differentiability without specifying continuity of the gradient.",
+            "after": "The gradient is continuous. The sufficient-decrease and relative-error inequalities are assumed directly.",
+            "reason": "The source assumes C¹ regularity and a Lipschitz gradient. Continuity suffices to identify the gradient at the cluster point when the two descent inequalities are given."
+          },
+          {
+            "before": "The extraction names gradient descent without specifying step parameters.",
+            "after": "The theorem uses the exact gradient update with positive indexed steps and explicitly states H1 and the smooth form of H2.",
+            "reason": "Positive indexed steps include fixed positive steps. The source's variable-metric example permits changing scalar step lengths. In this formulation, the two stated descent inequalities constrain the sequence directly."
+          },
+          {
+            "before": "The extraction states convergence to a critical point.",
+            "after": "The conclusion states norm convergence to a point where the objective has gradient zero and includes finite total length.",
+            "reason": "Finite length is an explicit conclusion of the cited Theorem 3.2 and follows from the same KL proof."
+          }
+        ],
+        "evidence": [
+          "Attouch, Bolte, and Svaiter (2013), author manuscript at https://optimization-online.org/wp-content/uploads/2010/12/2864.pdf, §2.3, PDF p. 8, states H1, H2, and H3, and Theorem 2.9 proves convergence with finite length.",
+          "The same manuscript, §3.1, PDF pp. 14–15, gives Algorithm 1 with fixed positive constants a, b and a > L, inequalities (18) and (19), and a variable-metric example with uniform eigenvalue bounds. Theorem 3.2 assumes f is C¹ with L-Lipschitz gradient, f is bounded below, and the generated sequence is bounded. Its proof derives H1 and H2 and uses boundedness and continuity for H3.",
+          "Mathematical deduction. For a bounded orbit in finite dimension, compactness of the closure yields a convergent subsequence. Differentiability supplies the value convergence on that subsequence. Vanishing step lengths, relative error, and gradient continuity give a critical cluster point."
+        ],
+        "limitations": [
+          "This is the extracted exact gradient-descent conclusion stated at the level of H1 and H2. The cited theorem treats inexact steps generated by Algorithm 1 and derives these inequalities from smoothness and the algorithm's own conditions.",
+          "The result applies to bounded orbits and continuously differentiable objectives. Lipschitz continuity of the gradient and a global lower bound on the objective are unnecessary here because H1 and H2 are supplied and the orbit has a cluster point."
+        ],
+        "nonvacuity": "On ℝ, take f(x) = x²/2, g(x) = x and s_k = 1 for every k. From any initial point the iterates reach 0 in one step and stay there. The bounded orbit satisfies H1 with a = 1/2 and H2 with b = 1, and f has the KL property at 0 with θ(t) = √(2t)."
+      }
+    },
+    "ext_thm_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "8448fd256d8a1798379279db0e8841c6d9b80d5a46ba1123df5636fe3ddeb6a5",
+      "statement_revision": {
+        "item_id": "ext_thm_2",
+        "original_statement_sha256": "d045637a081da77fff7b91e05fd69ffda93dabe0ca3acada4e96d7b35e224761",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and let f : H → ℝ be differentiable with gradient g. Suppose that f is μ-strongly convex and g is L-Lipschitz, with μ > 0 and L > 0. Fix a step s with s = 1/L or 0 < s ≤ 2/(μ+L). For any sequence (x_k) satisfying x_{k+1} = x_k − s g(x_k) for all k ≥ 0, f has a unique global minimizer x_*. The sequence converges in norm to x_*, and there exists q ∈ [0,1) such that ‖x_k − x_*‖ ≤ q^k ‖x_0 − x_*‖ for all k ≥ 0.",
+        "changes": [
+          {
+            "before": "The extraction gives the gradient and strong convexity assumptions without spelling out ambient completeness or positivity of the constants.",
+            "after": "The theorem AttouchAdlyLe2023.ext_thm_2 uses a complete real inner-product space and positive μ and L, with the gradient identified with the Fréchet derivative by the declared predicates.",
+            "reason": "This specifies the real Hilbert setting identified in the semantic review and the positive constants used in the step alternatives."
+          },
+          {
+            "before": "The extraction states a linear rate without spelling out the limit or the bound.",
+            "after": "For any initial iterate and either original fixed-step alternative, the theorem derives existence and uniqueness of the global minimizer, norm convergence to it, and a geometric error bound with q ∈ [0,1).",
+            "reason": "This makes the limiting point and the meaning of linear convergence explicit."
+          }
+        ],
+        "evidence": [
+          "Supplied ext_thm_2 semantic feedback, round 2, specifies completeness, a unique global minimizer derived from the hypotheses, and norm convergence with a geometric rate under both step alternatives.",
+          "External reference resolution for ext_thm_2 in external_refs.json gives the strong cocoercivity estimate and the geometric bound under both step alternatives.",
+          "Mathematical deduction. Strong cocoercivity gives a contraction for the gradient update. Its fixed point exists by completeness and has zero gradient by positivity of the step. Strong convexity makes it a global minimizer, and any global minimizer is stationary and hence the same fixed point.",
+          "Lean declaration under review: AttouchAdlyLe2023.ext_thm_2. The unqualified name ext_thm_2 is a compatibility alias for AttouchAdlyLe2023.gradient_descent_rate_of_minimizer, used in thm_3."
+        ],
+        "limitations": [
+          "The convergence and rate are in norm on a real Hilbert space."
+        ],
+        "nonvacuity": "On H = ℝ, f(t) = t²/2 and g(t) = t satisfy the assumptions with μ = L = 1. The step s = 1 sends every starting point to the unique minimizer 0 in one step."
+      }
+    },
+    "algo_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "b44d195e21084ec8241478d4406c7a48b9abaae43b3c810a440ad9fd4a28508a",
+      "statement_revision": {
+        "item_id": "algo_2",
+        "original_statement_sha256": "0023fae3b2fdf952d7fd2a798321b6062f38cca74b78c40fb7227e8ca92a6e99",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be differentiable, and φ : H → ℝ be convex and lower semicontinuous. Let h, γ, β be real parameters with μ = h/(1+γh) > 0. Write P(u) for the unique minimizer over ξ ∈ H of μφ(ξ) + ‖u−ξ‖²/2. Start with arbitrary x₀, x₁ ∈ H. Let e : ℕ → H. For each k ≥ 1, set y_k = (x_k−x_{k−1})/h + β(∇f(x_{k−1})+e_{k−1}). Then x_{k+1} = x_k − βh(∇f(x_k)+e_k) + h P(y_k/(1+γh) + ((γβ−1)h/(1+γh))(∇f(x_k)+e_k)).",
+        "changes": [
+          {
+            "before": "The display uses ∇f and prox at the indicated evaluation points.",
+            "after": "The recurrence uses the gradient of one differentiable real-valued f and the unique proximal minimizer for μφ, with μ = h/(1+γh) > 0 and a real convex lower semicontinuous potential φ on a real Hilbert space.",
+            "reason": "These are the gradient and proximal mapping used in the paper. The convexity and lower semicontinuity needed by the proximal API follow from the dry friction property when that property is imposed."
+          },
+          {
+            "before": "The recurrence is written with predecessor index k−1.",
+            "after": "The equations hold at each k ≥ 1, so x₀ and x₁ are free initial points.",
+            "reason": "The paper's IPAHDD-C1 initialization uses two initial points. Indexing by successors realizes exactly these updates over the natural numbers."
+          }
+        ],
+        "evidence": [
+          "Supplied source statement: IPAHDD-C1-errors recurrence for the two error evaluations.",
+          "Supplied Definition def_2 gives the scaled proximal objective. Supplied algo_1 gives the two-point initialization of IPAHDD-C1."
+        ],
+        "limitations": [],
+        "nonvacuity": "For example, take H = ℝ, f(t) = 0, φ(t) = |t|, and h = γ = β = 1. Arbitrary x₀ and x₁ generate a sequence because each update uses a well-defined proximal point."
+      }
+    },
+    "algo_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "f278d2b742ebfd2f52e67c763edcc3436752d28d3e560c22d5e827750448b794",
+      "statement_revision": {
+        "item_id": "algo_3",
+        "original_statement_sha256": "78013ffaeaccbff53efc14ed9bfec01f4473375a822c0ae149478519181e99c8",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be differentiable, and φ : H → ℝ be convex and lower semicontinuous. Let h, γ, β be real parameters with μ = h/(1+γh) > 0. Write P(u) for the unique minimizer over ξ ∈ H of μφ(ξ) + ‖u−ξ‖²/2. Start with arbitrary x₀, x₁ ∈ H. Let e : ℕ → H. For each k ≥ 1, set y_k = (x_k−x_{k−1})/h + β∇f(x_{k−1}). Then x_{k+1} = x_k − βh∇f(x_k) + h P(y_k/(1+γh) + ((γβ−1)h/(1+γh))∇f(x_k) + μe_k).",
+        "changes": [
+          {
+            "before": "The display uses ∇f and prox at the indicated evaluation points.",
+            "after": "The recurrence uses the gradient of one differentiable real-valued f and the unique proximal minimizer for μφ, with μ = h/(1+γh) > 0 and a real convex lower semicontinuous potential φ on a real Hilbert space.",
+            "reason": "These are the gradient and proximal mapping used in the paper. The convexity and lower semicontinuity needed by the proximal API follow from the dry friction property when that property is imposed."
+          },
+          {
+            "before": "The recurrence is written with predecessor index k−1.",
+            "after": "The equations hold at each k ≥ 1, so x₀ and x₁ are free initial points.",
+            "reason": "The paper's IPAHDD-C1 initialization uses two initial points. Indexing by successors realizes exactly these updates over the natural numbers."
+          }
+        ],
+        "evidence": [
+          "Supplied source statement: IPAHDD-C1-pert recurrence for the error in the proximal input.",
+          "Supplied Definition def_2 gives the scaled proximal objective. Supplied algo_1 gives the two-point initialization of IPAHDD-C1."
+        ],
+        "limitations": [],
+        "nonvacuity": "For example, take H = ℝ, f(t) = 0, φ(t) = |t|, and h = γ = β = 1. Arbitrary x₀ and x₁ generate a sequence because each update uses a well-defined proximal point."
+      }
+    },
+    "algo_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "1e3c4bb60dbc8e5f8404d409dedb7f8bdff17495631b1b9f79b9d609cdf888bc",
+      "statement_revision": {
+        "item_id": "algo_4",
+        "original_statement_sha256": "6075e43d0ba02436d391796cb485299d742595de34d40432fcc3157f08bd2e47",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be differentiable, and φ : H → ℝ be convex and lower semicontinuous. Let h, γ, β be real parameters with μ = h/(1+γh) > 0. Write P(u) for the unique minimizer over ξ ∈ H of μφ(ξ) + ‖u−ξ‖²/2. Start with arbitrary x₀, x₁ ∈ H. For each k ≥ 1, set z_k = x_k + (x_k−x_{k−1})/(1+γh) and w_k = (z_k−x_k)/h + (β/(1+γh))∇f(x_{k−1}) + (hβγ/(1+γh))∇f(x_k) − μ∇f(z_k). Then x_{k+1} = x_k − βh∇f(x_k) + hP(w_k).",
+        "changes": [
+          {
+            "before": "The display uses ∇f and prox at the indicated evaluation points.",
+            "after": "The recurrence uses the gradient of one differentiable real-valued f and the unique proximal minimizer for μφ, with μ = h/(1+γh) > 0 and a real convex lower semicontinuous potential φ on a real Hilbert space.",
+            "reason": "These are the gradient and proximal mapping used in the paper. The convexity and lower semicontinuity needed by the proximal API follow from the dry friction property when that property is imposed."
+          },
+          {
+            "before": "The recurrence is written with predecessor index k−1.",
+            "after": "The equations hold at each k ≥ 1, so x₀ and x₁ are free initial points.",
+            "reason": "This algorithm initializes x₀ and x₁ independently. Successor indices encode the subsequent updates."
+          }
+        ],
+        "evidence": [
+          "Supplied source statement: IPAHDD-C2 recurrence and its initialization.",
+          "Supplied Definition def_2 gives the scaled proximal objective. Supplied algo_1 gives the two-point initialization of IPAHDD-C1."
+        ],
+        "limitations": [],
+        "nonvacuity": "For example, take H = ℝ, f(t) = 0, φ(t) = |t|, and h = γ = β = 1. Arbitrary x₀ and x₁ generate a sequence because each update uses a well-defined proximal point."
+      }
+    },
+    "algo_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "2fbc5821923d5281baa76e9c4bc9f01d35def26bad84b45e140b9947cc6488dc",
+      "statement_revision": {
+        "item_id": "algo_5",
+        "original_statement_sha256": "356cb5b6066754fcbb81c4dcc4061b60d81f9d23743ac2b832e3affdf10e7799",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ be differentiable, and φ : H → ℝ be convex and lower semicontinuous. Let h, γ, β be real parameters with μ = h/(1+γh) > 0. Write P(u) for the unique minimizer over ξ ∈ H of μφ(ξ) + ‖u−ξ‖²/2. Start with arbitrary x₀, x₁ ∈ H. For each k ≥ 1, set z_k = x_k + (x_k−x_{k−1})/(h(1+γh)) and w_k = z_k−x_k + (β/(1+γh))∇f(x_{k−1}) + (hβγ/(1+γh))∇f(x_k) − μ∇f(z_k). Then x_{k+1} = x_k − βh∇f(x_k) + hP(w_k).",
+        "changes": [
+          {
+            "before": "The display uses ∇f and prox at the indicated evaluation points.",
+            "after": "The recurrence uses the gradient of one differentiable real-valued f and the unique proximal minimizer for μφ, with μ = h/(1+γh) > 0 and a real convex lower semicontinuous potential φ on a real Hilbert space.",
+            "reason": "These are the gradient and proximal mapping used in the paper. The convexity and lower semicontinuity needed by the proximal API follow from the dry friction property when that property is imposed."
+          },
+          {
+            "before": "The recurrence is written with predecessor index k−1.",
+            "after": "The equations hold at each k ≥ 1, so x₀ and x₁ are free initial points.",
+            "reason": "This algorithm initializes x₀ and x₁ independently. Successor indices encode the subsequent updates."
+          }
+        ],
+        "evidence": [
+          "Supplied source statement: IPAHDD-C3 recurrence and its initialization.",
+          "Supplied Definition def_2 gives the scaled proximal objective. Supplied algo_1 gives the two-point initialization of IPAHDD-C1."
+        ],
+        "limitations": [],
+        "nonvacuity": "For example, take H = ℝ, f(t) = 0, φ(t) = |t|, and h = γ = β = 1. Arbitrary x₀ and x₁ generate a sequence because each update uses a well-defined proximal point."
+      }
+    },
+    "thm_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "3562133b6d7211560e4bed91436a00b49fc76e2c2319de37943979d5e0c15358",
+      "statement_revision": {
+        "item_id": "thm_1",
+        "original_statement_sha256": "910f4a10c0335d69c187967957c0c4a676d974ab83d8c7b55d79112614b66a8a",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and f : H → ℝ be bounded below, differentiable and have L-Lipschitz gradient. Let φ : H → ℝ satisfy (DF)_r for r > 0, meaning φ is convex, continuous, nonnegative, vanishes at zero and φ(u) ≥ r‖u‖ for all u. Suppose h, γ, β are positive and hL ≤ 2γ/(γβ+1). Put μ = h/(1+γh), and let P(u) be the proximal minimizer of μφ(ξ) + ‖u−ξ‖²/2. Take arbitrary starting points x₀ and x₁ and a sequence satisfying, for every k ≥ 1, y_k = (x_k−x_{k−1})/h + β∇f(x_{k−1}) and x_{k+1} = x_k − βh∇f(x_k) + hP(y_k/(1+γh) + ((γβ−1)h/(1+γh))∇f(x_k)). Then E_k = ‖y_k‖²/2 + (γβ+1)(f(x_k)−inf_H f) satisfies E_{k+1} ≤ E_k for every k ≥ 1, and both ∑_{k≥1} ‖∇f(x_k)‖² and ∑_{k≥1} ‖x_{k+1}−x_k‖² are finite.",
+        "changes": [
+          {
+            "before": "Theorem 2.1 uses the space ℋ from the paper.",
+            "after": "The Lean statement includes completeness in addition to the real inner-product structure.",
+            "reason": "Completeness expresses that ℋ is a Hilbert space."
+          },
+          {
+            "before": "The theorem refers to the IPAHDD-C1 initialization and the sequence E_k.",
+            "after": "The recurrence assumes k ≥ 1 and both energy monotonicity and summability are expressed starting at k = 1.",
+            "reason": "The initialization in IPAHDD-C1 supplies x₀ and x₁ independently. The energy formula requires a predecessor, and the source sums start at k = 1."
+          }
+        ],
+        "evidence": [
+          "Supplied IPAHDD-C1 initialization and recurrence, Theorem 2.1 statement, and proof using (2.4), (2.10) and summation from k = 1."
+        ],
+        "limitations": [],
+        "nonvacuity": "For example, take H = ℝ, f = 0, φ(t) = |t|, r = h = γ = β = 1 and L = 0. The parameter inequality holds and the proximal update is defined for arbitrary x₀ and x₁."
+      }
+    },
+    "algo_6": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "6fece47da55cc619525b22dcb28de8ef470636961fe0456bf9ad726320096981",
+      "statement_revision": {
+        "item_id": "algo_6",
+        "original_statement_sha256": "b63635de98827e49d3697f1e5db903c2a319a23433558280f9370ca8b3e50879",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ ∪ {+∞} be proper, convex and lower semicontinuous, and φ : H → ℝ be convex and lower semicontinuous. Let λ > 0, and let h, γ, β be real parameters with μ = h/(1+γh) > 0. Write P_f(u) for the unique minimizer of λ f(ξ) + ‖u−ξ‖²/2, and P_φ(u) for the unique minimizer of μφ(ξ) + ‖u−ξ‖²/2. Initialize x₀ and x₁ arbitrarily in H. For every k ≥ 1 define y_k = (x_k−x_{k−1})/h + (β/λ)(x_k−P_f(x_{k−1})) and w_k = y_k/(1+γh) + ((γβ−1)h/((1+γh)λ))(x_k−P_f(x_k)). Then x_{k+1} = x_k − (βh/λ)(x_k−P_f(x_k)) + hP_φ(w_k).",
+        "changes": [
+          {
+            "before": "The display names prox_{λf} and prox_{(h/(1+γh))φ}.",
+            "after": "Both are unique minimizers for the named objective, potential and positive parameter. The objective f may take +∞.",
+            "reason": "These are the proximal problems in the display. Multiplying the Moreau objective by λ > 0 preserves its minimizers."
+          },
+          {
+            "before": "The display defines y_k and w_k and uses the predecessor index k−1.",
+            "after": "Both auxiliary equations and the update hold at every k ≥ 1, following the free initialization of x₀ and x₁.",
+            "reason": "The recurrence is defined after initialization, and its y_k uses x_k−P_f(x_{k−1}) as displayed."
+          }
+        ],
+        "evidence": [
+          "Supplied IPAHDD-C-nonsmooth recurrence and initialization, Definition def_2 and Moreau-envelope Definition def_3."
+        ],
+        "limitations": [],
+        "nonvacuity": "The indicator of {0} in ℝ is an admissible proper convex lower semicontinuous f. Take φ(t) = |t| and h = γ = β = λ = 1. Both proximal maps exist for every input."
+      }
+    },
+    "def_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "71a9d8742480a1405afdb4f5d739d8386443637384545e70adb9c01c94c0d39e",
+      "statement_revision": {
+        "item_id": "def_4",
+        "original_statement_sha256": "d8c8b0df1831ab89b9e6d8ca990920da61ac7ad148f62ef7183cf8d2e366cbb9",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and g,h : H → ℝ ∪ {+∞} be proper, convex and lower semicontinuous. Let λ > 0. Denote by g_λ and h_λ their real-valued Moreau envelopes, where for q = g or h, q_λ(x) is the minimum over ξ ∈ H of q(ξ) + ‖x−ξ‖²/(2λ). Let prox_{λq}(x) be the unique minimizer of this objective. Define ψ_λ = g_λ − h_λ. Then ψ_λ is differentiable and ∇ψ_λ is 2/λ-Lipschitz. If ∇ψ_λ(x) = 0, then ∇ψ_λ(x) = ∇g_λ(x) − ∇h_λ(x) = −(1/λ)(prox_{λg}(x) − prox_{λh}(x)) = 0.",
+        "changes": [
+          {
+            "before": "The display uses g_λ and h_λ.",
+            "after": "These are the real values of the Moreau envelopes of proper lower semicontinuous convex extended-real functions, with λ > 0.",
+            "reason": "The paper's Moreau-envelope definition admits inputs that take +∞. The Γ₀ hypotheses and complete real inner-product space are those of the extended-real envelope gradient result."
+          },
+          {
+            "before": "The display gives an equality chain at critical points.",
+            "after": "The Lean theorem states each equality of that chain for the actual envelope gradients and the canonical scaled proximal maps.",
+            "reason": "The conclusion explicitly identifies the gradient of the difference with the difference of gradients and the proximal residual."
+          }
+        ],
+        "evidence": [
+          "Supplied item def_4 and Moreau-envelope Definition def_3.",
+          "Mathematical deduction: each individual envelope gradient is λ⁻¹-Lipschitz and equals its scaled proximal residual. Subtracting the gradients gives the stated bound and identity."
+        ],
+        "limitations": [],
+        "nonvacuity": "On H = ℝ, g can be the indicator of {0} and h the zero function. For any λ > 0 the envelopes are finite and the origin is a critical point of their difference."
+      }
+    },
+    "algo_8": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "b77e5cd136c57a597c4c1a49e30d65e1820b188da5a4970676d5303b74fe5d54",
+      "statement_revision": {
+        "item_id": "algo_8",
+        "original_statement_sha256": "98ce5fe1ac0f35411271c2eb79b38ae00e686d3e1bffeb6988f3ae1f664b9b43",
+        "kind": "faithful_clarification",
+        "revised_statement": "Take x₀ and x₁ as given in a finite-dimensional real inner product space H. Let A map H linearly to a finite-dimensional real inner product space G, let b ∈ G, and set M = I−λA* A, where A* is the adjoint. Take a proper lower semicontinuous convex penalty g with values in ℝ ∪ {+∞}. Let r be the dry-friction threshold and let φ be a real-valued convex continuous function on H with φ(0)=0, φ(ξ)≥0, and φ(ξ)≥r‖ξ‖ for every ξ∈H. Use the canonical proximal maps of g and of this same φ at the positive scales λ and h/(1+γh), respectively. For every k≥0 define z_k = λ⁻¹M(x_k−prox_{λg}(x_k−λA*(Ax_k−b))). For k≥1 define y_k = h⁻¹(x_k−x_{k−1})+βz_{k−1} and x_{k+1}=x_k−βhz_k+h prox_{(h/(1+γh))φ}((1+γh)⁻¹y_k+((γβ−1)h/(1+γh))z_k).",
+        "changes": [
+          {
+            "before": "The recurrence uses the paper's x₀ and x₁ initialization and writes k and k−1.",
+            "after": "Lean specifies z from index zero and states the two updates with k+1 and k+2 over naturals k.",
+            "reason": "The shift makes x₀ and x₁ independent initial data and retains z₀ in the first update."
+          },
+          {
+            "before": "The display uses M, Aᵀ and prox notation defined in the section.",
+            "after": "Lean builds M from the identity and the adjoint composition, uses a distinct observation space, and instantiates the two canonical scaled proximity operators.",
+            "reason": "This makes the Section 8 setup intrinsic to the recurrence, including rectangular A and the correct proximal scales."
+          },
+          {
+            "before": "The recurrence uses the paper's dry-friction potential φ in the iterate update.",
+            "after": "The Lean relation explicitly requires DryFriction r φ from def_1 and uses the proximal map of that same φ. Its extended-real convexity and lower semicontinuity follow from the dry-friction hypothesis.",
+            "reason": "The paper's potential has a nonnegative minimum of zero at the origin and a lower bound r‖ξ‖ at every ξ. The canonical proximal map uses these same potential data."
+          }
+        ],
+        "evidence": [
+          "Author PDF Section 8, displayed IPAHDD-C-lasso iteration after equations (8.1)–(8.2). It explicitly initializes x₀ and x₁. The previous paragraphs define M=I−λAᵀA.",
+          "The paper's (DF)ᵣ definition, supplied as def_1, gives convexity, continuity, φ(0)=min φ=0, and the bound φ(ξ)≥r‖ξ‖. The final semantic review identifies (DF)ᵣ as the condition on the potential in this recurrence.",
+          "Mathematical deduction. The inclusion ℝ→ℝ ∪ {−∞,+∞} preserves the finite-real Jensen inequality and is continuous. Thus the finite-valued lift of φ is proper, convex and lower semicontinuous."
+        ],
+        "limitations": [
+          "The item defines the recurrence. Step-size and positive-definiteness conditions used in the convergence result belong to the theorem."
+        ],
+        "nonvacuity": "For H=G=ℝ, A=0, b=0, g=0, φ=|·|, and r=1, the dry-friction bound holds with equality. Taking λ=h=γ=β=1 and x₀=x₁=0 gives positive proximal scales. Both proximal maps fix zero, so z=y=0 and the constant iteration satisfy the recurrence."
+      }
+    },
+    "thm_7": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "fcd2ef938a22a694b882c0d108bd1c3d8faab3f439d1c968febafc330774eb28",
+      "statement_revision": {
+        "item_id": "thm_7",
+        "original_statement_sha256": "10990b501a34c4c7eb8b31621de61213c5faa11028e927530912333d55abe0c5",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be Fréchet differentiable and bounded below, and let g : H → H represent its gradient, so Df(x)[v] = ⟨g(x), v⟩ and ‖g(x) − g(y)‖ ≤ L‖x − y‖ for all x, y. Let r > 0 and let φ : H → ℝ be convex and continuous, attain its minimum φ(0) = 0 at 0, and satisfy φ(v) ≥ r‖v‖ for all v. Let h, γ, β be positive and satisfy γ > max{2hL, L/2} and β < min{(γ + γ²h − 2Lh)/(Lh), (2 + (2γ − L)h)/(γ²h + γ)}. Put μ = h/(1 + γh). Let P assign to each u the minimizer of ξ ↦ μφ(ξ) + ‖u − ξ‖²/2. Let x, z, w be sequences in H with arbitrary initial x₀, x₁. For every k ≥ 1, impose zₖ = xₖ + (xₖ − xₖ₋₁)/(1 + γh), wₖ = (zₖ − xₖ)/h + (β/(1 + γh))g(xₖ₋₁) + (hβγ/(1 + γh))g(xₖ) − μg(zₖ), and xₖ₊₁ = xₖ − βh g(xₖ) + hP(wₖ). Then there is N such that h⁻¹(xₖ₊₁ − xₖ) + βg(xₖ) = 0 for every k ≥ N, and both ∑_{k=1}^∞ ‖g(xₖ)‖² and ∑_{k=1}^∞ ‖xₖ₊₁ − xₖ‖² are finite.",
+        "changes": [
+          {
+            "before": "The paper works in a real Hilbert space. The earlier Lean interface specified only a real inner product space.",
+            "after": "The ambient space carries an explicit CompleteSpace instance for its inner product norm.",
+            "reason": "Completeness is part of the paper's Hilbert space assumption."
+          },
+          {
+            "before": "The paper's algorithm starts from arbitrary x₀, x₁. The earlier Lean recurrence also imposed an update at k = 0.",
+            "after": "All three IPAHDD-C2 recurrence equations are required only at k ≥ 1.",
+            "reason": "This is the index range of the initialized algorithm."
+          },
+          {
+            "before": "The paper sums over k ≥ 1. The earlier Lean conclusions included the k = 0 terms.",
+            "after": "Both Lean summability conclusions directly represent the tails beginning at k = 1.",
+            "reason": "A one-step natural-number shift expresses the paper's stated sums exactly. Adding or removing the initial finite term is equivalent for summability."
+          }
+        ],
+        "evidence": [
+          "Theorem 5.1 states the Hilbert space setting, the parameter inequalities, and the two conclusions, with both sums beginning at k = 1.",
+          "The supplied IPAHDD-C2 algorithm initializes x₀ and x₁. The accepted algorithm clarification and the proof of Theorem 5.1 apply the recurrence from k = 1.",
+          "Definition 2 gives the argmin used for P, and the dry-friction definition specifies convexity, continuity, the minimum at zero, and the lower bound."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H = ℝ, f identically zero with L = 1, φ(v) = |v| with r = 1, h = β = 1/4, and γ = 1. These parameters satisfy the strict bounds, and the usual proximal minimizer of μ|·| gives the recurrence from arbitrary initial points."
+      }
+    },
+    "thm_2": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "0065f37d755de4304dbf0b0b1d1a1eb64bf5f6631d32f96c98d632d1b3161063",
+      "statement_revision": {
+        "item_id": "thm_2",
+        "original_statement_sha256": "61f26c14e9468b65a505fee30935dd6d76b86d9d8dcde766c7b8a3bd101e8038",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be Fréchet differentiable and bounded below, with gradient g satisfying ‖g(u) − g(v)‖ ≤ L‖u − v‖ for all u,v. Let r > 0 and let φ : H → ℝ be convex, continuous, nonnegative, satisfy φ(0) = 0, and satisfy φ(u) ≥ r‖u‖ for all u. Let h, γ, β > 0, set D = 1 + γh and λ = h/D, and let P(u) minimize ξ ↦ λφ(ξ) + ‖u−ξ‖²/2. Assume hL ≤ 2γ/(γβ+1). Let x₀,x₁ be free. For every k ≥ 1, require yₖ = (xₖ−xₖ₋₁)/h + βg(xₖ₋₁) and xₖ₊₁ = xₖ − βh g(xₖ) + hP(yₖ/D + ((γβ−1)h/D)g(xₖ)). Then there is N such that (xₖ₊₁−xₖ)/h + βg(xₖ) = 0 for every k ≥ N.",
+        "changes": [
+          {
+            "before": "The paper invokes IPAHDD-C1 with two independently initialized iterates.",
+            "after": "The Lean hypotheses state both equations at every k ≥ 1 in a complete real inner-product space.",
+            "reason": "The first update computes x₂. Lean's natural subtraction at zero cannot be used as a predecessor."
+          }
+        ],
+        "evidence": [
+          "IPAHDD-C1 initialization and the supplied Theorem 2.2 proof via Lemma 1.1 and Theorem 2.1."
+        ],
+        "limitations": [],
+        "nonvacuity": "For instance, take H = ℝ, f(x) = x²/2, φ(u) = |u|, r = L = γ = β = 1, and h = 1/2. The recurrence is defined for arbitrary starting points."
+      }
+    },
+    "prop_1": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "60ba280eb01b4b0455ed38186040b0f854514affd2c734b575c0607e8645f8a8",
+      "statement_revision": {
+        "item_id": "prop_1",
+        "original_statement_sha256": "fa20d36333b936f9f8c9cecd1c1bfa660da43e8f704b1f00350dfcb03c6125b7",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be Fréchet differentiable and bounded below, with gradient g satisfying ‖g(u) − g(v)‖ ≤ L‖u − v‖ for all u,v. Let r > 0 and let φ : H → ℝ be convex, continuous, nonnegative, satisfy φ(0) = 0, and satisfy φ(u) ≥ r‖u‖ for all u. Let h, γ, β > 0, set D = 1 + γh and λ = h/D, and let P(u) minimize ξ ↦ λφ(ξ) + ‖u−ξ‖²/2. Assume hL ≤ 2γ/(γβ+1). Let x₀,x₁ be free. For every k ≥ 1, require yₖ = (xₖ−xₖ₋₁)/h + βg(xₖ₋₁) and xₖ₊₁ = xₖ − βh g(xₖ) + hP(yₖ/D + ((γβ−1)h/D)g(xₖ)). Put q = 1/√(1+2γh), which lies in (0,1). There is k₀ with 1 ≤ k₀ such that ‖yₖ‖ ≤ q^(k−k₀)‖yₖ₀‖ for every k > k₀.",
+        "changes": [
+          {
+            "before": "The paper invokes IPAHDD-C1 with two independently initialized iterates.",
+            "after": "The Lean hypotheses state both equations at every k ≥ 1 in a complete real inner-product space.",
+            "reason": "The first update computes x₂. Lean's natural subtraction at zero cannot be used as a predecessor."
+          },
+          {
+            "before": "The proposition states only the rate and uses the preceding setup.",
+            "after": "The theorem lists the inherited C1 hypotheses and defines q in the conclusion.",
+            "reason": "The setup and value of q determine the assertion without implicit paper context."
+          },
+          {
+            "before": "The existential rate anchor k₀ was unrestricted and could be 0, although the recurrence and contraction proof start at index 1.",
+            "after": "The conclusion requires 1 ≤ k₀.",
+            "reason": "This places the anchor in the domain of the auxiliary sequence equations and matches the proof's chosen anchors max 1 k₀ and 1."
+          }
+        ],
+        "evidence": [
+          "Supplied Proposition 2.1 and preceding Theorem 2.1.",
+          "Round-1 semantic review identified the unrestricted k₀ as a minor encoding error.",
+          "The inequalities 0 < q < 1 follow from γh > 0."
+        ],
+        "limitations": [],
+        "nonvacuity": "For instance, take H = ℝ, f(x) = x²/2, φ(u) = |u|, r = L = γ = β = 1, and h = 1/2. The recurrence is defined for arbitrary starting points and the anchor can be chosen at least 1."
+      }
+    },
+    "thm_4": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "13f645e0da97b2033d948254ce816fbf5fb37e51a179a29c16f8349ce19e3fc5",
+      "statement_revision": {
+        "item_id": "thm_4",
+        "original_statement_sha256": "5dc7faebbc2a3d735e8b217877eb01e25889fc8adee93a950eba5ad863e75c9b",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space, let μ > 0, and let f : H → ℝ be Fréchet differentiable with L-Lipschitz gradient g and satisfy f(v) ≥ f(u)+⟨g(u),v−u⟩+(μ/2)‖v−u‖² for all u,v. Let a minimize f. Let φ : H → ℝ be differentiable and convex with minimum φ(0) = 0 and gradient Lipschitz on every bounded subset. Suppose there are α,δ > 0 such that ⟨∇φ(u),u⟩ ≥ α‖u‖² when ‖u‖ < δ, and p ≥ 1 and r > 0 such that φ(u) ≥ r‖u‖^p for all u. Let h, γ, β > 0, set D = 1 + γh and λ = h/D, and let P(u) minimize ξ ↦ λφ(ξ) + ‖u−ξ‖²/2. Suppose γ/h − L(γβ+1)/2 ≥ 0. Let x₀,x₁ be free. For every k ≥ 1, require yₖ = (xₖ−xₖ₋₁)/h + βg(xₖ₋₁) and xₖ₊₁ = xₖ − βh g(xₖ) + hP(yₖ/D + ((γβ−1)h/D)g(xₖ)). The three quantities f(xₖ)−f(a), ‖xₖ−a‖ and ‖yₖ‖ each admit a bound A q^k for all k with constants A > 0 and 0 ≤ q < 1 that may depend on the quantity. If 1/h − Lβ ≥ 0, set m = 1 + h/(2β). There are C > 1 and M > 0 such that for every n ≥ 1 the expression [(1/h²−Lβ/h)∑_{k=1}^n m^k‖xₖ−xₖ₋₁‖² + β²∑_{k=1}^n m^k‖g(xₖ₋₁)‖²]/∑_{k=1}^n m^k is at most M/C^n.",
+        "changes": [
+          {
+            "before": "The paper invokes IPAHDD-C1 with two independently initialized iterates.",
+            "after": "The Lean hypotheses state both equations at every k ≥ 1 in a complete real inner-product space.",
+            "reason": "The first update computes x₂. Lean's natural subtraction at zero cannot be used as a predecessor."
+          },
+          {
+            "before": "The source states exponential and ergodic big-O convergence.",
+            "after": "The Lean statement quantifies separate geometric bounds for the three sequences and a geometric upper bound for the nonnegative weighted average.",
+            "reason": "The finitely many initial values can be absorbed into positive multiplicative constants."
+          }
+        ],
+        "evidence": [
+          "Theorem 3.2 and supplied semantic review of the ambient space and recurrence index."
+        ],
+        "limitations": [],
+        "nonvacuity": "On ℝ, f(u) = φ(u) = u²/2 gives μ = L = α = 1, p = 2, r = 1/2. The parameters h = 1/2, γ = β = 1 satisfy both step conditions."
+      }
+    },
+    "thm_5": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "18e45eea9d37c965458d670f47ae52a478872d9715f383a5e17d45f0ec0c176a",
+      "statement_revision": {
+        "item_id": "thm_5",
+        "original_statement_sha256": "a8f37c0bcf15d670df452f1c0e02fd38b0807a4a62f0e42ac5d2cfa35af89179",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be Fréchet differentiable and bounded below, with gradient g satisfying ‖g(u) − g(v)‖ ≤ L‖u − v‖ for all u,v. Let r > 0 and let φ : H → ℝ be convex, continuous, nonnegative, satisfy φ(0) = 0, and satisfy φ(u) ≥ r‖u‖ for all u. Let h, γ, β > 0, set D = 1 + γh and λ = h/D, and let P(u) minimize ξ ↦ λφ(ξ) + ‖u−ξ‖²/2. Assume hL < 2γ/(γβ+1) and ∑ₖ‖eₖ‖² < ∞. Take arbitrary x₀,x₁. For k ≥ 1 define yₖ = (xₖ−xₖ₋₁)/h + β(g(xₖ₋₁)+eₖ₋₁) and require xₖ₊₁ = xₖ − βh(g(xₖ)+eₖ) + hP(yₖ/D + ((γβ−1)h/D)(g(xₖ)+eₖ)). Then eventually (xₖ₊₁−xₖ)/h + βg(xₖ) = −βeₖ. Both ∑_{k≥1}‖g(xₖ)‖² and ∑_{k≥1}‖xₖ₊₁−xₖ‖² are finite, and their underlying vector sequences tend to zero.",
+        "changes": [
+          {
+            "before": "The source invokes Theorem 2.1 and IPAHDD-C1-errors.",
+            "after": "The Lean statement expands those hypotheses on a real Hilbert space, with arbitrary x₀,x₁ and recurrence at k ≥ 1.",
+            "reason": "This preserves the independently initialized perturbed runs in the supplied algorithm."
+          },
+          {
+            "before": "The paper sums from 1 and explicitly states both limits.",
+            "after": "Lean indexes the two summable series from 1 via a shift and includes both vector limits.",
+            "reason": "This records the source conclusions directly."
+          }
+        ],
+        "evidence": [
+          "Supplied Theorem 4.1, equations (4.1) through (4.4), and supplied semantic review."
+        ],
+        "limitations": [],
+        "nonvacuity": "For instance, take H = ℝ, f(x) = x²/2, φ(u) = |u|, r = L = γ = β = 1, and h = 1/2. The recurrence is defined for arbitrary starting points. The zero perturbation is square-summable."
+      }
+    },
+    "thm_9": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "86b7cd9d91cbb89f5080f9bf2273212c45ab7f985d320fdc9bda917bb2957c72",
+      "statement_revision": {
+        "item_id": "thm_9",
+        "original_statement_sha256": "94edf7f8446605d8cb623edace6a6638bdf8372755e26061c1c43058f86d12b7",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ ∪ {+∞} be proper, lower semicontinuous, convex and attain its minimum. Let φ : H → ℝ satisfy (DF)ᵣ for r > 0, meaning it is convex, continuous, nonnegative, vanishes at zero, and satisfies φ(u) ≥ r‖u‖ for all u. Let h, γ, β, λ > 0 satisfy γ/h − (γβ+1)/(2λ) ≥ 0. Set D = 1 + γh. Let P_f and P_φ be the proximal maps at scales λ and h/D respectively, so P(u) at scale s minimizes s times the function plus ‖u−ξ‖²/2 over ξ. Take arbitrary x₀ and x₁. For k ≥ 1 define yₖ = (xₖ−xₖ₋₁)/h + (β/λ)(xₖ₋₁−P_f(xₖ₋₁)), wₖ = yₖ/D + ((γβ−1)h/(Dλ))(xₖ−P_f(xₖ)), and xₖ₊₁ = xₖ − (βh/λ)(xₖ−P_f(xₖ)) + hP_φ(wₖ). Then xₖ converges weakly to a minimizer of f, there exists N such that (xₖ₊₁−xₖ)/h + (β/λ)(xₖ−P_f(xₖ)) = 0 for every k ≥ N, and ∑_{k≥1}‖xₖ−P_f(xₖ)‖² is finite.",
+        "changes": [
+          {
+            "before": "In algo_6 the β/λ term in yₖ has xₖ−P_f(xₖ₋₁).",
+            "after": "Theorem 6.1 uses xₖ₋₁−P_f(xₖ₋₁) in the β/λ term of yₖ.",
+            "reason": "This is the Moreau-envelope gradient at xₖ₋₁, as required for the source proof's reduction to IPAHDD-C1. The printed recurrence can diverge."
+          },
+          {
+            "before": "The source specifies two initial iterates and the residual sum starting at 1.",
+            "after": "The Lean theorem requires recurrence equations for k ≥ 1 and starts the residual sum at 1.",
+            "reason": "The starting iterates are independent, and the shift reproduces the first term of the published series."
+          }
+        ],
+        "evidence": [
+          "Theorem 6.1 proof supplied with this item explicitly invokes Theorem 2.1 via ∇f_λ(u) = (u−P_f(u))/λ. In IPAHDD-C1, the gradient term in yₖ is evaluated at xₖ₋₁.",
+          "Derived counterexample to the displayed algorithm: let H = ℝ, f = 0, φ(u) = |u|, r = h = γ = 1, β = 3, λ = 2, x₀ = 0, and x₁ = 3. The step condition is an equality and P_f is the identity. With dₖ = xₖ−xₖ₋₁, the printed yₖ equals (5/2)dₖ and wₖ = (5/4)dₖ. The proximal map of (1/2)|·| gives dₖ₊₁ = (5/4)dₖ−1/2 for dₖ ≥ 3. Induction gives dₖ = 2 + (5/4)^(k−1), so xₖ diverges and dₖ never vanishes."
+        ],
+        "limitations": [
+          "This theorem concerns the corrected recurrence. The weak convergence and finite identification conclusions fail in general for the displayed algo_6 recurrence."
+        ],
+        "nonvacuity": "For example, take H = ℝ, f(x) = x²/2 as a finite extended-real objective, φ(u) = |u|, r = β = γ = λ = 1 and h = 1/2. Both proximal maps exist for every input and x₀ and x₁ can be chosen arbitrarily."
+      }
+    },
+    "algo_7": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "7fde8a44173bca23a6a2e7c8b89db31d328537053385b3862f7c869b455b85f2",
+      "statement_revision": {
+        "item_id": "algo_7",
+        "original_statement_sha256": "697c287070e6dc6783aa737dbb073e922003b4fd465b5430eaebe5f6f0747e12",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space and g,q : H → ℝ ∪ {+∞} be proper, lower semicontinuous and convex. Let φ : H → ℝ be lower semicontinuous and convex. Let λ > 0 and h,γ,β be real with μ = h/(1+γh) > 0. Write P_g(u), P_q(u) for the unique minimizers over ξ of g(ξ) + ‖u−ξ‖²/(2λ), q(ξ) + ‖u−ξ‖²/(2λ), respectively, and P_φ(u) for the unique minimizer of μφ(ξ) + ‖u−ξ‖²/2. Take arbitrary x₀ and x₁. For k ≥ 1 the recurrence requires yₖ = (xₖ−xₖ₋₁)/h − (β/λ)(P_g(xₖ₋₁)−P_q(xₖ₋₁)) and xₖ₊₁ = xₖ + (βh/λ)(P_g(xₖ)−P_q(xₖ)) + hP_φ(yₖ/(1+γh) − ((γβ−1)h/((1+γh)λ))(P_g(xₖ)−P_q(xₖ))).",
+        "changes": [
+          {
+            "before": "The displayed recurrence uses three named proximal operators and two independently initialized iterates.",
+            "after": "The Lean relation uses the canonical scaled proximal operators of the three functions on a real Hilbert space and writes index k ≥ 1 as a successor index.",
+            "reason": "The proper lower semicontinuous convex hypotheses and positive scales give the proximal points their source meanings."
+          }
+        ],
+        "evidence": [
+          "Supplied IPAHDD-CDC equations, the setting of def_4, and supplied semantic review."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H = ℝ, g(u) = u², q(u) = u²/2, φ(u) = |u| and h = γ = β = λ = 1."
+      }
+    },
+    "thm_11": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "710f85f81e5e72e50088e3d397f6be7e1d6252640849ad4c27c1c0a73ed4ca2b",
+      "statement_revision": {
+        "item_id": "thm_11",
+        "original_statement_sha256": "9119d17d8ebc9d7904a87d73c3f1068130ed94919f550a0c2190b5f02c17aca6",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H and G be finite-dimensional real Hilbert spaces with dim H ≥ 1, A : H → G linear, b ∈ G, and g : H → ℝ ∪ {+∞} proper, lower semicontinuous and convex. Suppose F(u) = ‖Au−b‖²/2 + g(u) attains its minimum. Let φ : H → ℝ satisfy (DF)ᵣ for r > 0. Take h, γ, β, λ > 0 with λ‖A‖² < 1 and put M = I−λA* A. Let μmax and μmin be the largest and smallest eigenvalues of M. Assume γ/h − (1/(2λ))√(μmax/μmin)(γβ+1) ≥ 0. Take free x₀ and x₁. For k ≥ 0 set zₖ = λ⁻¹M(xₖ−prox_{λg}(xₖ−λA*(Axₖ−b))). For k ≥ 1 set yₖ = (xₖ−xₖ₋₁)/h + βzₖ₋₁ and xₖ₊₁ = xₖ−βhzₖ + h prox_{hφ/(1+γh)}(yₖ/(1+γh)+((γβ−1)h/(1+γh))zₖ). Then xₖ converges in norm to a minimizer of F, eventually (xₖ₊₁−xₖ)/h + βzₖ = 0, and ∑ₖ₌₁^∞ ‖zₖ‖² is finite.",
+        "changes": [
+          {
+            "before": "The extraction displays a closed upper endpoint for λ.",
+            "after": "Require λ > 0 and λ‖A‖² < 1, including when A = 0.",
+            "reason": "The author preprint uses the strict upper endpoint. The product form keeps M positive definite and gives the upper condition a meaning for A = 0."
+          },
+          {
+            "before": "A is a rectangular real matrix and the spectral extremal eigenvalues appear directly in the parameter inequality.",
+            "after": "Use a linear map between finite-dimensional real Hilbert spaces and its adjoint. Evaluate the spectral ratio at the first and last elements of the decreasing eigenvalue list of M on the positive-dimensional iterate space.",
+            "reason": "Choosing orthonormal coordinates recovers the matrix and transpose. The named extremal eigenvalues require a nonempty spectrum, as in the paper’s displayed parameter inequality."
+          },
+          {
+            "before": "The original statement refers to IPAHDD-C-lasso and writes x in the displayed formula for zₖ.",
+            "after": "Use the declared canonical algorithm with its two free initial iterates, xₖ in the formula for zₖ, and a summable sequence indexed by k+1. The proximal scale's positivity is an explicit proof argument derived from h, γ > 0.",
+            "reason": "These are the evaluation and initial-index conventions in the author version and in algo_8."
+          }
+        ],
+        "evidence": [
+          "Author preprint, Section 8, Theorem 8.1, p. 22 and the preceding IPAHDD-C-lasso recurrence and discussion. https://hal.science/hal-03284220v1",
+          "Mathematical deduction formalized in the item. The proximal variational inequality and the quadratic expansion give attained envelope values, the stated gradient, and a Lipschitz bound of λ⁻¹ since M ≤ I. The spectral ratio is at least 1, so the author’s inequality implies the step bound required by Theorem 2.1.",
+          "Mathematical deduction formalized in the item. Metric envelope minimizers coincide with minimizers of the extended-real Lasso objective. After finite friction identification, the trajectory is a fixed-step gradient descent on the convex envelope."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H = G = ℝ, A = 0, b = 0, g = 0, φ(u) = |u| and λ = γ = β = 1. Then M = I and zₖ = 0. The spectral inequality holds when 0 < h ≤ 1, and x₀ = x₁ = 0 gives a canonical constant trajectory."
+      }
+    },
+    "thm_8": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "7b832974a1273b0c5d4f25872ba61eaf794adf819802448f67b3a6c52fa2d152",
+      "statement_revision": {
+        "item_id": "thm_8",
+        "original_statement_sha256": "7854aad3cfdadbd0ab3e3a5a8073ea1ae8f536d8b8682e9bbce46d6b39c747b5",
+        "kind": "faithful_clarification",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be Fréchet differentiable and bounded below, with gradient g satisfying ‖g(u) − g(v)‖ ≤ L‖u − v‖ for all u,v. Let r > 0 and let φ : H → ℝ be convex, continuous, nonnegative, satisfy φ(0) = 0, and satisfy φ(u) ≥ r‖u‖ for all u. Let h, γ, β > 0, set D = 1 + γh and λ = h/D, and let P(u) minimize ξ ↦ λφ(ξ) + ‖u−ξ‖²/2. Suppose γ > max{L/(2h),2L,Lh} and β < min{(2+2γh−L)/(γ(1+γh)), (γ+hγ²−2L)/L}. Start with arbitrary x₀,x₁. For each k ≥ 1 let zₖ = xₖ + (xₖ−xₖ₋₁)/(hD), wₖ = zₖ−xₖ + (β/D)g(xₖ₋₁) + (hβγ/D)g(xₖ) − (h/D)g(zₖ), and xₖ₊₁ = xₖ − βh g(xₖ) + hP(wₖ). Then eventually (xₖ₊₁−xₖ)/h + βg(xₖ) = 0, and both ∑_{k≥1}‖g(xₖ)‖² and ∑_{k≥1}‖xₖ₊₁−xₖ‖² are finite.",
+        "changes": [
+          {
+            "before": "The source invokes IPAHDD-C3 and gives two series from k = 1.",
+            "after": "The Lean statement expands the three C3 equations on a real Hilbert space for k ≥ 1 and indexes the summability claims from 1.",
+            "reason": "The supplied IPAHDD-C3 algorithm initializes both points independently."
+          }
+        ],
+        "evidence": [
+          "Supplied IPAHDD-C3 equations, Theorem 5.2, and supplied semantic review."
+        ],
+        "limitations": [],
+        "nonvacuity": "Take H = ℝ, f(x) = x²/2, φ(u) = |u|, L = r = h = 1, γ = 3 and β = 1/2."
+      }
+    },
+    "thm_3": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "96b42602bde383d9ee0fbcacc9c210154761068e4ddae6daa733f436994c2e71",
+      "statement_revision": {
+        "item_id": "thm_3",
+        "original_statement_sha256": "9d1c83818788353a39c04ea21e2f7da2a8287e32d578b6980237c58a5523acbd",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space and let f : H → ℝ be Fréchet differentiable and bounded below, with an L-Lipschitz gradient for L > 0. Let φ satisfy (DF)ᵣ for r > 0 and let h, γ, β > 0 satisfy hL ≤ 2γ/(γβ+1). Take a sequence generated by IPAHDD-C1 with free x₀ and x₁ and the recurrence for k ≥ 1, using the proximal map of φ at scale h/(1+γh). If f is convex and attains its minimum, the sequence converges weakly to a minimizer. If f is μ-strongly convex with μ > 0 and hβ = 1/L or hβ ≤ 2/(μ+L), then f has a unique minimizer x*, the sequence converges in norm to x*, and there are N and q ∈ [0,1) such that ‖xₖ−x*‖ ≤ q^(k−N) ‖x_N−x*‖ for all k ≥ N. If H is finite-dimensional, f satisfies the KL property and the trajectory is bounded, then the sequence converges in norm to a critical point of f.",
+        "changes": [
+          {
+            "before": "Part (iii) states convergence from finite dimensionality and the KL property.",
+            "after": "Part (iii) assumes the trajectory is bounded and uses the KL convergence theorem on the fixed-step tail.",
+            "reason": "The cited theorem requires a cluster point, which need not exist under the original assumptions."
+          },
+          {
+            "before": "The paper names ℝ^N, calls the rate linear, and uses reciprocal L.",
+            "after": "The statement uses any finite-dimensional real Hilbert space for part (iii), specifies the geometric rate and norm convergence, and fixes a strictly positive Lipschitz bound L.",
+            "reason": "The finite-dimensional Hilbert model is isometric to Euclidean space, and a positive bound makes the step-size formulas well-defined."
+          }
+        ],
+        "evidence": [
+          "Theorem 2.2 supplies the fixed-step gradient tail. The cited Attouch–Bolte–Svaiter theorem applies once cluster point, sufficient decrease and relative error are available.",
+          "Counterexample to the unbounded KL clause: f(t) = −arctan(t) on ℝ has no critical point, so the critical-point KL condition is vacuous. It is bounded below and has globally Lipschitz derivative. From a sufficiently large start, the dry-friction proximal term vanishes at every step and the gradient recurrence increases without bound, since any finite limit would have derivative zero."
+        ],
+        "limitations": [
+          "The KL conclusion is confined to bounded trajectories. The statement fixes a positive Lipschitz bound."
+        ],
+        "nonvacuity": "Quadratic objectives with a positive quadratic coefficient satisfy the convex, strongly convex and KL hypotheses. Starting both initial iterates at the minimizer gives a bounded trajectory for admissible positive parameters."
+      }
+    },
+    "ext_cor_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "42f46266076e7d834dbbcbfe8da27a1fe181d93a1aa21d95b2665662f4dd68b3",
+      "statement_revision": {
+        "item_id": "ext_cor_1",
+        "original_statement_sha256": "686a674c3faa6d7180b9b1a2bbbe481af83dc5b444ccb0093cfda775f36c4fda",
+        "kind": "restricted_variant",
+        "revised_statement": "Under the standing hypotheses of Theorem 4.1, let (xₖ) be generated by IPAHDD-C1-errors from free x₀ and x₁, where the recurrence holds for k ≥ 1 and ∑ₖ‖eₖ‖ < ∞. If f is convex and attains its minimum, the iterates converge weakly to a minimizer. If H is finite-dimensional, the trajectory is bounded, there is f̄ with f(xₖ) → f̄ and f(xₖ) ≥ f̄ for all k, and f satisfies the power KL inequality with a single exponent p ∈ [1/2, 1), then the iterates converge in norm to a critical point. The power inequality uses θ(t) = t^p near each critical point at strictly greater function values.",
+        "changes": [
+          {
+            "before": "The convex case is stated without specifying the mode or the limit.",
+            "after": "The convex case assumes that a global minimizer exists and gives weak convergence to a global minimizer.",
+            "reason": "Existence of a minimizing point is used to obtain a weak limit in the minimizer set."
+          },
+          {
+            "before": "The nonconvex finite-dimensional case is stated under KL and summable errors.",
+            "after": "The nonconvex branch also assumes bounded iterates, a power KL inequality with fixed p ∈ [1/2, 1), and that the function values approach their limit from above.",
+            "reason": "These are the hypotheses of the existing perturbed finite-length argument. The supplied exact-gradient KL theorem has no additive-error clause."
+          },
+          {
+            "before": "The algorithm is named by reference.",
+            "after": "The recurrence is imposed from k ≥ 1 with free initial points, the prescribed proximal map, and the parameter and energy hypotheses from Theorem 4.1.",
+            "reason": "These provide the inputs to the finite identification and energy estimates."
+          }
+        ],
+        "evidence": [
+          "Theorem 4.1 identifies the perturbed fixed-step gradient tail and gives square summability of the gradient and increments.",
+          "The supplied Attouch–Bolte–Svaiter result applies to exact gradient recurrences satisfying sufficient decrease and relative error. Extending its application to nonzero summable errors requires a separate argument."
+        ],
+        "limitations": [
+          "The perturbed KL branch requires a power desingularizer and a one-sided function-value condition."
+        ],
+        "nonvacuity": "On ℝ, f(t) = 2t² satisfies the normalized power inequality for p = 1/2, since (1/2) f(t)^(−1/2) |f′(t)| = √2 for t ≠ 0. With zero errors and both initial points at the minimizer, the orbit is constant and the function-value condition holds."
+      }
+    },
+    "rem_4": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "370b85de23534261e37826f4bf5c82b4b465e6d81a4230969741eb0ee9394fcc",
+      "statement_revision": {
+        "item_id": "rem_4",
+        "original_statement_sha256": "7bdffa648747dfb3660e19d430e0ce80f45b7ab819e8f7339e7326218dfe3900",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space, and let f : H → ℝ ∪ {+∞} be proper, lower semicontinuous, convex, and attain its minimum. Let φ : H → ℝ satisfy (DF)ᵣ for some r > 0, meaning that φ is convex, continuous, nonnegative, vanishes at zero, and φ(v) ≥ r‖v‖ for every v. Let h, γ, β, λ > 0 and γ/h − (γβ+1)/(2λ) ≥ 0. Put D = 1 + γh. Let P and Pφ be the proximal maps of f at scale λ and φ at scale h/D, respectively. Given x₀ and x₁, suppose the trajectory satisfies yₖ = (xₖ−xₖ₋₁)/h + (β/λ)(xₖ₋₁−P(xₖ₋₁)) and xₖ₊₁ = xₖ − (βh/λ)(xₖ−P(xₖ)) + hPφ(yₖ/D + ((γβ−1)h/(Dλ))(xₖ−P(xₖ))) for every k ≥ 1. Set α = hβ/λ and R = 2P − Id. Then 0 < α < 2, P is firmly nonexpansive, R is nonexpansive, and the fixed points of P are exactly the minimizers of f. There exists N such that xₖ₊₁ = xₖ + α(P(xₖ) − xₖ) = (1 − α/2)xₖ + (α/2)R(xₖ) for every k ≥ N. The full sequence converges weakly to a minimizer of f.",
+        "changes": [
+          {
+            "before": "The reference to Theorem 6.1 inherits the printed IPAHDD-C-nonsmooth formula, which uses (β/λ)(xₖ − P(xₖ₋₁)) in yₖ.",
+            "after": "The recurrence uses (β/λ)(xₖ₋₁ − P(xₖ₋₁)) in yₖ, as in the corrected Theorem 6.1.",
+            "reason": "This gives the previous-iterate proximal residual of the smooth recurrence applied to the Moreau envelope. The printed mixed-index term can yield divergent trajectories under the paper's parameter bound."
+          },
+          {
+            "before": "Remark 6.1 refers to the parameters and first conclusion of Theorem 6.1, identifies a relaxed proximal point update with hβ/λ < 2, and mentions firm nonexpansiveness and Krasnosel’skii–Mann convergence.",
+            "after": "State the full hypotheses and corrected recurrence explicitly. Give both relaxation bounds and tail updates, identify the nonexpansive reflector and its fixed points through those of P, and state weak convergence of the full sequence to a minimizer.",
+            "reason": "These additions make the cross-reference, iteration weight, and convergence conclusion explicit."
+          }
+        ],
+        "evidence": [
+          "Remark 6.1 and the supplied corrected Theorem 6.1 give the proximal tail, parameter bound, and weak convergence.",
+          "The supplied independent review gives a counterexample to the printed mixed-index recurrence on ℝ. Take f = 0, φ(t) = |t|, h = γ = r = 1, β = 3, λ = 2, x₀ = 0, and x₁ = 3. The parameter inequality holds. The increments satisfy dₖ₊₁ = (5/4)dₖ − 1/2 and grow from d₁ = 3, so they never vanish and the iterates diverge.",
+          "Deduction from the parameter inequality. It implies γhβ + h ≤ 2γλ, and the positivity of h, γ, β, and λ yields 0 < hβ/λ < 2.",
+          "The proximal variational inequality yields firm nonexpansiveness and identifies proximal fixed points with minimizers. Firm nonexpansiveness gives nonexpansiveness of 2P − Id."
+        ],
+        "limitations": [
+          "The result covers the corrected recurrence. The printed mixed-index recurrence is excluded.",
+          "The Krasnosel’skii–Mann formula holds on the post-identification tail. The weak convergence proof invokes the corrected Theorem 6.1."
+        ],
+        "nonvacuity": "On a real Hilbert space, take f identically zero, φ(v) = ‖v‖, h = γ = β = r = 1, λ = 2, and a constant orbit."
+      }
+    },
+    "thm_10": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "3362122752770fd61e6ac48bc6b251c37529fe95078931cfcb9324bb39465117",
+      "statement_revision": {
+        "item_id": "thm_10",
+        "original_statement_sha256": "628e0e97dd1493611d6537bb416dfae6449867fb32339b0bc5db589ab1a39282",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space and let g and q be proper lower semicontinuous convex functions H → ℝ ∪ {+∞}, with a nonempty effective domain for each function. Let λ > 0, let φ satisfy (DF)ᵣ for r > 0, and let h, γ, β > 0 satisfy h/λ ≤ γ/(γβ+1). Assume the regularized difference ψ = g_λ − q_λ is bounded below. Take any IPAHDD-CDC trajectory with free initial points and the canonical proximal maps. Then eventually h⁻¹(xₖ₊₁ − xₖ) + β∇ψ(xₖ) = 0, and the sums from k = 1 of ‖∇ψ(xₖ)‖² and ‖xₖ₊₁ − xₖ‖² are finite. If H is finite-dimensional, ψ satisfies KL and the trajectory is bounded, then it converges to x*. The two proximal maps agree at x*, with common value u, and ∂g(u) and ∂q(u) have a common element. Equivalently, 0 ∈ ∂g(u) − ∂q(u).",
+        "changes": [
+          {
+            "before": "Theorem 6.2 does not state a lower bound on the regularized difference.",
+            "after": "Require inf_H(g_λ − q_λ) > −∞.",
+            "reason": "The smooth energy estimate needs a lower bound. Differences of two proper lower semicontinuous convex functions need not have one."
+          },
+          {
+            "before": "Part (iii) assumes finite dimension and the KL property.",
+            "after": "Add boundedness of the iterates to part (iii).",
+            "reason": "In finite dimension this gives the convergent subsequence used in the KL argument."
+          },
+          {
+            "before": "The paper requires proper, closed, convex objectives, represented in the previous Lean theorem by the subtype codomain and Γ₀(H) binders.",
+            "after": "Retain those binders and state explicitly that each objective has a nonempty effective domain.",
+            "reason": "A finite value is part of the paper's properness requirement. The witnesses are already entailed by Foundation's Γ₀(H) and make the requirement visible in the declaration."
+          },
+          {
+            "before": "The theorem uses the difference of the two envelope gradients and set subtraction for Toland criticality.",
+            "after": "Use the canonical gradient of their difference and exhibit a common convex subgradient of the extended-real objectives at their common proximal point.",
+            "reason": "Differentiation is linear, and a common vector is equivalent to zero in the pointwise set difference."
+          }
+        ],
+        "evidence": [
+          "Definition 4 and IPAHDD-CDC identify the smooth recurrence for ψ and its 2/λ-Lipschitz gradient. Theorem 2.1 supplies the summability estimate.",
+          "Deduction. On ℝ take g(t)=0 and q(t)=t. Then ψ(t)=−t+λ/2, and its constant gradient −1 has nonsummable squared norms.",
+          "Deduction. The Moreau envelope of g(t)=exp(−t), with q=0, is bounded below and has strictly negative gradient everywhere. Its proximal point p at x solves p−x=λ exp(−p)>0. Thus the supplied KL condition at critical points can hold vacuously in the absence of a cluster point.",
+          "Lean interface evidence. In Foundation/Convex/Gamma0.lean, ERealFunction.mem_gammaZero_iff expands Γ₀(H) into lower semicontinuity and ERealFunction.ConvexOn on the effective domain. Foundation/Analysis/ExtendedRealFunctions.lean defines ERealFunction.ConvexOn with a nonempty set and ERealFunction.mem_effectiveDomain_iff identifies this set's elements with finite values. Values of −∞ are excluded by the subtype codomain.",
+          "Deduction. If the proximal points agree at u, (x*−u)/λ belongs to both original convex subdifferentials by the proximal optimality condition."
+        ],
+        "limitations": [
+          "The regularized difference is bounded below, and the KL clause covers bounded trajectories."
+        ],
+        "nonvacuity": "Take g(t)=t²/2, q(t)=0, φ(t)=|t|, λ=3, and h=γ=β=r=1. With both initial points zero the trajectory stays at the minimum of the quadratic regularized difference, which satisfies KL."
+      }
+    },
+    "rem_2": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "d68e9e9c089e5b354c6dff99c727f7ffda17daf3c364270089b61190be680d3a",
+      "statement_revision": {
+        "item_id": "rem_2",
+        "original_statement_sha256": "d3f7d9c6fa4d2aab1ecab4b2684027aa56bd93a2c3e376a81004cb704403315a",
+        "kind": "restricted_variant",
+        "revised_statement": "Let H be a real Hilbert space, f : H → ℝ Fréchet differentiable and bounded below with an L-Lipschitz gradient for L > 0, and let φ satisfy (DF)ᵣ for r > 0. Take positive h, γ, β and a sequence with free initial points generated by unperturbed IPAHDD-C2 under the hypotheses of Theorem 5.1 or by unperturbed IPAHDD-C3 under the hypotheses of Theorem 5.2. If f is convex and attains its minimum, the sequence converges weakly to a minimizer. If H is finite-dimensional, f satisfies the KL property and the trajectory is bounded, the sequence converges in norm to a critical point of f.",
+        "changes": [
+          {
+            "before": "Remark 5.1 refers to the convex and KL convergence conclusions of the two fixed-step tails.",
+            "after": "The convex clause states minimizer existence and weak convergence to a minimizer. The KL clause states finite dimensionality, boundedness of the trajectory and convergence to a critical point.",
+            "reason": "These are the hypotheses and conclusions of the convergence results applied to the identified tails."
+          },
+          {
+            "before": "The remark also mentions similar results for perturbed variants.",
+            "after": "This result covers both unperturbed recurrences.",
+            "reason": "The supplied source statements give no perturbed C2 or C3 recurrence, error assumptions or identification theorem for those variants."
+          }
+        ],
+        "evidence": [
+          "Theorems 5.1 and 5.2 give fixed-step gradient descent after a finite index.",
+          "For C3, the first β bound implies βγ < 2, and γ > Lh gives hβL < 2.",
+          "Attouch–Bolte–Svaiter, Theorem 3.2, uses a cluster point. Finite dimensionality and boundedness give one."
+        ],
+        "limitations": [
+          "Covers the two unperturbed schemes only. The KL branch requires bounded iterates."
+        ],
+        "nonvacuity": "Take H = ℝ, f(t) = t²/2, L = h = r = 1, φ(t) = |t|, γ = 3, β = 1/10, and the constant orbit at the minimizer. These parameters satisfy both sets of strict bounds."
+      }
+    },
+    "rem_3": {
+      "source_relation": "faithful_clarification",
+      "lean_sha256": "78b933d63643bd37d465c426eb2a879bb5e0c6b48b0fb14b2189a535e47c4a83",
+      "statement_revision": {
+        "item_id": "rem_3",
+        "original_statement_sha256": "2b32e4562443a6a4244393fc100014866df2f18155cdcab449078fede999b8b9",
+        "kind": "faithful_clarification",
+        "revised_statement": "Fix h > 0 and L > 0. Let (γₖ) be a real damping sequence. If eventually every γₖ exceeds max{2hL, L/2}, or if eventually every γₖ exceeds max{L/(2h), 2L, Lh}, then γₖ does not tend to zero.",
+        "changes": [
+          {
+            "before": "The thresholds in Theorems 5.1 and 5.2 exclude asymptotically vanishing viscous damping.",
+            "after": "Each threshold separately gives an eventual positive lower bound on a damping sequence for fixed positive h and L.",
+            "reason": "This expresses the asymptotic exclusion in Remark 5.2."
+          },
+          {
+            "before": "The remark comments on the difficulty of combining dry friction and Nesterov acceleration.",
+            "after": "The formal statement expresses the damping exclusion only.",
+            "reason": "The Nesterov discussion is qualitative motivation without a stated impossibility theorem."
+          }
+        ],
+        "evidence": [
+          "Remark 5.2 and the threshold hypotheses of Theorems 5.1 and 5.2.",
+          "Deduction: if a sequence bounded below eventually by c > 0 converged to zero, passing to the limit would give c ≤ 0."
+        ],
+        "limitations": [
+          "The lower bounds use fixed positive h and L. The formal statement concerns the numerical thresholds and makes no claim about other analyses of accelerated schemes."
+        ],
+        "nonvacuity": "For any h,L > 0, a constant damping sequence strictly above both finite thresholds satisfies the premises."
+      }
+    },
+    "thm_6": {
+      "source_relation": "corrected_statement",
+      "lean_sha256": "f706d3c10d1f50e882db86e345bbec134bc24da7e4c4d52d24ed1c77b3115560",
+      "statement_revision": {
+        "item_id": "thm_6",
+        "original_statement_sha256": "db7089c95e48d02dbf1279787f205820258e22dc4d91b9d889be0d06af0409b5",
+        "kind": "corrected_statement",
+        "revised_statement": "Let H be a real Hilbert space. Let f : H → ℝ be Fréchet differentiable and bounded below, and write g = ∇f. Assume g is L-Lipschitz for L > 0. Let φ : H → ℝ be convex, continuous and nonnegative, with φ(0) = 0 and φ(u) ≥ r‖u‖ for all u, where r > 0. Let h, γ, β > 0 satisfy hL ≤ 2γ/(γβ+1), set μ = h/(1+γh), and let P(v) be the unique minimizer of μφ(u) + ‖v−u‖²/2 over u ∈ H. Take e : ℕ → H such that ‖eₖ‖ → 0. Start from arbitrary x₀ and x₁. For each k ≥ 1, put yₖ = (xₖ−xₖ₋₁)/h + βg(xₖ₋₁), and suppose xₖ₊₁ = xₖ − βh g(xₖ) + h P(yₖ/(1+γh) + ((γβ−1)h/(1+γh))g(xₖ) + μeₖ). Then (i) there is k₀ such that (xₖ₊₁−xₖ)/h + βg(xₖ) = 0 for all k ≥ k₀. (ii) The sequences ‖g(xₖ)‖² and ‖xₖ₊₁−xₖ‖² are summable, and hence g(xₖ) → 0 and xₖ₊₁−xₖ → 0 in norm. (iii)(a) If f is convex and attains its minimum, then xₖ converges weakly to a minimizer. (iii)(b) If H is finite-dimensional, f has the Kurdyka–Łojasiewicz property, and the trajectory {xₖ : k ∈ ℕ} is bounded, then xₖ converges in norm to a point x* with ∇f(x*) = 0.",
+        "changes": [
+          {
+            "before": "Part (iii)(b) asserts convergence under the finite-dimensional KL hypothesis and the standing assumptions.",
+            "after": "Part (iii)(b) also assumes the trajectory is bounded.",
+            "reason": "Finite dimensionality and trajectory boundedness give a convergent subsequence of the gradient-descent tail after finite identification. The original implication has a divergent trajectory satisfying its hypotheses, as shown in the round 1 semantic review."
+          },
+          {
+            "before": "Theorem 4.2 invokes Theorem 2.1 and IPAHDD-C1-pert without expanding their hypotheses and recurrence. The previous Lean encoding imposed the recurrence at k = 0.",
+            "after": "The standing assumptions and perturbed recurrence are explicit, and the recurrence starts at k = 1 with x₀ and x₁ free.",
+            "reason": "This is the starting index in IPAHDD-C1-pert (algo_3) and avoids truncated predecessor subtraction imposing an extra update."
+          },
+          {
+            "before": "Part (ii) sums from k = 1 and states the two resulting limits.",
+            "after": "The Lean statement expresses summability over all k ∈ ℕ. Both limits follow from square summability.",
+            "reason": "Adding the single finite term at k = 0 leaves summability equivalent, and convergence to zero follows by applying the square-root function to the squared norms."
+          },
+          {
+            "before": "The source uses the L-Lipschitz-gradient convention and phrases the KL branch on ℝᴺ.",
+            "after": "The Lipschitz bound is taken positive, and the KL branch uses a finite-dimensional real Hilbert space.",
+            "reason": "For a 0-Lipschitz gradient, 2γ/(h(γβ+1)) is a valid positive bound satisfying the step constraint. A finite-dimensional real Hilbert space is linearly isometric to Euclidean space of its dimension."
+          }
+        ],
+        "evidence": [
+          "Source, IPAHDD-C1-pert (algo_3): the update equations apply for k ≥ 1 and start from arbitrary x₀ and x₁.",
+          "Round 1 semantic review, part (iii)(b): on ℝ take f(t) = √(1+t²)−t, φ(t) = |t|, h = γ = β = L = r = 1 and eₖ = 0. The function is positive with 0 < f″(t) ≤ 1 and f′(t) < 0, so the stated KL property holds vacuously. With x₀ = 0, x₁ = 1 and xₖ₊₁ = xₖ−f′(xₖ) for k ≥ 1, one has yₖ = 0 and γβ−1 = 0. The proximal input is zero, and the sequence strictly increases. A finite limit would imply f′ = 0 by continuity, so the sequence diverges to +∞.",
+          "Mathematical deduction: a bounded trajectory in finite dimension gives a convergent subsequence of its gradient-descent tail. Continuity of f gives convergence of function values on that subsequence. These supply the subsequence hypotheses of ext_thm_3_generic together with the sufficient decrease and relative error bounds from the fixed-step recurrence."
+        ],
+        "limitations": [
+          "The corrected KL branch covers bounded trajectories. The original statement also covered unbounded trajectories, for which the reviewed counterexample prevents the asserted convergence."
+        ],
+        "nonvacuity": "On ℝ take f(t) = t²/2, φ(t) = |t|, h = γ = β = L = r = 1, eₖ = 0 and x₀ = 0, x₁ = 1/4. Set xₖ = 0 for k ≥ 2. The first proximal input is 1/8, which is inside the threshold μr = 1/2, and all subsequent proximal inputs are zero. The trajectory is bounded and nonconstant. The quadratic satisfies the KL inequality at zero with θ(s) = √(2s), and the step constraint holds with equality."
+      }
+    },
+    "rem_5": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "08474115db8490d995e945d5ff6c21f8344356aa1e491d6da130808c1e8416b0",
+      "statement_revision": {
+        "item_id": "rem_5",
+        "original_statement_sha256": "f7e6c59a24da4eccd33083d74c49e0881e4e1d8ba0d921c2625d8eccee1e18d6",
+        "kind": "restricted_variant",
+        "revised_statement": "Let g(x)=a(x−u)²/2+c and h(x)=b(x−v)²/2+d on ℝ with a,b≥0 and λ>0. For the canonical Moreau envelopes Mλ, their real-valued difference F satisfies F(x)=a(x−u)²/[2(1+λa)]+c−b(x−v)²/[2(1+λb)]−d. The differentiable Kurdyka–Łojasiewicz property holds for F with its gradient, providing the KL hypothesis in the convergence theorem in this family.",
+        "changes": [
+          {
+            "before": "Remark 6.2 concerns general semialgebraic convex g and h.",
+            "after": "The result applies to pairs of shifted convex quadratics on ℝ with nonnegative curvatures and arbitrary centers and constant terms.",
+            "reason": "The checked restricted statement for ext_thm_4 establishes the KL conclusion in exactly this family while the general KL lemma is unfinished."
+          },
+          {
+            "before": "The source describes semialgebraicity of the two envelopes and of their difference.",
+            "after": "The dependency ext_thm_4 provides each envelope graph, and rem_5 gives the difference as an explicit polynomial. The KL certificate uses the actual gradient.",
+            "reason": "The computed polynomials witness semialgebraicity directly in the restricted class. Using the gradient identifies the KL hypothesis that the preceding convergence result needs."
+          }
+        ],
+        "evidence": [
+          "The extracted remark gives semialgebraicity and KL for the envelope difference, with the latter justifying the applicability of the previous convergence theorem.",
+          "The arbitrary-shift formulas and the KL certificate follow from ext_thm_4, and the derivative identity identifies the certificate's gradient with gradient F.",
+          "The scratch proof passed Lean with only propext, Classical.choice, and Quot.sound."
+        ],
+        "limitations": [
+          "The formal KL conclusion is restricted to real scalar quadratics.",
+          "The preceding convergence result still requires its other assumptions. The remark supplies the KL hypothesis."
+        ],
+        "nonvacuity": "Distinct positive curvatures, different centers and constants are allowed, and zero curvature is included. For instance, a=2, b=1, u=1, v=c=d=0 and λ=1 yield a nonconstant envelope difference."
+      }
+    },
+    "rem_1": {
+      "source_relation": "restricted_variant",
+      "lean_sha256": "688f9a75e4de9e67947743c280a327514635b3ab30de1a14ed8d73a09ff437c4",
+      "statement_revision": {
+        "item_id": "rem_1",
+        "original_statement_sha256": "5ba82d43e63d10da76f7c0df5030cb4c51647954ec931d27e6f6c8afbd367a82",
+        "kind": "restricted_variant",
+        "revised_statement": "For any sequence of perturbations e_k in a normed additive commutative group, summability of k‖e_k‖ implies ‖e_k‖ → 0. Over ℝ, e_k = (k : ℝ)⁻¹ has ‖e_k‖ = 1/k for k ≥ 1 and ‖e_k‖ → 0, while the series of k‖e_k‖ diverges. For IPAHDD-C1-pert, let H be a real Hilbert space and let f : H → ℝ be bounded below with an L-Lipschitz Fréchet gradient g, where L > 0. Let φ : H → ℝ be continuous, convex and nonnegative with φ(0) = 0 and φ(v) ≥ r‖v‖ for r > 0. Let h, γ, β > 0 satisfy hL ≤ 2γ/(γβ+1), put μ = h/(1+γh), and let P(v) be the proximal point of μφ at v. Suppose ‖e_k‖ → 0 and, for k ≥ 1, y_k = (x_k−x_{k−1})/h + βg(x_{k−1}) and x_{k+1} = x_k − βh g(x_k) + h P(y_k/(1+γh) + ((γβ−1)h/(1+γh))g(x_k) + μe_k). If f is convex and attains its minimum, x_k converges weakly to a minimizer of f. If H is finite-dimensional, f has the Kurdyka–Łojasiewicz property, and the trajectory is bounded, x_k converges in norm to a critical point of f.",
+        "changes": [
+          {
+            "before": "The remark describes IPAHDD-C convergence with vanishing errors in the context of approximation or variation of the data.",
+            "after": "State the two convergence branches for the explicit IPAHDD-C1-pert recurrence under the standing hypotheses of the supplied corrected Theorem 4.2, including boundedness in the finite-dimensional KL branch.",
+            "reason": "The corrected dependency supplies the convergence guarantees for this recurrence and gives the additional trajectory assumption in its KL branch."
+          },
+          {
+            "before": "The remark describes vanishing errors as weaker than weighted summability and gives the norms 1/k as an example.",
+            "after": "State the weighted-summability implication and give the real sequence e_k = (k : ℝ)⁻¹ with the claimed norms and a divergent weighted series.",
+            "reason": "The scalar sequence realizes the paper's example and proves strictness of the implication."
+          },
+          {
+            "before": "The remark includes qualitative statements about minimal assumptions, comparisons with common perturbation assumptions for FISTA and gradient descent, and preservation of error-free FISTA convergence under weighted summability.",
+            "after": "Restrict the comparison to the implication between the two error criteria and its strictness.",
+            "reason": "The semantic feedback identifies a source gap for the perturbed FISTA recurrence, perturbation convention, hypotheses, and preserved conclusions. The strict implication does not require any statement about a FISTA or gradient-descent trajectory."
+          }
+        ],
+        "evidence": [
+          "Remark 4.1 explicitly supplies the criterion ‖e_k‖ → 0 and the example ‖e_k‖ = 1/k.",
+          "The supplied corrected statement of Theorem 4.2, represented by thm_6, supplies the IPAHDD-C1-pert recurrence and both convergence branches.",
+          "Mathematical deduction: for k ≥ 1, 0 ≤ ‖e_k‖ ≤ k‖e_k‖, and a summable sequence has terms tending to zero.",
+          "Mathematical deduction: the reciprocal norms tend to zero, whereas their weighted terms are all 1 for k ≥ 1."
+        ],
+        "limitations": [
+          "The IPAHDD-C1-pert conclusions concern vanishing additive errors represented by the stated recurrence.",
+          "The finite-dimensional KL conclusion requires a bounded trajectory, as in the corrected Theorem 4.2.",
+          "The qualitative minimality and practical comparisons and the claim about preservation of error-free FISTA convergence remain outside the formalized scope. The supplied materials leave the FISTA iteration, error convention, assumptions, and conclusion unspecified."
+        ],
+        "nonvacuity": "For example, take H = ℝ, f(v) = v²/2, φ(v) = |v|, and h = γ = β = L = r = 1. The zero trajectory satisfies the recurrence with e_k = (k : ℝ)⁻¹, since the proximal point of (1/2)|·| at (1/2)e_k is zero for k ≥ 1. This yields an admissible instance with a convex objective attaining its minimum and vanishing errors whose weighted series diverges."
+      }
+    }
+  }
+}

@@ -1,0 +1,2505 @@
+{
+  "schema_version": 1,
+  "paper_name": "Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992",
+  "completion_status": "partial_done",
+  "verification": {
+    "verified_at": "2026-11-12T10:51:27.633896+00:00",
+    "run_id": "699f720c4ef24277",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "paper_lake_build": "passed",
+    "items": 12,
+    "sorry_count": 0,
+    "all_items_frozen": true,
+    "all_transitive_axiom_audits": "passed"
+  },
+  "scope_note": "The checked Lean artifacts include documented restricted variants. This is not a certification of every original paper claim. Full Rosen method correspondence and convergence remain unestablished.",
+  "unresolved_external_items": [
+    "ext_thm_1"
+  ],
+  "revised_statement_items": [
+    "ext_thm_1",
+    "prop_2",
+    "rem_1",
+    "algo_2"
+  ],
+  "source_statement_context": {
+    "schema_version": 1,
+    "items": {
+      "ext_prop_1": {
+        "statement_sha256": "3555117ffccdd4c9818d1be5f204155e5f5028c95887ea6d78f27a9053172cd3",
+        "sources": [
+          {
+            "title": "Rudin, Osher, Fatemi (1992), original paper",
+            "url": "https://helios2.mi.parisdescartes.fr/~lomn/Cours/ECE/PhysicaRudinOsher.pdf",
+            "locator": "Abstract, printed p.259; equation (2.5a) and following discussion, printed p.261 (local todo PDF, pages 1 and 3)",
+            "statement_context": "The abstract describes the TV method as moving image levels at curvature divided by image-gradient magnitude, followed by projection onto the constraint set. Equation (2.5a) is u_t = div(grad u / |grad u|) - Lambda*(u-u0); Lambda=0 leaves the unweighted TV equation. The discussion separately attributes multiplication of the right side by |grad u| to reference [8]. The following words this equation are ambiguous in isolation. The closing motivation about preventing distortion supplies no quantitative definition or existence hypotheses."
+          },
+          {
+            "title": "Osher and Sethian (1988), original cited paper",
+            "url": "https://math.berkeley.edu/~sethian/Papers/sethian.osher.88.pdf",
+            "locator": "Section II, equation (2.11), author-hosted PDF page 10; equation (2.13), page 11",
+            "statement_context": "The level-set evolution has the form phi_t - F(K)*|grad phi| = 0 with the authors outward propagation convention. F(K) is the normal propagation speed. The equation relates speed to the time derivative divided by gradient magnitude; normal and signed-curvature conventions must be made explicit."
+          }
+        ],
+        "interpretation": "Proposed source-backed reading: the curvature/gradient-magnitude law refers to the unweighted Lambda=0 TV equation (2.5a), consistent with the abstract. Preserve the gradient-weighted variant and its bibliographic attribution separately; it gives curvature speed, not curvature divided by gradient magnitude, with compatible signs. Assess this interpretation independently. The local geometric theorem needs the actual pointwise PDE and regular-level differentiability, not the full algorithm structure with global convergence. This is a disambiguation, not permission to assume the conclusion or add unit-gradient/zero-curvature hypotheses.",
+        "limitations": "The phrase this equation is ambiguous in the body; the interpretation is inferred from the abstract, the printed PDE, and the cited speed relation, not an author-issued erratum. Preserve that qualification in source correspondence. Distortion prevention and nontrivial steady-state existence remain qualitative context, not certified theorems. The extracted statement and existing proof text are unchanged."
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "def_1",
+      "source_item": {
+        "id": "def_1",
+        "type": "definition",
+        "name": "Observed and clean image model (2.1)",
+        "statement": "Let the observed intensity function \\(u_0(x,y)\\) denote the pixel values of a noisy image for \\(x,y\\in\\Omega\\). Let \\(u(x,y)\\) denote the desired clean image, so\n\n\\[\nu_0(x,y)=u(x,y)+n(x,y),\n\\tag{2.1}\n\\]\n\nwhen \\(n\\) is the additive noise. We, of course, wish to reconstruct \\(u\\) from \\(u_0\\).",
+        "depends_on": []
+      },
+      "lean_file": "items/def_1.lean",
+      "sha256": "147dc5f0c942f67b310a458ebfac1b70499eb2a09b694eadaf81fc4b6831bd67",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "def_1",
+        "round": 1,
+        "lean_file": "def_1.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.def_1",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ObservedCleanImageModel",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "asm_1",
+      "source_item": {
+        "id": "asm_1",
+        "type": "assumption",
+        "name": "White-noise statistics used in Section 2",
+        "statement": "The white noise \\(n(x,y)\\) in (2.1) is of zero mean. The second constraint uses a priori information that the standard deviation of the noise \\(n(x,y)\\) is \\(\\sigma\\), where \\(\\sigma>0\\) is given.",
+        "depends_on": [
+          "def_1"
+        ]
+      },
+      "lean_file": "items/asm_1.lean",
+      "sha256": "4941442601973a59f8f1140d220348dd5e8c27dd491b22aeeda737d98852bc67",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "asm_1",
+        "round": 1,
+        "lean_file": "asm_1.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.asm_1",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.WhiteNoiseStatistics",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "def_2",
+      "source_item": {
+        "id": "def_2",
+        "type": "definition",
+        "name": "Classical constrained least-squares minimization problem (2.2)",
+        "statement": "Most conventional variational methods involve a least squares \\(L^2\\) fit because this leads to linear equations. The first attempt along these lines was made by Phillips [1] and later refined by Twomey [2,3] in the one-dimensional case. In our two-dimensional continuous framework their constrained minimization problem is\n\n\\[\n\\text{minimize }\\int (u_{xx}+u_{yy})^2\n\\tag{2.2a}\n\\]\n\nsubject to constraints involving the mean\n\n\\[\n\\int u=\\int u_0\n\\tag{2.2b}\n\\]\n\nand standard deviation\n\n\\[\n\\int (u-u_0)^2=\\sigma^2.\n\\tag{2.2c}\n\\]",
+        "depends_on": [
+          "def_1"
+        ]
+      },
+      "lean_file": "items/def_2.lean",
+      "sha256": "131f450552c2b79dbcaf2b68f347b2a7ea894c403ca2f76bed41a49ddd3baa49",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "def_2",
+        "round": 3,
+        "lean_file": "def_2.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.def_2",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.satisfiesClassicalLeastSquaresConstraints",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.classicalLeastSquaresEnergy",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.imageLaplacian",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ClassicalConstrainedLeastSquaresMinimizer",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "def_3",
+      "source_item": {
+        "id": "def_3",
+        "type": "definition",
+        "name": "Total-variation constrained minimization problem (2.3)",
+        "statement": "Thus, our constrained minimization problem is:\n\n\\[\n\\text{minimize }\\int_{\\Omega}\\sqrt{u_x^2+u_y^2}\\,dx\\,dy\n\\tag{2.3a}\n\\]\n\nsubject to constraints involving \\(u_0\\). In our work so far we have taken the same two constraints as above:\n\n\\[\n\\int_{\\Omega}u\\,dx\\,dy=\\int_{\\Omega}u_0\\,dx\\,dy.\n\\tag{2.3b}\n\\]\n\nThis constraint signifies the fact that the white noise \\(n(x,y)\\) in (2.1) is of zero mean, and\n\n\\[\n\\int_{\\Omega}\\frac{1}{2}(u-u_0)^2\\,dx\\,dy=\\sigma^2,\\qquad \\text{where }\\sigma>0\\text{ is given}.\n\\tag{2.3c}\n\\]\n\nThe second constraint uses a priori information that the standard deviation of the noise \\(n(x,y)\\) is \\(\\sigma\\). Thus we have one linear and one nonlinear constraint. The method is totally general as regards number and shape of constraints.",
+        "depends_on": [
+          "def_1",
+          "asm_1"
+        ]
+      },
+      "lean_file": "items/def_3.lean",
+      "sha256": "934376f838cc56b19faf9e4df325df5b3ebbdf231d526962a210daa700d70ae2",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "def_3",
+        "round": 2,
+        "lean_file": "def_3.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.def_3",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.totalVariationObjective",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.totalVariationConstraintSet._proof_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.totalVariationConstraintSet",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TotalVariationConstrainedMinimizationProblem",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "prop_1",
+      "source_item": {
+        "id": "prop_1",
+        "type": "proposition",
+        "name": "Euler-Lagrange equations (2.4)",
+        "statement": "We arrive at the Euler-Lagrange equations\n\n\\[\n-\\nabla\\cdot\\left(\\frac{\\nabla u}{|\\nabla u|}\\right)-\\Lambda_1-\\Lambda_2(u-u_0)=0\\quad\\text{in }\\Omega,\n\\tag{2.4a}\n\\]\n\nwith\n\n\\[\n\\frac{\\partial u}{\\partial n}=0\\quad\\text{on the boundary of }\\Omega=\\partial\\Omega.\n\\tag{2.4b}\n\\]",
+        "depends_on": [
+          "def_1",
+          "asm_1",
+          "def_3"
+        ]
+      },
+      "lean_file": "items/prop_1.lean",
+      "sha256": "f3041a2f264916ba680d0aad712e787dfaaaa943cc50ed7aee12569294f57197",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "prop_1",
+        "round": 3,
+        "lean_file": "prop_1.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.prop_1",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.imageSpatialGradient",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.imageDivergence",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.eulerLagrangeEquations",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.normalizedImageSpatialGradient",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "ext_thm_1",
+      "source_item": {
+        "id": "ext_thm_1",
+        "type": "theorem",
+        "name": "Rosen gradient-projection method for nonlinear constraints [14]",
+        "statement": "Referenced as: the gradient-projection method for nonlinear programming with nonlinear constraints, invoked as the theoretical justification for the paper's constrained evolution approach.",
+        "depends_on": []
+      },
+      "lean_file": "items/ext_thm_1.lean",
+      "sha256": "181da5336fb2e343ec07d89e0225c2cedddadbd3e17ba3bef3aa1c38c30164f1",
+      "source_relation": "restricted_variant",
+      "revision": {
+        "item_id": "ext_thm_1",
+        "original_statement_sha256": "c451bbdc961e3d488b87db6bb5ce66d0409a1f967c553c1dd2d1a8d31d062a6f",
+        "kind": "restricted_variant",
+        "revised_statement": "Let E be a finite-dimensional real inner-product space and Y a real normed vector space. Let f : E → ℝ and c : E → Y, let x,g ∈ E, and let A : E → Y be continuous and linear. Assume c(x)=0, f has gradient g at x, and c has Fréchet derivative A at x. Set d = −P_(ker A)(g), where P_(ker A) is orthogonal projection onto ker A. Then Dc(x)[d]=0, Df(x)[d]=−‖d‖²≤0, and d≠0 implies Df(x)[d]<0.",
+        "changes": [
+          {
+            "before": "Referenced as: the gradient-projection method for nonlinear programming with nonlinear constraints, invoked as the theoretical justification for the paper's constrained evolution approach.",
+            "after": "A finite-dimensional, smooth equality-constraint calculation for the negative projection of the objective gradient onto the constraint derivative kernel, with linearized feasibility and first-order descent conclusions.",
+            "reason": "The supplied item gives a citation and qualitative role but no recoverable theorem, algorithm, hypotheses, or conclusion. The new mathematical claim is a deliberately restricted variant of the projection idea, not an attribution of this proposition to Rosen or a theorem about the paper's evolution."
+          }
+        ],
+        "evidence": [
+          "Supplied item_json: the statement describes an invoked method, and its proof field contains only a bibliographic citation; source_statement_context and dependency_items_json are empty.",
+          "Supplied final_semantic_feedback: the original citation-record equality is a tautological catalog entry and cannot establish the invoked mathematical result.",
+          "Mathematical deduction: d belongs to ker A because orthogonal projection lands there; the assumed constraint derivative therefore sends d to zero. Orthogonality of the projection gives ⟨g,d⟩=−‖d‖², which is the objective directional derivative under the gradient assumption."
+        ],
+        "limitations": [
+          "Only equality constraints and a pointwise linearized tangent direction are covered; no actual finite step is proved feasible.",
+          "No projection update, constraint restoration, inequality constraints, convergence theorem, or attribution to a precise Rosen theorem is established.",
+          "No objective or constraint formulas, function space, boundary conditions, or derivative identification for the paper's constrained evolution are supplied, so this result does not justify that evolution."
+        ],
+        "nonvacuity": "For E=ℝ², Y=ℝ, f(a,b)=a, c(a,b)=a²+b²−1, x=(0,1), g=(1,0), and A(v₁,v₂)=2v₂, all hypotheses hold; d=(−1,0) and Df(x)[d]=−1<0."
+      },
+      "semantic_review": {
+        "item_id": "ext_thm_1",
+        "round": 9,
+        "lean_file": "ext_thm_1.lean",
+        "accuracy": "accurate",
+        "issues": [],
+        "revision_review": {
+          "kind": "restricted_variant",
+          "acceptable": true,
+          "nonvacuous": true,
+          "conclusion_not_assumed": true,
+          "changes_complete": true,
+          "reason": "The public statement defines d as the negative orthogonal projection of the gradient onto the kernel of the constraint derivative. Its hypotheses connect f, c, g, and A through feasibility and actual derivatives, and its conclusions match the proposed first-order calculation. This is a meaningful smooth, finite-dimensional equality-constraint variant. The original citation and qualitative justification do not specify a theorem to compare literally; this variant does not establish finite-step feasibility, an algorithm, convergence, inequality-constraint behavior, or the paper's constrained evolution, and it is not a precise Rosen theorem attribution."
+        }
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.ext_thm_1",
+        "declarations": [
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.mk._flat_ctor",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemi1992.rosenGradientProjectionMethod",
+            "theorem": true
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation._sizeOf_1",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.instDecidableEqExternalMethodInvocation.decEq.match_1",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.instDecidableEqExternalMethodInvocation.decEq._proof_1",
+            "theorem": true
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.instDecidableEqExternalMethodInvocation.decEq",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.mk",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.mk.injEq",
+            "theorem": true
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.ctorIdx",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.instDecidableEqExternalMethodInvocation",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation._sizeOf_inst",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.casesOn",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.methodDescription",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.mk.inj",
+            "theorem": true
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.roleInPaper",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.mk.sizeOf_spec",
+            "theorem": true
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.rec",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.noConfusionType",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.recOn",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.instDecidableEqExternalMethodInvocation.decEq._proof_3",
+            "theorem": true
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation.mk.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.ExternalMethodInvocation",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.rosenGradientProjectionMethodInvocation",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemi1992.instDecidableEqExternalMethodInvocation.decEq._proof_2",
+            "theorem": true
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "algo_1",
+      "source_item": {
+        "id": "algo_1",
+        "type": "algorithm",
+        "name": "Parabolic gradient-descent denoising evolution (2.5)",
+        "statement": "The solution procedure uses a parabolic equation with time as an evolution parameter, or equivalently, the gradient descent method. This means that we solve\n\n\\[\nu_t=\\nabla\\cdot\\left(\\frac{\\nabla u}{|\\nabla u|}\\right)-\\Lambda(u-u_0),\\qquad \\text{for }t>0,\\ x,y\\in\\Omega,\n\\tag{2.5a}\n\\]\n\n\\[\nu(x,y,0)\\quad\\text{given},\n\\tag{2.5b}\n\\]\n\n\\[\n\\frac{\\partial u}{\\partial n}=0\\quad\\text{on }\\partial\\Omega.\n\\tag{2.5c}\n\\]\n\nNote, that we have dropped the first constraint (2.3b) because it is automatically enforced by our evolution procedure (2.5a-c) if the mean of \\(u(x,y,0)\\) is the same as that of \\(u_0(x,y)\\). As \\(t\\) increases, we approach a denoised version of our image.",
+        "depends_on": [
+          "def_1",
+          "asm_1",
+          "def_3",
+          "prop_1"
+        ]
+      },
+      "lean_file": "items/algo_1.lean",
+      "sha256": "e532090bcf506447030b21cc6c37d11d1a0bbaddd6ae55bc99c2cf4d728ca9f2",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "algo_1",
+        "round": 6,
+        "lean_file": "algo_1.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_1",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.mean_preservation",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.mk._flat_ctor",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.evolution_equation",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.rec",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.outward_unit_normal",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.recOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.casesOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.mk",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.neumann_boundary_condition",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.initial_condition",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.ParabolicGradientDescentDenoisingEvolution.approaches_denoised_image",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisedEvolutionLimit",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "prop_2",
+      "source_item": {
+        "id": "prop_2",
+        "type": "proposition",
+        "name": "Dynamic multiplier calculation (2.6)",
+        "statement": "We must compute \\(\\Lambda(t)\\). If steady state has been reached, the left side of (2.5a) vanishes. We then have\n\n\\[\n\\Lambda=-\\frac{1}{2\\sigma^2}\\int_{\\Omega}\\left[\\sqrt{u_x^2+u_y^2}-\\frac{(u_0)_x u_x+(u_0)_y u_y}{\\sqrt{u_x^2+u_y^2}}\\right]\\,dx\\,dy.\n\\tag{2.6}\n\\]",
+        "depends_on": [
+          "def_1",
+          "asm_1",
+          "def_3",
+          "algo_1"
+        ]
+      },
+      "lean_file": "items/prop_2.lean",
+      "sha256": "606731608930226c2c5babecef33eb1b8044641388d1162c5800cd3ec06a733e",
+      "source_relation": "restricted_variant",
+      "revision": {
+        "item_id": "prop_2",
+        "original_statement_sha256": "72383831d1792e745c054ae3a6baa6550d98cc79d85c03baa2882689d451ced6",
+        "kind": "restricted_variant",
+        "revised_statement": "Let Ω=(a₁,b₁)×(a₂,b₂)⊂ℝ² with a₁<b₁ and a₂<b₂. Let u₀ be the observed image, u(s) an image varying with time, Λ(s) its multiplier, and σ>0. Fix t>0. Assume the white-noise model and the constraints ∫Ω u(t)=∫Ω u₀ and ∫Ω 1/2 (u(t)−u₀)²=σ². Let Fₜ=∇u(t)/|∇u(t)|, with 0/0 defined as 0. At this selected t, assume pointwise on Ω that ∂ₛu(s)|ₛ₌ₜ=div Fₜ−Λ(t)(u(t)−u₀) and ∂ₛu(s)|ₛ₌ₜ=0. Assume an outward unit supporting normal to Ω on its frontier and zero normal derivative of u(t) there. Assume there is an open neighborhood U of the closure of Ω on which u(t), u₀, and Fₜ are C¹. Assume also that Fₜ,₁(a₁,y)=Fₜ,₁(b₁,y)=0 for a₂<y<b₂ and Fₜ,₂(x,a₂)=Fₜ,₂(x,b₂)=0 for a₁<x<b₁. Then Λ(t)=−1/(2σ²)∫Ω [|∇u(t)|−(∇u₀·∇u(t))/|∇u(t)|], using the same totalized quotient convention.",
+        "changes": [
+          {
+            "before": "Ω is not restricted to a specific domain shape.",
+            "after": "Ω is an open axis-aligned rectangle (a₁,b₁)×(a₂,b₂), with both intervals nondegenerate.",
+            "reason": "The verified divergence theorem applies to rectangles and provides the integration-by-parts step used by the paper."
+          },
+          {
+            "before": "No spatial regularity of u(t), u₀, or ∇u(t)/|∇u(t)| is explicit.",
+            "after": "These maps are C¹ on an open neighborhood of the closed rectangle.",
+            "reason": "This supplies derivative, trace, and integrability premises of the rectangle divergence theorem and the product-field calculation."
+          },
+          {
+            "before": "The Neumann condition is expressed through the evolution’s outward unit supporting normal on the frontier.",
+            "after": "The normalized gradient additionally has zero coordinate component on each open rectangular edge.",
+            "reason": "This explicitly supplies the four edge traces used by the verified rectangle divergence theorem. For a true outward unit supporting normal on an open edge these coordinate conditions follow mathematically from the Neumann condition, but that geometric implication is not formalized in this item."
+          },
+          {
+            "before": "The previous Lean premise instantiated the all-time scalar-coefficient evolution predicate with the value Λ(t), requiring that same coefficient at every positive time s.",
+            "after": "The public premise now gives the parabolic equation only at the selected positive time t with coefficient Λ(t); the outward unit supporting normal and Neumann condition at t are explicit local premises.",
+            "reason": "The multiplier in the source equation is time dependent, and the calculation uses only the equation at the chosen steady time. The all-time fixed-coefficient requirement was an unintended strengthening."
+          }
+        ],
+        "evidence": [
+          "Source: Proposition 2 proof says to multiply (2.5a) by u−u₀ and integrate by parts over Ω; it supplies no rectangle or C¹ qualification.",
+          "Derived from the Lean dependency algo_1: the evolution provides a unit supporting outward normal and a Neumann condition on the frontier.",
+          "Verified Mathlib API: MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le in Mathlib.MeasureTheory.Integral.DivergenceTheorem integrates coordinate divergence over a closed rectangle as four oriented edge integrals.",
+          "Mathematical deduction: on each open edge of a rectangle, a unit supporting outward normal is the signed coordinate normal, so zero Neumann flux kills the corresponding edge term.",
+          "Mathematical deduction: at an interior point of any rectangular side, a unit supporting outward normal must equal the signed coordinate normal; dividing the Neumann gradient flux by the gradient norm, with 0/0 totalized to zero, yields the stated coordinate flux.",
+          "Final semantic review of round 2: the former hEvolution fixed Λ(t) at all positive times, an encoding error; the source calculation needs only the selected-time equation.",
+          "Derived from algo_1: its outward_unit_normal and neumann_boundary_condition fields were retained as separate selected-time premises; its all-time scalar evolution_equation field was not reused."
+        ],
+        "limitations": [
+          "This variant covers rectangular domains only; the original claim was stated without this shape restriction.",
+          "C¹ regularity of the totalized normalized gradient is strong and may exclude images with nonconstant gradients near critical points.",
+          "The Lean statement explicitly assumes the four edge component conditions in addition to the evolution’s Neumann condition; the geometric implication from the latter is not formalized, so the certified Lean theorem has this additional premise.",
+          "The theorem now assumes the evolution equation at the selected time only; it does not assert an all-time solution with a time-dependent multiplier. This local premise is sufficient for the stationary multiplier calculation."
+        ],
+        "nonvacuity": "For any σ>0, Ω=(0,1)×(0,2), u(t,x,y)=0, u₀(x,y)=√2 σ sin(πx), and Λ(t)=0 give a stationary smooth example. The totalized normalized gradient is identically zero and C¹; u₀ has mean zero and ∫Ω 1/2 (u−u₀)²=σ². With uClean=0, n=u₀, and uInitial=0, the evolution and its limit admit the expected constant solution."
+      },
+      "semantic_review": {
+        "item_id": "prop_2",
+        "round": 3,
+        "lean_file": "prop_2.lean",
+        "accuracy": "accurate",
+        "issues": [],
+        "revision_review": {
+          "kind": "restricted_variant",
+          "acceptable": true,
+          "nonvacuous": true,
+          "conclusion_not_assumed": true,
+          "changes_complete": true,
+          "reason": "The public definitions make the gradient, its totalized normalization, divergence, white-noise model, and two integral constraints concrete. The theorem uses the evolution equation and zero time derivative at the selected positive time, with the actual value Λ(t), and concludes the stated multiplier formula. Its added nondegenerate rectangular domain, C¹ neighborhood regularity, and four explicit edge flux conditions restrict the original domain and image class; these losses are recorded in the revision. The local evolution and Neumann premises give only the selected-time facts needed for this multiplier identity, rather than an all-time evolution with initial data and a denoising limit. No hypothesis assumes the multiplier identity. A stationary constant image with a smooth zero-mean observed perturbation gives consistent, nontrivial premises for σ > 0."
+        }
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.prop_2",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.product_field_reduction",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.weighted_integral",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierCalculation",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.green_identity",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.prop_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.coordinate_hasDerivAt",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.stationary_weighting",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.variance_mass",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.rectangle_zero_flux_divergence._simp_1_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.normalized_flux",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.normalized_algebra",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.prop_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.continuous_coordinate_derivatives",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicMultiplierPrerequisites.rectangle_zero_flux_divergence",
+            "theorem": true
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "rem_1",
+      "source_item": {
+        "id": "rem_1",
+        "type": "remark",
+        "name": "Dynamic multiplier and gradient-projection interpretation",
+        "statement": "This gives us a dynamic value \\(\\Lambda(t)\\), which appears to converge as \\(t\\to\\infty\\). The theoretical justification for this approach comes from the fact that it is merely the gradient-projection method of Rosen [14].",
+        "depends_on": [
+          "asm_1",
+          "algo_1",
+          "prop_2",
+          "ext_thm_1"
+        ]
+      },
+      "lean_file": "items/rem_1.lean",
+      "sha256": "9acdc8c51a5ba83ae9ecb095c59599f00db812af328e51c58a053f67cf48c62f",
+      "source_relation": "restricted_variant",
+      "revision": {
+        "item_id": "rem_1",
+        "original_statement_sha256": "ab35a597240be901be9bcf154d046790631f1ded5f21f64d58b4c74e8b9fb50b",
+        "kind": "restricted_variant",
+        "revised_statement": "Fix t>0 and a bounded open rectangle Ω=(a₁,b₁)×(a₂,b₂). Let u₀ be the observed image and u(t) an image satisfying the ROF mean constraint ∫Ω u(t)=∫Ω u₀ and the printed fidelity constraint (1/2)∫Ω(u(t)−u₀)²=σ² with σ>0. Retain the white-noise model: u₀ is clean image plus mean-zero noise of standard deviation σ. Define F=∇u(t)/|∇u(t)| using 0/0=0, d=div F, and Λ(t)=−(1/(2σ²))∫Ω[|∇u(t)|−(∇u₀·∇u(t))/|∇u(t)|], using the same totalized quotient. Suppose u(t), u₀, and F are C¹ on an open neighborhood of the closure of Ω, and the normal component of F vanishes on each open edge. Then the proposed instantaneous velocity v=d−Λ(t)(u(t)−u₀) is tangent in the integrated sense to both constraints: ∫Ω(u(t)−u₀)v=0 and ∫Ωv=0.",
+        "changes": [
+          {
+            "before": "Λ(t) appears to converge as t→∞.",
+            "after": "No limit or convergence conclusion is asserted; the theorem concerns one fixed positive time.",
+            "reason": "The paper presents convergence as an observation and gives no topology or convergence hypotheses."
+          },
+          {
+            "before": "The constrained evolution is merely Rosen's gradient-projection method.",
+            "after": "The multiplier formula makes the instantaneous ROF velocity orthogonal, in spatial integral, to the fidelity normal and preserves the mean constraint at a feasible regular state.",
+            "reason": "The available Rosen dependency supplies a generic finite-dimensional first-order direction but no algorithm-to-PDE identification. The stated tangency is the local mathematical relation supported by ROF's equations."
+          },
+          {
+            "before": "The remark leaves feasibility, regularity, and boundary conditions implicit in its reference to the ROF evolution and multiplier.",
+            "after": "Require t>0, a bounded open rectangle, positive σ, the printed mean and half-weighted fidelity constraints, the white-noise model, C¹ images and normalized flux near the closure, and zero normal flux on each edge.",
+            "reason": "These conditions make the integration-by-parts and zero-flux steps precise and exclude an unjustified general weak-solution claim."
+          }
+        ],
+        "evidence": [
+          "ROF 1992, printed p. 261, equations (2.3b)–(2.3c), (2.5a), and (2.6): mean and half-weighted fidelity constraints, evolution velocity d−Λr, and the displayed multiplier formula with a minus sign; attributed in source-review.json F1–F2.",
+          "ROF 1992, printed p. 261, paragraph after (2.6): convergence is phrased as appearing to occur and the Rosen identification is asserted without a detailed correspondence; attributed in source-review.json F3.",
+          "Mathematical deduction from the printed constraint and the verified Green identity in prop_2: ∫Ωr²=2σ² and ∫Ωr d equals minus the bracket integral, hence Λ(t)=∫Ωr d/∫Ωr², giving ∫Ωr(d−Λr)=0. Zero edge flux and mean-zero r similarly give ∫Ω(d−Λr)=0.",
+          "The supplied Rosen item ext_thm_1 concerns a finite-dimensional first-order projected descent direction; it contains no identification with the time-dependent ROF PDE."
+        ],
+        "limitations": [
+          "This restricted variant does not establish that Λ(t) converges or that u(t) converges.",
+          "Integrated tangency at a single feasible state does not establish existence, preservation of feasibility along a solution, finite-step feasibility, or identity with Rosen's complete method.",
+          "It does not assert nearest-vector projection in L²; that requires an analytic bridge and square-integrability of the divergence.",
+          "The regularity and zero-edge-flux assumptions exclude general singular total-variation flows and states whose normalized gradient is not C¹."
+        ],
+        "nonvacuity": "The assumptions describe a nonempty class. For example, on Ω=(0,1)² take σ>0, u(t)=0, u₀(x,y)=2σ sin(2πx), n(x,y)=√2σ sin(2πx), and clean image u₀−n. Then the noise has mean zero and standard deviation σ, the residual has mean zero and (1/2)∫Ω(u(t)−u₀)²=σ². The normalized flux of the constant image is zero, so it is C¹ and satisfies every edge condition."
+      },
+      "semantic_review": {
+        "item_id": "rem_1",
+        "round": 5,
+        "lean_file": "rem_1.lean",
+        "accuracy": "accurate",
+        "issues": [],
+        "revision_review": {
+          "kind": "restricted_variant",
+          "acceptable": true,
+          "nonvacuous": true,
+          "conclusion_not_assumed": true,
+          "changes_complete": true,
+          "reason": "The revised statement is a substantive fixed-time consequence of the printed ROF constraints, evolution velocity, and multiplier formula. The Lean declaration uses the actual image and noise predicates, normalized spatial gradient, divergence, and formula-defined multiplier; it assumes regularity and zero edge flux needed for the integrated identities, without assuming either conclusion. Feasible examples exist, including a constant current image with smooth mean-zero sinusoidal observed residual and compatible noise. Relative to the original remark, this variant loses the suggested long-time convergence of Lambda and the identification with Rosen's full gradient-projection method; it also does not establish existence of an evolution or preservation of feasibility over time. Those losses and the added regularity and boundary restrictions are documented in the revision."
+        }
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.rem_1",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_6",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicProjectionPrerequisites.fidelity_normalization",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_7",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicDenoisingMultiplier._proof_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_2",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicProjectionPrerequisites.tangent_pythagoras",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicDenoisingMultiplier",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicProjectionPrerequisites.tangent_residual_orthogonal",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DynamicProjectionPrerequisites.tangent_mean_orthogonal",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_5",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_4",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.dynamicMultiplierTangentAtFeasibleTime._simp_1_3",
+            "theorem": true
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "ext_prop_1",
+      "source_item": {
+        "id": "ext_prop_1",
+        "type": "proposition",
+        "name": "Mean-curvature interpretation of the evolution [8,9]",
+        "statement": "We again remark that (2.5a) with \\(\\Lambda=0\\) and right part multiplied by \\(|\\nabla u|\\) was used in ref. [8] as a model for smoothing and edge detection. Following ref. [9] we note that this equation moves each level curve of \\(u\\) normal to itself with normal velocity equal to the curvature of the level surface divided by the magnitude of the gradient of \\(u\\). Our additional constraints are needed to prevent distortion and to obtain a nontrivial steady state.",
+        "depends_on": [
+          "asm_1",
+          "def_3",
+          "algo_1"
+        ]
+      },
+      "lean_file": "items/ext_prop_1.lean",
+      "sha256": "ab14ee2de650f2dd28349ee44826dec2faeeddb893e9fd6d689ac336554c7374",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "ext_prop_1",
+        "round": 13,
+        "lean_file": "ext_prop_1.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.ext_prop_1",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.imageLevelCurveCurvature",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.GradientWeightedLambdaZeroEvolution",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.GradientWeightedLambdaZeroEvolution._proof_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.mk._flat_ctor",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.EveryRegularLevelCurveMovesByCurvature",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.spacetime_differentiable",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.velocity_x",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.point_mem",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.imageSpacetimeDifferential_apply",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.imageSpatialGradientMagnitude",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.level_near",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.velocity_y",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.time_derivative",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.levelCurveNormalVelocity_eq_timeDerivative_div._simp_1_2",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.levelCurveNormalVelocity",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.gradient_ne_zero",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.rec",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.regularLevelCurve_transport_identity",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.recOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.spatial_smooth",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.meanCurvatureInterpretationOfEvolution",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.mk",
+            "theorem": false
+          },
+          {
+            "axioms": [],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.levelCurveNormalVelocity_eq_timeDerivative_div._simp_1_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.levelCurveNormalVelocity_eq_timeDerivative_div",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.IsRegularLevelCurveTrajectoryAt.casesOn",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "algo_2",
+      "source_item": {
+        "id": "algo_2",
+        "type": "algorithm",
+        "name": "Two-dimensional numerical denoising method (2.7)--(2.9)",
+        "statement": "The numerical method in two spatial dimensions is as follows. We let:\n\n\\[\nx_i=ih,\\qquad y_j=jh,\\qquad i,j=0,1,\\ldots,N,\\qquad Nh=1,\n\\tag{2.7a}\n\\]\n\n\\[\nt_n=n\\Delta t,\\qquad n=0,1,\\ldots,\n\\tag{2.7b}\n\\]\n\n\\[\nu_{ij}^n=u(x_i,y_j,t_n),\n\\tag{2.7c}\n\\]\n\n\\[\nu_{ij}^0=u_0(ih,jh)+\\sigma\\varphi(ih,jh).\n\\tag{2.7d}\n\\]\n\nThe modified initial data are chosen so that the constraints are both satisfied initially, i.e. \\(\\varphi\\) has mean zero and \\(L^2\\) norm one. The numerical approximation to (2.5), (2.6) is\n\n\\[\n\\begin{aligned}\nu_{ij}^{n+1}=u_{ij}^n+\\Delta t\\Bigg[&\\Delta_-^x\\left(\\frac{\\Delta_+^x u_{ij}^n}{\\sqrt{(\\Delta_+^x u_{ij}^n)^2+\\bigl(m(\\Delta_+^y u_{ij}^n,\\Delta_-^y u_{ij}^n)\\bigr)^2}}\\right)\\\\\n+&\\Delta_-^y\\left(\\frac{\\Delta_+^y u_{ij}^n}{\\sqrt{(\\Delta_+^y u_{ij}^n)^2+\\bigl(m(\\Delta_+^x u_{ij}^n,\\Delta_-^x u_{ij}^n)\\bigr)^2}}\\right)\\Bigg]\\\\\n&-\\Delta t\\,\\Lambda^n\\bigl(u_{ij}^n-u_0(ih,jh)\\bigr),\n\\end{aligned}\n\\tag{2.8a}\n\\]\n\nfor \\(i,j=1,\\ldots,N\\), with boundary conditions\n\n\\[\nu_{0j}^n=u_{1j}^n,\\qquad u_{Nj}^n=u_{N-1,j}^n,\\qquad u_{i0}^n=u_{i1}^n,\\qquad u_{iN}^n=u_{i,N-1}^n.\n\\tag{2.8b}\n\\]\n\nHere\n\n\\[\n\\Delta_+^x u_{ij}^n=\\frac{1}{h}(u_{i+1,j}^n-u_{ij}^n)\n\\tag{2.9a}\n\\]\n\nand similarly for \\(\\Delta_+^y u_{ij}^n\\).\n\n\\[\nm(a,b)=\\operatorname{minmod}(a,b)=\\frac{\\operatorname{sgn}a+\\operatorname{sgn}b}{2}\\min(|a|,|b|)\n\\tag{2.9b}\n\\]\n\nand \\(\\Lambda^n\\) is defined discreetly via\n\n\\[\n\\Lambda^n=-\\frac{1}{2\\sigma^2}\\sum_{i,j}\\left[\\sqrt{(\\Delta_+^x u_{ij}^n)^2+(\\Delta_+^y u_{ij}^n)^2}-\\frac{(\\Delta_+^x u_{ij}^0)(\\Delta_+^x u_{ij}^n)+(\\Delta_+^y u_{ij}^0)(\\Delta_+^y u_{ij}^n)}{\\sqrt{(\\Delta_+^x u_{ij}^n)^2+(\\Delta_+^y u_{ij}^n)^2}}\\right].\n\\tag{2.9c}\n\\]\n\nA step size restriction is imposed for stability:\n\n\\[\n\\frac{\\Delta t}{h^2}\\leq c.\n\\tag{2.9d}\n\\]",
+        "depends_on": [
+          "def_1",
+          "asm_1",
+          "def_3",
+          "algo_1",
+          "prop_2"
+        ]
+      },
+      "lean_file": "items/algo_2.lean",
+      "sha256": "33910499c78d0ef87f6571f2b0b32902989d5da1aac821513aefe9d67fdfd42e",
+      "source_relation": "restricted_variant",
+      "revision": {
+        "item_id": "algo_2",
+        "original_statement_sha256": "591c17f31bb3f82b5045f83de99fd6dff1616fd1690ff305e8b486b5d54646cd",
+        "kind": "restricted_variant",
+        "revised_statement": "A corrected finite-grid variant of the two-dimensional method (2.7)--(2.9) is specified as follows. Let N be an integer at least 2, h>0, Nh=1, Δt>0, σ>0, and Δt/h²≤c. Let the observed image u₀, clean image, and noise obey the standing white-noise model, and let φ on the unit square have mean zero and L² norm one. Put x_i=ih, y_j=jh, t_n=nΔt and U^n_{ij}=u(t_n,x_i,y_j) for 0≤i,j≤N. Initialize every physical node by U⁰_{ij}=u₀(x_i,y_j)+√2 σ φ(x_i,y_j), and assume these sampled initial values satisfy all four adjacent-node boundary-copy equalities. At every n, copy U^n_{0j}=U^n_{1j}, U^n_{Nj}=U^n_{N−1,j}, U^n_{i0}=U^n_{i1}, and U^n_{iN}=U^n_{i,N−1}. Define Δ⁺_x U_{ij}=(U_{i+1,j}−U_{ij})/h and Δ⁻_x U_{ij}=(U_{ij}−U_{i−1,j})/h, with analogous y differences. Set m(a,b)=(sgn a+sgn b) min(|a|,|b|)/2. Define Q(a,d)=a/d when d≠0 and Q(a,0)=0. At 0≤i<N and 1≤j<N set F^x_{ij}=Q(Δ⁺_x U^n_{ij}, sqrt((Δ⁺_x U^n_{ij})²+m(Δ⁺_y U^n_{ij},Δ⁻_y U^n_{ij})²)); at 1≤i<N and 0≤j<N set F^y_{ij}=Q(Δ⁺_y U^n_{ij}, sqrt((Δ⁺_y U^n_{ij})²+m(Δ⁺_x U^n_{ij},Δ⁻_x U^n_{ij})²)). For each n define G_{ij}=(Δ⁺_x U^n_{ij},Δ⁺_y U^n_{ij}), A_{ij}=(Δ⁺_x U⁰_{ij},Δ⁺_y U⁰_{ij}), and Λ^n=−h²/(2σ²) Σ_{0≤i,j<N} [|G_{ij}|−Q(A_{ij}·G_{ij},|G_{ij}|)]. The interior update is U^{n+1}_{ij}=U^n_{ij}+Δt(Δ⁻_x F^x_{ij}+Δ⁻_y F^y_{ij})−Δt Λ^n(U^n_{ij}−u₀(x_i,y_j)). Here the backward differences of fluxes use the same factor 1/h. This specifies a relation on sampled states; it asserts no convergence, stability theorem, or exact preservation of a discrete fidelity constraint.",
+        "changes": [
+          {
+            "before": "N is not bounded below beyond Nh=1; the update is indexed through N.",
+            "after": "N≥2 and the Euler stencil updates only 1≤i,j<N; nodes at 0 and N are copied from adjacent nodes.",
+            "reason": "The printed update at N needs values at N+1, while the stated boundary copies provide no such ghost values."
+          },
+          {
+            "before": "U⁰=u₀+σφ with ||φ||₂=1, alongside a half-squared fidelity target σ².",
+            "after": "U⁰=u₀+√2 σφ while retaining ||φ||₂=1 and the target σ².",
+            "reason": "The literal amplitude yields half-squared residual σ²/2; the selected amplitude yields σ²."
+          },
+          {
+            "before": "No compatibility condition is stated between initialization at all nodes and boundary copies at time zero.",
+            "after": "The sampled initial values must satisfy each of the four boundary-copy equations.",
+            "reason": "Otherwise the initial and boundary equations can contradict one another."
+          },
+          {
+            "before": "The multiplier sum has no specified spatial range or quadrature weight; the extracted scaled-difference formula has prefactor −1/(2σ²).",
+            "after": "The sum is over 0≤i,j<N with cell weight h² and scaled differences, yielding prefactor −h²/(2σ²).",
+            "reason": "This fixes a finite range and converts the source review's printed unscaled-increment prefactor −h/(2σ²) to scaled increments. The selected range and weight are variant choices, not established author intent."
+          },
+          {
+            "before": "Flux and multiplier quotients are undefined at zero discrete gradient in the mathematical statement.",
+            "after": "Every quotient with zero denominator is assigned value zero.",
+            "reason": "The recurrence then has defined values at flat regions; copied boundaries can force such regions."
+          }
+        ],
+        "evidence": [
+          "Supplied item text, (2.7d) and (2.3c): unit L² normalization and amplitude σ imply half-squared residual σ²/2 by direct algebra, conflicting with the target σ² for σ>0.",
+          "Supplied source review of Rudin, Osher and Fatemi (1992), printed pp. 261–262, equations (2.8a), (2.9a), (2.9c): the printed differences are unscaled, the flux-divergence coefficient is Δt/h, and the multiplier coefficient is −h/(2σ²). Positive scaling of minmod gives the displayed scaled-difference conversion.",
+          "Supplied final semantic feedback, round 4: the unbounded multiplier sum, N+1 endpoint samples, and zero-gradient denominators are source gaps.",
+          "Mathematical deduction: for every finite set S and h>0, the multiplier bracket is homogeneous of degree one in its two increment vectors, including the selected zero quotient; hence −h times the unscaled sum equals −h² times the scaled sum.",
+          "Supplied source review notes that symmetric y-flux, lower-y boundary, and deletion of an undefined k are proposed printed-formula corrections, not author-certified errata. The extracted item already uses those symmetric formulas."
+        ],
+        "limitations": [
+          "The exact spatial summation range and quadrature weight in the original paper remain undetermined; this rectangle is a selected restricted variant.",
+          "The source does not choose the zero-gradient quotient value or an endpoint stencil, so this convention and interior-only update do not certify the literal full-scope algorithm.",
+          "The original printed y-flux, lower-y boundary, and multiplier numerator have additional discrepancies identified in the supplied source review; this variant follows the symmetric extracted formulas and keeps time-zero increments distinct from observed-image increments.",
+          "Continuous initial normalization does not imply an exact discrete quadrature constraint; no discrete constraint preservation, convergence, or stability conclusion is claimed."
+        ],
+        "nonvacuity": "The restrictions allow nonempty data: choose any N≥2 and h=1/N, a positive time step below a chosen c h², and smooth mean-zero unit-L² image/noise and perturbation profiles whose sampled values obey the boundary copies (for example a suitably normalized cos(2πNx) profile is constant at grid nodes). The chosen zero quotient makes flat sampled states admissible."
+      },
+      "semantic_review": {
+        "item_id": "algo_2",
+        "round": 5,
+        "lean_file": "algo_2.lean",
+        "accuracy": "accurate",
+        "issues": [],
+        "revision_review": {
+          "kind": "restricted_variant",
+          "acceptable": true,
+          "nonvacuous": true,
+          "conclusion_not_assumed": true,
+          "changes_complete": true,
+          "reason": "The public configuration and method fields encode the revised finite-grid relation with N >= 2, h > 0, Nh = 1, positive time step and sigma, the white-noise model, mean-zero unit-L2 perturbation, sqrt(2) sigma initial amplitude, compatible copied boundaries, interior-only Euler update, and the stated scaled differences, minmod, zero-quotient fluxes, and h^2-weighted multiplier over 0 <= i,j < N. These conditions admit data, including flat sampled states with compatible smooth perturbations, and no field assumes a convergence or fidelity-preservation conclusion. Relative to the original paper claim, the revision changes the initial amplitude, limits the update to interior nodes, fixes a rectangular multiplier range and cell weight, adds initial boundary compatibility, and selects zero for singular quotients. It is accepted only as that documented finite-grid variant; the original endpoint update, unbounded summation convention, and unspecified singular values are outside its scope."
+        }
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.casesOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_6",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.sampling",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.boundary_left",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_5",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.noConfusionType",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.clean",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_6",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingZeroQuotient",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.rec",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_minmod_zero_right",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mk.inj",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingFluxX",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mesh_positive",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingBackwardX",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.time_step_positive",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingSamplingTime",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod._sizeOf_1",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.update",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.boundary_right",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mk",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.initial_boundary_compatible",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.mk.sizeOf_spec",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.mk.inj",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_3",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.boundary_bottom",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.observed",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_perturbation_sq_integral_one",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.N",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mk._flat_ctor",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_6",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.recOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_7",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingIterationStep",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingForwardX",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_2",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.sigma",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.recOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_initial_mean",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.mk._flat_ctor",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_minmod_zero_left",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingMinmod",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.initial_condition",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingMultiplierBracket",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.casesOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.perturbation_l2_norm_one",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.stabilityConstant",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState._sizeOf_1",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.ctorIdx",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mesh_identity",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_literal_initial_fidelity_ne",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.rec",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingGridCoordinate",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingFluxY",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.mk._flat_ctor",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_3",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_initial_half_residual",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_4",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.mk.sizeOf_spec",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.perturbation_memLp",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig._sizeOf_1",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mk.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.rec",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod._sizeOf_inst",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_3",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.dt",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.perturbation_mean_zero",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_2",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.stability_restriction",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState._sizeOf_inst",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_7",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.boundary_top",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.values",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_5",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.noise_statistics",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingSummationSites",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.image",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mk.injEq",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.mk.inj",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_4",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.noConfusionType",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.noConfusionType",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_2",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale._simp_1_7",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.N_ge_two",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingMinmod.eq_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.mk",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.perturbation",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingMinmod._proof_1",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.mk.sizeOf_spec",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.mk.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_flux_scale",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.recOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.mk.noConfusion",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.noise",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.casesOn",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale._simp_1_4",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingDiscreteMultiplier",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.ctorIdx",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.ctorIdx",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.mk.injEq",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_scale",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.mk",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig._sizeOf_inst",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingConfig.h",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.DenoisingGridState.mk.injEq",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingBackwardY",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_corrected_initial_fidelity",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.TwoDimensionalDenoisingMethod.state",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoisingForwardY",
+            "theorem": false
+          },
+          {
+            "axioms": [
+              "propext"
+            ],
+            "name": "_private.TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.algo_2.0.RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_multiplier_bracket_scale._simp_1_5",
+            "theorem": true
+          },
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.denoising_minmod_scale",
+            "theorem": true
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "def_4",
+      "source_item": {
+        "id": "def_4",
+        "type": "definition",
+        "name": "Signal-to-noise ratio (3.1)",
+        "statement": "Signal to noise ratio (SNR) is defined by:\n\n\\[\n\\mathrm{SNR}=\\frac{\\sum_{i,j}(u_{ij}-\\bar u)^2}{\\sum_{i,j}(n_{ij})^2},\n\\tag{3.1}\n\\]\n\nwhere \\(\\bar u\\) is the mean of the signal \\(u_{ij}\\) and \\(n_{ij}\\) is the noise.",
+        "depends_on": [
+          "def_1"
+        ]
+      },
+      "lean_file": "items/def_4.lean",
+      "sha256": "6fa14f4eed7a7e786f47cfececc98a80213d20539813c4f89426610f862d4310",
+      "source_relation": "original",
+      "revision": null,
+      "semantic_review": {
+        "item_id": "def_4",
+        "round": 2,
+        "lean_file": "def_4.lean",
+        "accuracy": "accurate",
+        "issues": []
+      },
+      "kernel_axiom_audit": {
+        "status": "passed",
+        "module": "TheoremLib.Rudin_Osher_Fatemi_Nonlinear_Total_Variation_Based_Noise_Removal_1992.items.def_4",
+        "declarations": [
+          {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "name": "RudinOsherFatemiNonlinearTotalVariationBasedNoiseRemoval1992.signalToNoiseRatio",
+            "theorem": false
+          }
+        ],
+        "forbidden": [],
+        "reason": ""
+      }
+    }
+  ]
+}

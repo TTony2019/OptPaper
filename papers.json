@@ -1,0 +1,122 @@
+{
+  "Abbas_Dynamical_systems_and_forward_backward_algorithms_2015": {
+    "title": "Dynamical systems and forward-backward algorithms associated with the sum of a convex subdifferential and a monotone cocoercive operator",
+    "authors": "Boushra Abbas, Hédy Attouch",
+    "year": 2015
+  },
+  "Alvarez_A_second_order_gradient_like_dissipative_dynamical_system_with_Hessian_driven_damping_2002": {
+    "title": "A second-order gradient-like dissipative dynamical system with Hessian-driven damping. Application to optimization and mechanics",
+    "authors": "F. Alvarez, H. Attouch, J. Bolte, P. Redont",
+    "year": 2002
+  },
+  "Alvarez_Attouch_Inertial_proximal_maximal_monotone_operators_2001": {
+    "title": "An Inertial Proximal Method for Maximal Monotone Operators via Discretization of a Nonlinear Oscillator with Damping",
+    "authors": "Felipe Alvarez, Hedy Attouch",
+    "year": 2001
+  },
+  "Alvarez_Minimizing_property_second_order_dissipative_2000": {
+    "title": "ON THE MINIMIZING PROPERTY OF A SECOND ORDER DISSIPATIVE SYSTEM IN HILBERT SPACES",
+    "authors": "FELIPE ALVAREZ",
+    "year": 2000
+  },
+  "Alvarez_Weak_Convergence_of_a_Relaxed_and_Inertial_Hybrid_Projection_Proximal_Point_Algorithm_for_Maximal_Monotone_Operators_in_Hilbert_Space_2004": {
+    "title": "Weak Convergence of a Relaxed and Inertial Hybrid Projection-Proximal Point Algorithm for Maximal Monotone Operators in Hilbert Space",
+    "authors": "Felipe Alvarez",
+    "year": 2004
+  },
+  "Attouch_A_DYNAMICAL_APPROACH_TO_AN_INERTIAL_FORWARD_BACKWARD_ALGORITHM_FOR_CONVEX_MINIMIZATION_2014": {
+    "title": "A DYNAMICAL APPROACH TO AN INERTIAL FORWARD-BACKWARD ALGORITHM FOR CONVEX MINIMIZATION",
+    "authors": "HÉDY ATTOUCH, JUAN PEYPOUQUET, PATRICK REDONT",
+    "year": 2014
+  },
+  "Attouch_Adly_Dry_friction_dynamics_2023": {
+    "title": "Accelerated dynamics with dry friction via time scaling and averaging of doubly nonlinear evolution equations",
+    "authors": "Samir Adly, Hedy Attouch",
+    "year": 2023
+  },
+  "Attouch_AitMansour_Mazgouri_Monotone_stability_2024": {
+    "title": "SECOND ORDER DYNAMICAL SYSTEMS GOVERNED BY MAXIMALLY MONOTONE OPERATORS: QUANTITATIVE STABILITY",
+    "authors": "Mohamed Ait Mansour, Hedy Attouch, Zakaria Mazgouri",
+    "year": 2024
+  },
+  "Attouch_FINITE_CONVERGENCE_OF_PROXIMAL_GRADIENT_INERTIAL_ALGORITHMS_COMBINING_DRY_FRICTION_WITH_HESSIAN_DRIVEN_DAMPING_2020": {
+    "title": "FINITE CONVERGENCE OF PROXIMAL-GRADIENT INERTIAL ALGORITHMS COMBINING DRY FRICTION WITH HESSIAN-DRIVEN DAMPING",
+    "authors": "SAMIR ADLY, HEDY ATTOUCH",
+    "year": 2020
+  },
+  "Attouch_Fast_convex_optimization_via_a_third_order_in_time_evolution_equation_TOGES_V_an_improved_version_of_TOGES_2022": {
+    "title": "Fast convex optimization via a third-order in time evolution equation: TOGES-V an improved version of TOGES*",
+    "authors": "Hedy Attouch, Zaki Chbani, Hassan Riahi",
+    "year": 2024
+  },
+  "Attouch_RATE_OF_CONVERGENCE_OF_THE_NESTEROV_ACCELERATED_GRADIENT_METHOD_IN_THE_SUBCRITICAL_CASE_alpha_leq_3_2017": {
+    "authors": "HEDY ATTOUCH, ZAKI CHBANI, HASSAN RIAHI",
+    "title": "RATE OF CONVERGENCE OF THE NESTEROV ACCELERATED GRADIENT METHOD IN THE SUBCRITICAL CASE $\\alpha \\leq 3$",
+    "year": 2017
+  },
+  "Attouch_Redont_A_New_Class_of_Alternating_Proximal_Minimization_Algorithms_with_Costs_to_Move_2007": {
+    "title": "A New Class of Alternating Proximal Minimization Algorithms with Costs-to-Move",
+    "authors": "H. Attouch, P. Redont, A. Soubeyran",
+    "year": 2007
+  },
+  "Baji_Cabot_An_Inertial_Proximal_Algorithm_with_Dry_Friction_2006": {
+    "title": "An Inertial Proximal Algorithm with Dry Friction: Finite Convergence Results",
+    "authors": "Bruno Baji, Alexandre Cabot",
+    "year": 2006
+  },
+  "Beck_Teboulle_FISTA_2009": {
+    "title": "A Fast Iterative Shrinkage-Thresholding Algorithm for Linear Inverse Problems",
+    "authors": "Amir Beck, Marc Teboulle",
+    "year": 2009
+  },
+  "Bot_Csetnek_An_Inertial_Tseng_s_Type_Proximal_Algorithm_for_Nonsmooth_and_Nonconvex_Optimization_Problems_2015": {
+    "title": "An Inertial Tseng's Type Proximal Algorithm for Nonsmooth and Nonconvex Optimization Problems",
+    "authors": "Radu Ioan Bo?, Ern? Robert Csetnek",
+    "year": 2015
+  },
+  "Burachik_Iusem_Svaiter_Enlargements_maximal_monotone_operators_1997": {
+    "authors": "Regina S. Burachik, Alfredo N. Iusem, B. F. Svaiter",
+    "title": "Enlargement of Monotone Operators with Applications to Variational Inequalities",
+    "year": 1997
+  },
+  "Burachik_Svaiter_Robustness_HPE_2001": {
+    "title": "Robustness of the Hybrid Extragradient-Proximal Point Algorithm",
+    "authors": "R. S. Burachik, S. Scheimberg, B.F. Svaiter",
+    "year": 2001
+  },
+  "Dong_A_strong_convergence_result_involving_an_inertial_forward_backward_algorithm_for_monotone_inclusions_2017": {
+    "title": "A strong convergence result involving an inertial forward-backward algorithm for monotone inclusions",
+    "authors": "Qiaoli Dong, Dan Jiang, Prasit Cholamjiak, Yekini Shehu",
+    "year": 2017
+  },
+  "Guler_New_proximal_point_algorithms_convex_minimization_1992": {
+    "title": "NEW PROXIMAL POINT ALGORITHMS FOR CONVEX MINIMIZATION*",
+    "authors": "OSMAN GÜLER",
+    "year": 1992
+  },
+  "Lorenz_Pock_An_Inertial_Forward_Backward_Algorithm_for_Monotone_Inclusions_2015": {
+    "title": "An Inertial Forward-Backward Algorithm for Monotone Inclusions",
+    "authors": "Dirk A. Lorenz, Thomas Pock",
+    "year": 2014
+  },
+  "Moudafi_Inertial_Proximal_Method_for_Mixed_Quasi_Variational_Inequalities_2003": {
+    "authors": "Noor, Akhter, and Noor",
+    "title": "Inertial Proximal Methods for Mixed Quasivariational Inequalities",
+    "year": 2003
+  },
+  "Moudafi_Oliny_Splitting_inertial_proximal_monotone_operators": {
+    "title": "Convergence of a splitting inertial proximal method for monotone operators",
+    "authors": "A. Moudafi, M. Oliny",
+    "year": 2002
+  },
+  "Nesterov_Accelerated_gradient_1983": {
+    "title": "A METHOD OF SOLVING A CONVEX PROGRAMMING PROBLEM WITH CONVERGENCE RATE $O(1/k^{2})$",
+    "authors": "YU. E. NESTEROV",
+    "year": 1983
+  },
+  "Osher_Sethian_Fronts_Propagating_with_Curvature_Dependent_Speed_1988": {
+    "authors": "Stanley Osher, James A. Sethian",
+    "title": "Fronts Propagating with Curvature Dependent Speed: Algorithms Based on Hamilton-Jacobi Formulations",
+    "year": 1988
+  }
+}

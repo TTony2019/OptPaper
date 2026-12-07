@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "paper_name": "Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024",
+  "items": [
+    {
+      "id": "ext_def_1",
+      "source_item": {
+        "type": "definition",
+        "statement": "For a differentiable function $f:mathcal H\tomathbb R$ and $Lgeq0$, the gradient $\\nabla f$ is $L$-Lipschitz continuous if, for all $x,yinmathcal H$, $$\\|\\nabla f(x)-\\nabla f(y)\\|\\leq L\\|x-y\\|.$$",
+        "name": "Lipschitz continuous gradient",
+        "id": "ext_def_1",
+        "proof": null,
+        "depends_on": []
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "IsLipschitzGradient"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/ext_def_1.lean",
+      "sha256": "becd47cae9452dc0625d89fc96bfef772658f7e778e65d3e46d8a27b7fa4ea49",
+      "dependency_sha256": {},
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "ext_def_2",
+      "source_item": {
+        "type": "definition",
+        "statement": "If $f$ is $\\mathcal C^3$ on $\\mathcal H$, then $\\nabla^2f(x):\\mathcal H\\to\\mathcal H$ denotes the derivative of $\\nabla f$ at $x$, and $\\nabla^3f(x):\\mathcal H\\times\\mathcal H\\to\\mathcal H$ its derivative. For every $\\mathcal C^2$ curve $X$, $$\\frac{\\mathrm d^2}{\\mathrm dt^2}(\\nabla f\\circ X)=\\nabla^3f(X)(\\dot X,\\dot X)+\\nabla^2f(X)\\ddot X.$$",
+        "name": "Higher derivatives along a trajectory",
+        "id": "ext_def_2",
+        "proof": null,
+        "depends_on": [
+          "ext_def_1"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "IsConvexSmoothMinimization",
+        "IsC3Objective",
+        "HigherDerivativesAlong",
+        "Comparative2024.higherDerivativesAlong"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/ext_def_2.lean",
+      "sha256": "efb07c9f8b6ce001597b7e0e89964bd2a30cd24fcc686fa487bc530f47273776",
+      "dependency_sha256": {
+        "ext_def_1": "becd47cae9452dc0625d89fc96bfef772658f7e778e65d3e46d8a27b7fa4ea49"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "ext_def_3",
+      "source_item": {
+        "type": "definition",
+        "statement": "Given a discrete scheme with temporal step $h$, its high-resolution ODE of order $p$ is the formal continuous equation obtained by substituting $x_k=X(t_k)$, Taylor expanding in $h$, retaining all terms through order $h^p$, and discarding the remainder $\\mathcal O(h^{p+1})$. The case $p=2$ with $s=h^2$ is called the super-resolution ODE in this paper.",
+        "name": "High-resolution ODE truncation",
+        "id": "ext_def_3",
+        "proof": null,
+        "depends_on": []
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "ComparativeTaylor.Jet2",
+        "ComparativeTaylor.scale",
+        "ComparativeTaylor.evaluate",
+        "ComparativeTaylor.scale_remainder",
+        "ComparativeTaylor.actual_taylor_remainder"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/ext_def_3.lean",
+      "sha256": "fd2cdb6666864b190b91c708970249c851f6824ecb8db412c932c60019f5fcc9",
+      "dependency_sha256": {},
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "algo_1",
+      "source_item": {
+        "type": "algorithm",
+        "statement": "was introduced in [9]. An appropriate temporal discretized version of this ODE with step-size s > 0 gives the scheme $(\\mathrm{NAG})_{\\alpha}$ , that we denote (NAG) for simplicity, and which reads\n\n$$\n\\left\\{ \\begin{array}{l} y _ {k} = x _ {k} + \\left(1 - \\frac {\\alpha}{k}\\right) (x _ {k} - x _ {k - 1}) \\\\ x _ {k + 1} = y _ {k} - s \\nabla f (y _ {k}). \\end{array} \\right. \\tag {NAG}\n$$",
+        "name": "NAG",
+        "id": "algo_1",
+        "proof": null,
+        "depends_on": []
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "IsNAG"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/algo_1.lean",
+      "sha256": "2a88c41c3971e3ea40b31ee8c2b83645855519147c945e56b96e9ec962594086",
+      "dependency_sha256": {},
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "thm_1",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 2.1: Let $f:\\mathcal{H}\\to\\mathbb{R}$ be a $\\mathcal{C}^{1}$ convex function whose gradient $\\nabla f$ is $L$ -Lipschitz continuous, and $S:=\\operatorname{argmin}_{\\mathcal{H}}(f)\\neq\\emptyset$ . Let $x^{\\star}\\in S$ . Take $\\alpha\\geq3$ , and $s\\in]0,1/L[$ . Let $(x_{k})_{k\\in\\mathbb{N}}$ be a sequence generated by the (NAG) algorithm. Set $t_{k}=\\frac{k-1}{\\alpha-1}$ , and define, for each integer $k\\geq1$\n\n$$\nE _ {k} := t _ {k} ^ {2} \\left(f (x _ {k}) - \\min _ {\\mathcal {H}} f\\right) + \\frac {1}{2 s} \\| x _ {k - 1} - x ^ {\\star} + t _ {k} (x _ {k} - x _ {k - 1}) \\| ^ {2}.\n$$\n\nThen, the sequence $(E_k)_{k\\in \\mathbb{N}}$ is nonincreasing, and as $k\\to +\\infty$\n\n$$\n\\begin{array}{l} f (x _ {k}) - \\min _ {\\mathcal {H}} f = \\mathcal {O} \\left(\\frac {1}{k ^ {2}}\\right), \\quad \\| x _ {k} - x _ {k - 1} \\| = \\mathcal {O} \\left(\\frac {1}{k}\\right), \\\\ \\sum_ {k \\in \\mathbb {N}} k ^ {2} \\| \\nabla f (x _ {k}) \\| ^ {2} <   + \\infty . \\\\ \\end{array}\n$$\n\nIn addition, when $\\alpha > 3$ ,\n\n$$\nf (x _ {k}) - \\min f = o \\left(\\frac {1}{k ^ {2}}\\right), \\quad \\| x _ {k} - x _ {k - 1} \\| = o \\left(\\frac {1}{k}\\right), \\quad a n d \\quad w \\text {-lim} x _ {k} = x ^ {\\star} \\in S,\n$$\n\nwhere w-lim stands for the weak limit.",
+        "name": "Theorem 2.1",
+        "id": "thm_1",
+        "proof": "",
+        "depends_on": [
+          "algo_1",
+          "ext_def_1",
+          "ext_def_2"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "nag_convergence_theorem"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/thm_1.lean",
+      "sha256": "c66670ea615b43abda60fee6cd1704c889911a641bbcf49decc7e018bc86c364",
+      "dependency_sha256": {
+        "support_bridge": "a4af222457e5ad022756041306faa170bb0766d3ff35221be762d0367b98f1ef",
+        "support_ext_thm_1": "a3cb60bc0885f6486a85977424fb5be22a60af120344d2b997be4dd22e0e920b",
+        "support_thm_6": "e82a7ba2d22586aa5d13a62053622500ae013914ce8cc9f67fb93043dbd09470"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "thm_2",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 2.2: Assume that $f$ is $\\mathcal{C}^3$ . The super-resolution ODE with temporal step-size $\\sqrt{s}$ of (NAG) gives the inertial dynamic with Hessian driven damping\n\n$$\n\\begin{array}{l} \\ddot {X} (t) + \\frac {\\alpha}{t} \\dot {X} (t) + \\sqrt {s} \\nabla^ {2} f (X (t)) \\dot {X} (t) + \\left(1 + \\frac {\\alpha \\sqrt {s}}{2 t}\\right) \\nabla f (X (t)) \\\\ + \\frac {s}{2} \\left(\\frac {1}{6} X ^ {(4)} (t) + \\frac {\\alpha}{3 t} \\dddot {X} (t) - \\frac {\\alpha}{t} \\nabla^ {2} f (X (t)) \\dot {X} (t) - \\nabla^ {2} f (X (t)) \\ddot {X} (t)\\right) \\\\ \\left. + \\nabla^ {3} f (X (t)) (\\dot {X} (t), \\dot {X} (t))\\right) = 0. \\tag {2} \\\\ \\end{array}\n$$\n\nWhen neglecting the terms of order higher or equal to 2 in (2), we recover the high-resolution ODE of (NAG) of order 1 which was obtained in [25], namely\n\n$$\n\\ddot {X} (t) + \\frac {\\alpha}{t} \\dot {X} (t) + \\sqrt {s} \\nabla^ {2} f (X (t)) \\dot {X} (t) + \\left(1 + \\frac {\\alpha \\sqrt {s}}{2 t}\\right) \\nabla f (X (t)) = 0. \\tag {3}\n$$",
+        "name": "Theorem 2.2",
+        "id": "thm_2",
+        "proof": "Proof: First write (NAG) equivalently as\n\n$$\nx _ {k + 1} = x _ {k} + \\left(1 - \\frac {\\alpha}{k}\\right) (x _ {k} - x _ {k - 1}) - s \\nabla f \\left(x _ {k} + \\left(1 - \\frac {\\alpha}{k}\\right) (x _ {k} - x _ {k - 1})\\right).\n$$\n\nThus, with $s = h^2$ , this is also equivalent to\n\n$$\n\\frac {x _ {k + 1} - 2 x _ {k} + x _ {k - 1}}{h ^ {2}} + \\frac {\\alpha}{k h} \\frac {x _ {k} - x _ {k - 1}}{h} + \\nabla f (y _ {k}) = 0. \\tag {4}\n$$\n\nFor each $k \\in N$ , let $t_{k} := h(k + c)$ for a real parameter c to be adjusted later. We use the ansatz that $x_{k} = X(t_{k})$ , where $t \\mapsto X(t)$ is a smooth enough curve defined for $t \\geq t_{0} > 0$ . Indeed, we know that such a smooth curve exists by, for example, taking a solution trajectory of the continuous dynamic (AVD $_{a}$ ). Our goal is to find a dynamic that best reflects the properties of the algorithm (NAG). Expanding the various quantities involved in (NAG) in powers of h, when h is close to zero, we obtain\n\n$$\n\\begin{array}{l} X (t _ {k} + h) = X (t _ {k}) + h \\dot {X} (t _ {k}) + \\frac {1}{2} h ^ {2} \\ddot {X} (t _ {k}) + \\frac {1}{6} h ^ {3} \\dddot {X} (t _ {k}) + \\frac {1}{2 4} h ^ {4} X ^ {(4)} (t _ {k}) \\\\ + \\frac {1}{1 2 0} h ^ {5} X ^ {(5)} \\left(t _ {k}\\right) + \\mathcal {O} \\left(h ^ {6}\\right) (5) \\\\ X (t _ {k} - h) = X (t _ {k}) - h \\dot {X} (t _ {k}) + \\frac {1}{2} h ^ {2} \\ddot {X} (t _ {k}) - \\frac {1}{6} h ^ {3} \\dddot {X} (t _ {k}) + \\frac {1}{2 4} h ^ {4} X ^ {(4)} (t _ {k}) \\\\ - \\frac {1}{1 2 0} h ^ {5} X ^ {(5)} (t _ {k}) + \\mathcal {O} (h ^ {6}) (6) \\\\ \\end{array}\n$$\n\nwhere $X^{(p)}$ stands for the $p$ -order time derivative of $X$ . According to $x_{k+1} = X(t_k + h)$ and $x_{k-1} = X(t_k - h)$ , by adding (5) and (6), we obtain\n\n$$\n\\frac {x _ {k + 1} - 2 x _ {k} + x _ {k - 1}}{h ^ {2}} = \\ddot {X} (t _ {k}) + \\frac {1}{1 2} h ^ {2} X ^ {(4)} (t _ {k}) + \\mathcal {O} (h ^ {4}).\n$$\n\nMoreover, (6) gives\n\n$$\n\\frac {x _ {k} - x _ {k - 1}}{h} = \\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k}) + \\frac {1}{6} h ^ {2} \\dddot {X} (t _ {k}) - \\frac {1}{2 4} h ^ {3} X ^ {(4)} (t _ {k}) + \\mathcal {O} (h ^ {4}).\n$$\n\nWe also have\n\n$$\n\\begin{array}{l} \\nabla f (y _ {k}) = \\nabla f \\left(x _ {k} + h \\left(1 - \\frac {\\alpha}{k}\\right) \\frac {x _ {k} - x _ {k - 1}}{h}\\right) \\\\ = \\nabla f \\left(X (t _ {k}) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k}) + \\mathcal {O} (h ^ {2})\\right)\\right) \\\\ = \\nabla f \\left(X (t _ {k}) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {3})\\right) \\\\ = \\nabla f (X (t _ {k})) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\nabla^ {2} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\frac {1}{2} h ^ {2} \\left(1 - \\frac {\\alpha}{k}\\right) ^ {2} \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k}), \\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\mathcal {O} (h ^ {3}) \\\\ = \\nabla f (X (t _ {k})) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\nabla^ {2} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\frac {1}{2} h ^ {2} \\left(1 - \\frac {\\alpha}{k}\\right) ^ {2} \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {3}). \\\\ \\end{array}\n$$\n\nPlugging the above results into (4), we obtain\n\n$$\n\\begin{array}{l} \\ddot {X} (t _ {k}) + \\frac {1}{1 2} h ^ {2} X ^ {(4)} (t _ {k}) + \\frac {\\alpha}{k h} \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k}) + \\frac {1}{6} h ^ {2} \\dddot {X} (t _ {k}) - \\frac {1}{2 4} h ^ {3} X ^ {(4)} (t _ {k})\\right) \\\\ + \\nabla f (X (t _ {k})) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\nabla^ {2} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\frac {1}{2} h ^ {2} \\left(1 - \\frac {\\alpha}{k}\\right) ^ {2} \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {2}) = 0. \\\\ \\end{array}\n$$\n\nEquivalently,\n\n$$\n\\begin{array}{l} \\frac {h ^ {2}}{1 2} \\left(1 - \\frac {\\alpha}{2 k}\\right) X ^ {(4)} (t _ {k}) + \\frac {\\alpha h}{6 k} \\dddot {X} (t _ {k}) + \\left(1 - \\frac {\\alpha}{2 k}\\right) \\ddot {X} (t _ {k}) + \\frac {\\alpha}{k h} \\dot {X} (t _ {k}) + \\nabla f (X (t _ {k})) \\\\ + h \\left(1 - \\frac {\\alpha}{k}\\right) \\nabla^ {2} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ \\end{array}\n$$\n\n$$\n+ \\frac {1}{2} h ^ {2} \\left(1 - \\frac {\\alpha}{k}\\right) ^ {2} \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {3}) = 0.\n$$\n\nDividing by $\\left(1 - \\frac{\\alpha}{2k}\\right)$ gives\n\n$$\n\\begin{array}{l} \\frac {h ^ {2}}{1 2} X ^ {(4)} (t _ {k}) + \\frac {\\alpha h ^ {2}}{6 h \\left(k - \\frac {\\alpha}{2}\\right)} \\dddot {X} (t _ {k}) + \\ddot {X} (t _ {k}) + \\frac {\\alpha}{h \\left(k - \\frac {\\alpha}{2}\\right)} \\dot {X} (t _ {k}) \\\\ + \\left(1 + \\frac {\\alpha h}{2 h \\left(k - \\frac {\\alpha}{2}\\right)}\\right) \\nabla f (X (t _ {k})) \\\\ + h \\left(1 - \\frac {\\frac {\\alpha h}{2}}{h \\left(k - \\frac {\\alpha}{2}\\right)}\\right) \\nabla^ {2} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\frac {1}{2} h ^ {2} \\left(1 - \\frac {\\alpha}{k}\\right) \\left(1 - \\frac {\\frac {\\alpha h}{2}}{h \\left(k - \\frac {\\alpha}{2}\\right)}\\right) \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\n[Since $h(k-\\alpha/2)=t_k$, every denominator $h(k-\\alpha/2)$ becomes $t_k$, while $1/k=\\alpha h/(2t_k+\\alpha h)$. This is the change of variables used to rewrite all coefficients below.]\n\nSet $c = -\\frac{\\alpha}{2}$ and thus $t_k := h(k - \\frac{\\alpha}{2})$ . We obtain\n\n$$\n\\begin{array}{l} \\frac {h ^ {2}}{1 2} X ^ {(4)} (t _ {k}) + \\frac {\\alpha h ^ {2}}{6 t _ {k}} \\dddot {X} (t _ {k}) + \\ddot {X} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {X} (t _ {k}) + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla f (X (t _ {k})) \\\\ + h \\left(1 - \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla^ {2} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\frac {1}{2} h ^ {2} \\left(1 - \\frac {\\alpha h}{t _ {k} + \\frac {\\alpha h}{2}}\\right) \\left(1 - \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\n[Expand $(1-\\alpha h/(t_k+\\alpha h/2))(1-\\alpha h/(2t_k))=1+\\mathcal O(h)$; after multiplication by $h^2$, its correction is $\\mathcal O(h^3)$. Likewise, distribute $h(1-\\alpha h/(2t_k))$ and discard only terms of order at least $h^3$.]\n\nKeeping only the terms of order less than or equal to 2 we obtain\n\n$$\n\\begin{array}{l} \\frac {h ^ {2}}{1 2} X ^ {(4)} (t _ {k}) + \\frac {\\alpha h ^ {2}}{6 t _ {k}} \\dddot {X} (t _ {k}) + \\ddot {X} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {X} (t _ {k}) + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla f (X (t _ {k})) \\\\ + h \\left(1 - \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) - \\frac {h ^ {2}}{2} \\nabla^ {2} f (X (t _ {k})) \\ddot {X} (t _ {k}) \\\\ + \\frac {h ^ {2}}{2} \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\nEquivalently\n\n$$\n\\begin{array}{l} \\ddot {X} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {X} (t _ {k}) + \\left(1 + \\frac {\\alpha \\sqrt {s}}{2 t _ {k}}\\right) \\nabla f (X (t _ {k})) + \\sqrt {s} \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t) \\\\ + \\frac {s}{2} \\left(\\frac {1}{6} X ^ {(4)} (t _ {k}) + \\frac {\\alpha}{3 t _ {k}} \\dddot {X} (t _ {k}) - \\frac {\\alpha}{t _ {k}} \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) \\right. \\\\ \\left. - \\nabla^ {2} f (X (t _ {k})) \\ddot {X} (t _ {k}) + \\nabla^ {3} f (X (t _ {k})) \\left(\\dot {X} (t _ {k}), \\dot {X} (t _ {k})\\right)\\right) \\\\ + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\n[Finally substitute $h=\\sqrt{s}$ and suppress the displayed $\\mathcal O(h^3)$ remainder. The retained $h^0,h^1,h^2$ coefficients are exactly those in (2).]\n\nWe thus obtain the claimed inertial dynamic with Hessian driven damping.",
+        "depends_on": [
+          "algo_1",
+          "ext_def_2",
+          "ext_def_3"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "Comparative2024.nag_super_resolution_ode",
+        "Comparative2024.nag_actual_super_resolution",
+        "Comparative2024.nag_actual_sampled_residual_zero"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/thm_2.lean",
+      "sha256": "e52669d843b023586ad3a7cdd3dcaf3f9dc08c8455c23fdaed4881262ee8446c",
+      "dependency_sha256": {
+        "ext_def_2": "efb07c9f8b6ce001597b7e0e89964bd2a30cd24fcc686fa487bc530f47273776",
+        "ext_def_3": "fd2cdb6666864b190b91c708970249c851f6824ecb8db412c932c60019f5fcc9"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "algo_2",
+      "source_item": {
+        "type": "algorithm",
+        "statement": "The Ravine algorithm, RAG for short, generates sequences $(y_{k})_{k\\in\\mathbb{N}}$ which satisfy\n\n$$\n\\left\\{ \\begin{array}{l} w _ {k} = y _ {k} - s \\nabla f (y _ {k}) \\\\ y _ {k + 1} = w _ {k} + \\left(1 - \\frac {\\alpha}{k + 1}\\right) \\left(w _ {k} - w _ {k - 1}\\right). \\end{array} \\right. \\tag {RAG}\n$$",
+        "name": "RAG",
+        "id": "algo_2",
+        "proof": null,
+        "depends_on": []
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "IsRAG"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/algo_2.lean",
+      "sha256": "7a0bc866bd5ff1361155de77409636efe4f49ee0b9d1057939bcab72fc7255a9",
+      "dependency_sha256": {},
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "def_1",
+      "source_item": {
+        "type": "definition",
+        "statement": "The Lyapunov analysis of (RAG) is based on the energy sequences $(E_{k})_{k\\in\\mathbb{N}}$ : for $x^{\\star}\\in\\operatorname{argmin}_{\\mathcal{H}}(f)$ ,\n\n$$\nE _ {k} := h ^ {2} (k + 2 - \\alpha) (k + 1) (f (y _ {k}) - f (x ^ {\\star})) + \\frac {1}{2} \\| z _ {k} \\| ^ {2} \\tag {7}\n$$\n\n$$\nz _ {k} := (\\alpha - 1) (y _ {k + 1} - x ^ {\\star}) + h (k + 2 - \\alpha) \\Big (\\nu_ {k} + h \\nabla f (y _ {k}) \\Big). \\tag {8}\n$$",
+        "name": "RAG energy sequences",
+        "id": "def_1",
+        "proof": null,
+        "depends_on": [
+          "algo_2"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "ragVelocity",
+        "ragEnergyVector",
+        "ragEnergy"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/def_1.lean",
+      "sha256": "ae7f2e636b48fd46d48d38a7ecd54d5179591a364a1cd64942ea736d0a954594",
+      "dependency_sha256": {
+        "algo_2": "7a0bc866bd5ff1361155de77409636efe4f49ee0b9d1057939bcab72fc7255a9"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "ext_thm_1",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 3.1 ([25]): Let $f: \\mathcal{H} \\to \\mathbb{R}$ be a $\\mathcal{C}^1$ convex function whose gradient is $L$ -Lipschitz continuous, and $S := \\argmin_{\\mathcal{H}}(f) \\neq \\emptyset$ . Let $(y_k)_{k \\in \\mathbb{N}}$ be the sequence generated by (RAG), where $\\alpha \\geq 3$ and $sL < 1$ . Then the sequence $(E_k)_{k \\in \\mathbb{N}}$ defined by (7)-(8) is nonincreasing for $k \\geq 2\\alpha - 3$ , and the following convergence rates are satisfied:\n\n(i) $f(y_{k}) - \\min_{\\mathcal{H}}f = \\mathcal{O}(\\frac{1}{k^{2}}),\\quad \\| y_{k} - y_{k - 1}\\| = \\mathcal{O}(\\frac{1}{k}).$  \n(ii) $\\sum_{k\\in \\mathbb{N}}k^2\\| \\nabla f(y_k)\\|^2 < +\\infty .$  \nIn addition, when $\\alpha > 3$ ,  \n(iii) $f(y_k) - \\min f = o(\\frac{1}{k^2})$ , $\\| y_k - y_{k-1} \\| = o(\\frac{1}{k})$ and $w\\text{-lim}y_k = y^\\star \\in S$ where $w\\text{-lim}$ stands for the weak limit.  \n(iv) $\\sum_{k\\in \\mathbb{N}}k(f(y_k) - f(x^{\\star})) < +\\infty .$",
+        "name": "Theorem 3.1",
+        "id": "ext_thm_1",
+        "proof": "Cited from: Attouch H, Fadili J. From the Ravine method to the Nesterov method and vice versa: a dynamical system perspective. SIAM J Optim. 2022;32(3):2074–2101. doi:10.1137/22M1474357.",
+        "depends_on": [
+          "algo_2",
+          "def_1",
+          "ext_def_1",
+          "ext_def_2"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "rag_convergence_theorem"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/ext_thm_1.lean",
+      "sha256": "d5a075c8ceaf6977c64a4d7d6b09b07737bf6b514858eea1530d61114274093f",
+      "dependency_sha256": {
+        "support_bridge": "a4af222457e5ad022756041306faa170bb0766d3ff35221be762d0367b98f1ef",
+        "support_thm_1": "9ee46df736e8a4570628fcab829dd5405ba08e7614a78e3233d8ad75125c1a10",
+        "support_thm_2": "1ece651a3b5c0bdee82bac0d42346f70af9af9efb56422e0f327d7860e58e7a7",
+        "support_thm_5": "b8778bba111103037fc52d26100ac319154645e288aace8efe534b39247ac7c3",
+        "support_ext_thm_1": "a3cb60bc0885f6486a85977424fb5be22a60af120344d2b997be4dd22e0e920b",
+        "def_1": "ae7f2e636b48fd46d48d38a7ecd54d5179591a364a1cd64942ea736d0a954594"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "thm_3",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 3.2: Assume that $f$ is $\\mathcal{C}^3$ . The super-resolution ODE with temporal step-size $\\sqrt{s}$ of (RAG) gives the inertial dynamic with Hessian driven damping\n\n$$\n\\begin{array}{l} \\ddot {Y} (t) + \\frac {\\alpha}{t} \\dot {Y} (t) + \\sqrt {s} \\nabla^ {2} f (Y (t)) \\dot {Y} (t) + \\left(1 + \\frac {\\alpha \\sqrt {s}}{2 t}\\right) \\nabla f (Y (t)) \\\\ + \\frac {s}{2} \\left(\\frac {1}{6} Y ^ {(4)} (t) + \\frac {\\alpha}{3 t} \\dddot {Y} (t) - \\frac {\\alpha}{t} \\nabla^ {2} f (Y (t)) \\dot {Y} (t) - \\nabla^ {2} f (Y (t)) \\ddot {Y} (t)\\right) \\\\ \\left. - \\nabla^ {3} f (Y (t)) \\left(\\dot {Y} (t), \\dot {Y} (t)\\right)\\right) = 0. \\tag {9} \\\\ \\end{array}\n$$\n\nWhen neglecting the terms of order higher or equal to 2 in (9), we recover the high-resolution ODE of (RAG) of order 1 which was obtained in [25], namely\n\n$$\n\\ddot {Y} (t) + \\frac {\\alpha}{t} \\dot {Y} (t) + \\sqrt {s} \\nabla^ {2} f (Y (t)) \\dot {Y} (t) + \\left(1 + \\frac {\\alpha \\sqrt {s}}{2 t}\\right) \\nabla f (Y (t)) = 0. \\tag {10}\n$$",
+        "name": "Theorem 3.2",
+        "id": "thm_3",
+        "proof": "Proof: According to (RAG), we have\n\n$$\n\\begin{array}{l} y _ {k + 1} = y _ {k} - s \\nabla f (y _ {k}) + \\left(1 - \\frac {\\alpha}{k + 1}\\right) \\left(y _ {k} - s \\nabla f (y _ {k}) - (y _ {k - 1} - s \\nabla f (y _ {k - 1}))\\right) \\\\ = y _ {k} + \\left(1 - \\frac {\\alpha}{k + 1}\\right) (y _ {k} - y _ {k - 1}) - s \\nabla f (y _ {k}) - s \\left(1 - \\frac {\\alpha}{k + 1}\\right) \\\\ \\times \\Big (\\nabla f (y _ {k}) - \\nabla f (y _ {k - 1}) \\Big). \\\\ \\end{array}\n$$\n\nDividing by $s = h^{2}$ , we equivalently obtain,\n\n$$\n\\begin{array}{l} \\frac {y _ {k + 1} - 2 y _ {k} + y _ {k - 1}}{h ^ {2}} + \\frac {\\alpha}{k h + h} \\frac {y _ {k} - y _ {k - 1}}{h} + \\nabla f (y _ {k}) + \\left(1 - \\frac {\\alpha}{k + 1}\\right) \\\\ \\times (\\nabla f (y _ {k}) - \\nabla f (y _ {k - 1})) = 0. \\tag {11} \\\\ \\end{array}\n$$\n\nLet us arrange the above formula, so as to prepare it for its analysis by Taylor expansion. After multiplying (11) by $\\frac{k+1}{k+1-\\alpha}$ , we get\n\n$$\n\\frac {k + 1}{k + 1 - \\alpha} \\frac {y _ {k + 1} - 2 y _ {k} + y _ {k - 1}}{h ^ {2}} + \\frac {\\alpha}{k + 1 - \\alpha} \\frac {y _ {k} - y _ {k - 1}}{h ^ {2}} + \\frac {k + 1}{k + 1 - \\alpha} \\nabla f (y _ {k})\n$$\n\n$$\n+ \\nabla f (y _ {k}) - \\nabla f (y _ {k - 1}) = 0. \\tag {12}\n$$\n\nNotice then that\n\n$$\n\\frac {y _ {k} - y _ {k - 1}}{h ^ {2}} = \\frac {y _ {k + 1} - y _ {k}}{h ^ {2}} - \\frac {y _ {k + 1} - 2 y _ {k} + y _ {k - 1}}{h ^ {2}}.\n$$\n\nThus, (12) can be formulated equivalently as follows\n\n$$\n\\begin{array}{l} \\left(\\frac {k + 1}{k + 1 - \\alpha} - \\frac {\\alpha}{k + 1 - \\alpha}\\right) \\frac {y _ {k + 1} - 2 y _ {k} + y _ {k - 1}}{h ^ {2}} + \\frac {\\alpha}{k + 1 - \\alpha} \\frac {y _ {k + 1} - y _ {k}}{h ^ {2}} \\\\ + \\frac {k + 1}{k + 1 - \\alpha} \\nabla f (y _ {k}) + \\nabla f (y _ {k}) - \\nabla f (y _ {k - 1}) = 0. \\\\ \\end{array}\n$$\n\n[The coefficient of the second difference is $((k+1)-\\alpha)/(k+1-\\alpha)=1$, and $\\alpha/((k+1-\\alpha)h^2)=\\alpha/((k+1-\\alpha)h)\\cdot h^{-1}$; this gives (13) after collecting the two gradient terms.]\n\nAfter reduction we arrive at\n\n$$\n\\begin{array}{l} \\frac {y _ {k + 1} - 2 y _ {k} + y _ {k - 1}}{h ^ {2}} + \\frac {\\alpha}{(k + 1 - \\alpha) h} \\frac {y _ {k + 1} - y _ {k}}{h} + \\left(1 + \\frac {\\alpha}{k + 1 - \\alpha}\\right) \\nabla f (y _ {k}) \\\\ + \\nabla f (y _ {k}) - \\nabla f (y _ {k - 1}) = 0. \\tag {13} \\\\ \\end{array}\n$$\n\nBuilding on (13), we now follow a device similar to the one developed in the previous section. For each $k \\in N$ , set $t_{k} := (k + c)h$ , where c is a real parameter that will be adjusted later. We use the ansatz that $y_{k} = Y(t_{k})$ for some smooth enough curve $t \\mapsto X(t)$ defined for $t \\geq t_{0} > 0$ . Performing a Taylor expansion in powers of h, when h is close to zero, of the different quantities involved in (13), we obtain\n\n$$\n\\begin{array}{l} Y (t _ {k + 1}) = Y (t _ {k}) + h \\dot {Y} (t _ {k}) + \\frac {1}{2} h ^ {2} \\ddot {Y} (t _ {k}) + \\frac {1}{6} h ^ {3} \\dddot {Y} (t _ {k}) + \\frac {1}{2 4} h ^ {4} Y ^ {(4)} (t _ {k}) \\\\ + \\frac {1}{1 2 0} h ^ {5} Y ^ {(5)} (t _ {k}) + \\mathcal {O} (h ^ {6}) \\tag {14} \\\\ \\end{array}\n$$\n\n$$\nY (t _ {k - 1}) = Y (t _ {k}) - h \\dot {Y} (t _ {k}) + \\frac {1}{2} h ^ {2} \\ddot {Y} (t _ {k}) - \\frac {1}{6} h ^ {3} \\dddot {Y} (t _ {k}) + + \\frac {1}{2 4} h ^ {4} Y ^ {(4)} (t _ {k})\n$$\n\n$$\n- \\frac {1}{1 2 0} h ^ {5} Y ^ {(5)} (t _ {k}) + \\mathcal {O} (h ^ {6}) \\tag {15}\n$$\n\nwhere $Y^{(p)}$ stands for the p-order time derivative of Y. According to $y_{k+1} = Y(t_k + h)$ and $y_{k-1} = Y(t_k - h)$ , by adding (14) and (15) we obtain\n\n$$\n\\frac {y _ {k + 1} - 2 y _ {k} + y _ {k - 1}}{h ^ {2}} = \\ddot {Y} (t _ {k}) + \\frac {1}{1 2} h ^ {2} Y ^ {(4)} (t _ {k}) + \\mathcal {O} (h ^ {4}).\n$$\n\nMoreover, (14) gives\n\n$$\n\\frac {y _ {k + 1} - y _ {k}}{h} = \\dot {Y} (t _ {k}) + \\frac {1}{2} h \\ddot {Y} (t _ {k}) + \\frac {1}{6} h ^ {2} \\dddot {Y} (t _ {k}) + \\mathcal {O} (h ^ {4}).\n$$\n\nBy Taylor expansion of $\\nabla f\\circ Y$ we have\n\n$$\n\\nabla f (y _ {k}) - \\nabla f (y _ {k - 1}) = (\\nabla f \\circ Y) (t _ {k}) - (\\nabla f \\circ Y) (t _ {k - 1})\n$$\n\n$$\n\\begin{array}{l} = \\frac {\\mathrm{d}}{\\mathrm{d} t} (\\nabla f \\circ Y) (t _ {k})) h - \\frac {1}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ Y) (t _ {k})) h ^ {2} + \\mathcal {O} \\left(h ^ {3}\\right) \\\\ = \\frac {\\mathrm{d}}{\\mathrm{d} t} (\\nabla f \\circ Y) (t _ {k})) h - \\frac {1}{2} \\nabla^ {3} f (Y (t _ {k})) \\left(\\dot {Y} (t _ {k}), \\dot {Y} (t _ {k})\\right) h ^ {2} \\\\ - \\frac {1}{2} \\nabla^ {2} f (Y (t _ {k})) \\ddot {Y} (t _ {k}) h ^ {2} + \\mathcal {O} \\left(h ^ {3}\\right), \\tag {16} \\\\ \\end{array}\n$$\n\nthus giving rise to $\\nabla^{3}f$ , a tensor of order 3 which will play an important role in distinguishing the two algorithms from each other. Indeed we will continue the calculation with the more compact formulation (16). Plugging all of the above results into (13), we obtain\n\n$$\n\\begin{array}{l} \\left(\\ddot {Y} (t _ {k}) + \\frac {1}{1 2} h ^ {2} Y ^ {(4)} (t _ {k}) + \\mathcal {O} (h ^ {3})\\right) \\\\ + \\frac {\\alpha}{(k + 1 - \\alpha) h} \\left(\\dot {Y} (t _ {k}) + \\frac {1}{2} h \\ddot {Y} (t _ {k}) + \\frac {1}{6} h ^ {2} \\dddot {Y} (t _ {k}) + \\mathcal {O} (h ^ {3})\\right) \\\\ + \\frac {k + 1}{k + 1 - \\alpha} \\nabla f (Y (t _ {k})) + \\frac {\\mathrm{d}}{\\mathrm{d} t} (\\nabla f \\circ Y) (t _ {k})) h \\\\ - \\frac {1}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ Y) (t _ {k})) h ^ {2} + \\mathcal {O} \\left(h ^ {3}\\right) = 0. \\\\ \\end{array}\n$$\n\nAfter multiplication by $\\frac{(k + 1 - \\alpha)h}{\\alpha}$ , and reduction of the terms, we obtain\n\n$$\n\\begin{array}{l} \\frac {h}{\\alpha} \\left(k + 1 - \\frac {\\alpha}{2}\\right) \\ddot {Y} (t _ {k}) + \\dot {Y} (t _ {k}) + \\frac {(k + 1) h}{\\alpha} \\nabla f (Y (t _ {k})) \\\\ + h \\frac {(k + 1 - \\alpha) h}{\\alpha} \\nabla^ {2} f (Y (t _ {k})) \\dot {Y} (t _ {k}) \\\\ + \\frac {(k + 1 - \\alpha) h}{\\alpha} \\left(\\frac {1}{1 2} h ^ {2} Y ^ {(4)} (t _ {k}) - \\frac {1}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ Y) (t _ {k})) h ^ {2}\\right) \\\\ + \\frac {1}{6} h ^ {2} \\dddot {Y} (t _ {k}) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\nDividing by $\\frac{h}{\\alpha} (k + 1 - \\frac{\\alpha}{2})$ yields\n\n$$\n\\begin{array}{l} \\ddot {Y} (t _ {k}) + \\frac {\\alpha}{(k + 1 - \\frac {\\alpha}{2}) h} \\dot {Y} (t _ {k}) + \\left(1 + \\frac {\\frac {\\alpha}{2}}{k + 1 - \\frac {\\alpha}{2}}\\right) \\nabla f (Y (t _ {k})) \\\\ + h \\left(1 - \\frac {\\frac {\\alpha}{2}}{k + 1 - \\frac {\\alpha}{2}}\\right) \\nabla^ {2} f (Y (t _ {k})) \\dot {Y} (t _ {k}) \\\\ + \\left(1 - \\frac {\\frac {\\alpha}{2}}{k + 1 - \\frac {\\alpha}{2}}\\right) \\left(\\frac {1}{1 2} h ^ {2} Y ^ {(4)} (t _ {k}) - \\frac {1}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ Y) (t _ {k})) h ^ {2}\\right) \\\\ + \\frac {\\alpha}{(k + 1 - \\frac {\\alpha}{2}) h} \\frac {1}{6} h ^ {2} \\dddot {Y} (t _ {k}) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\nTake $c = 1 - \\frac{\\alpha}{2}$ and thus $t_k := (k + 1 - \\frac{\\alpha}{2})h$ . We obtain\n\n$$\n\\begin{array}{l} \\ddot {Y} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {Y} (t _ {k}) + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla f (Y (t _ {k})) + h \\left(1 - \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla^ {2} f (Y (t _ {k})) \\dot {Y} (t _ {k}) \\\\ \\left. + \\left(1 - \\frac {\\alpha h}{2 t _ {k}}\\right) \\left(\\frac {1}{1 2} h ^ {2} Y ^ {(4)} (t _ {k}) - \\frac {1}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ Y) (t _ {k})) h ^ {2}\\right) \\right. \\\\ + \\frac {\\alpha h ^ {2}}{6 t _ {k}} \\dddot {Y} (t _ {k}) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\nAfter reduction\n\n$$\n\\begin{array}{l} \\ddot {Y} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {Y} (t _ {k}) + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla f (Y (t _ {k})) + h \\left(1 - \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla^ {2} f (Y (t _ {k})) \\dot {Y} (t _ {k}) \\\\ + \\frac {1}{1 2} h ^ {2} Y ^ {(4)} (t _ {k}) - \\frac {1}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ Y) (t _ {k})) h ^ {2} + \\frac {\\alpha h ^ {2}}{6 t _ {k}} \\dddot {Y} (t _ {k}) + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\nEquivalently\n\n$$\n\\begin{array}{l} \\ddot {Y} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {Y} (t _ {k}) + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\nabla f (Y (t _ {k})) + h \\nabla^ {2} f (Y (t _ {k})) \\dot {Y} (t _ {k}) \\\\ + \\frac {1}{2} h ^ {2} \\left(\\frac {1}{6} Y ^ {(4)} (t _ {k}) + \\frac {\\alpha}{3 t _ {k}} \\dddot {Y} (t _ {k}) - \\frac {\\alpha}{t _ {k}} \\nabla^ {2} f (Y (t _ {k})) \\dot {Y} (t _ {k}) - \\nabla^ {3} f (Y (t _ {k})) \\right. \\\\ \\left(\\dot {Y} (t _ {k}), \\dot {Y} (t _ {k})\\right) - \\nabla^ {2} f (Y (t _ {k})) \\ddot {Y} (t _ {k})\\left. \\right) \\\\ + \\mathcal {O} (h ^ {3}) = 0. \\\\ \\end{array}\n$$\n\n[Use the chain-rule identity for the second derivative of $\\nabla f\\circ Y$ and discard only terms in $\\mathcal O(h^3)$. Substituting $h=\\sqrt{s}$ preserves the displayed coefficients; the backward gradient difference produces the negative $\\nabla^3 f$ term.]\\n\\nBy neglecting the term in $h^{3}$ , and keeping the terms of order less than or equal to 2, we obtain the claimed inertial dynamic with Hessian driven damping. This completes the proof.",
+        "depends_on": [
+          "algo_2",
+          "ext_def_2",
+          "ext_def_3"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "Comparative2024.rag_super_resolution_ode",
+        "Comparative2024.rag_actual_super_resolution",
+        "Comparative2024.rag_actual_sampled_residual_zero"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/thm_3.lean",
+      "sha256": "55d36627076aa7ba2da6e38e31d66e0d31473a5b3efe6405ede5cb36a54214cd",
+      "dependency_sha256": {
+        "thm_2": "e52669d843b023586ad3a7cdd3dcaf3f9dc08c8455c23fdaed4881262ee8446c"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "thm_4",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 3.3: Nesterov Accelerated Gradient method (NAG) and Ravine Accelerated Gradient method (RAG) are fundamentally different optimization algorithms, characterized by their distinct super-resolution ODE (2) and (9) respectively.",
+        "name": "Theorem 3.3",
+        "id": "thm_4",
+        "proof": "",
+        "depends_on": [
+          "thm_2",
+          "thm_3"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "Comparative2024.nag_rag_super_resolution_distinct",
+        "Comparative2024.nag_rag_residuals_ne"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/thm_4.lean",
+      "sha256": "ca14859f49119b7bcd2aec4447f8f61a5e39d37dc6175be9456b04ebf10479aa",
+      "dependency_sha256": {
+        "thm_3": "55d36627076aa7ba2da6e38e31d66e0d31473a5b3efe6405ede5cb36a54214cd"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "algo_3",
+      "source_item": {
+        "type": "algorithm",
+        "statement": "(IGAHD): Inertial Gradient Algorithm with Hessian Damping.\n\nStep $k: \\alpha_{k} = 1 - \\frac{\\alpha}{k}$ .\n\n$$\n\\left\\{ \\begin{array}{l} y _ {k} = x _ {k} + \\alpha_ {k} (x _ {k} - x _ {k - 1}) - \\beta \\sqrt {s} \\left(\\nabla f (x _ {k}) - \\nabla f (x _ {k - 1})\\right) - \\frac {\\beta \\sqrt {s}}{k} \\nabla f (x _ {k - 1}) \\\\ x _ {k + 1} = y _ {k} - s \\nabla f (y _ {k}). \\end{array} \\right.\n$$",
+        "name": "IGAHD",
+        "id": "algo_3",
+        "proof": null,
+        "depends_on": []
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "IsIGAHD"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/algo_3.lean",
+      "sha256": "e4a357c0b548d29b95cc0592f3c6f83ed5eec106b6cc31f9b6696bd1d07b7ca0",
+      "dependency_sha256": {},
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "def_2",
+      "source_item": {
+        "type": "definition",
+        "statement": "The following results have been obtained in [5]. Following [15], set $t_{k+1} = \\frac{k}{\\alpha-1}$ , whence $t_{k} = 1 + t_{k+1}\\alpha_{k}$ .\n\nGiven $x^{\\star} \\in \\arg\\min f$ , the Lyapunov analysis of (IGAHD) is based on the sequence $(E_k)_{k \\in \\mathbb{N}}$\n\n$$\nE _ {k} := t _ {k} ^ {2} (f (x _ {k}) - f (x ^ {\\star})) + \\frac {1}{2 s} \\| v _ {k} \\| ^ {2} \\tag {17}\n$$\n\n$$\nv _ {k} := (x _ {k - 1} - x ^ {\\star}) + t _ {k} \\Big (x _ {k} - x _ {k - 1} + \\beta \\sqrt {s} \\nabla f (x _ {k - 1}) \\Big). \\tag {18}\n$$",
+        "name": "IGAHD Lyapunov sequence",
+        "id": "def_2",
+        "proof": null,
+        "depends_on": [
+          "algo_3"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "igahdTime",
+        "igahdVelocity",
+        "igahdEnergy"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/def_2.lean",
+      "sha256": "13c7697cafae7ed1404a1f0cdc9edec1d7c0352f93f119a440e3ae2f8c0e4af8",
+      "dependency_sha256": {
+        "algo_3": "e4a357c0b548d29b95cc0592f3c6f83ed5eec106b6cc31f9b6696bd1d07b7ca0"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "ext_thm_2",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 4.1: Let $f:\\mathcal{H}\\to\\mathbb{R}$ be a convex function whose gradient is L-Lipschitz continuous. Let $(x_{k})_{k\\in\\mathbb{N}}$ be a sequence generated by algorithm (IGAHD), where $\\alpha\\geq3,0\\leq\\beta<2\\sqrt{s}$ and $sL\\leq1$ . Then the sequence $(E_{k})_{k\\in\\mathbb{N}}$ defined by (17)-(18) is non-increasing, and the following convergence rates are satisfied:\n\n(i) $f(x_{k}) - \\min_{\\mathcal{H}}f = \\mathcal{O}(\\frac{1}{k^{2}})$ as $k\\to +\\infty$\n\n(ii) Suppose that $\\beta > 0$ . Then\n\n$$\n\\sum_ {k} k ^ {2} \\| \\nabla f (y _ {k}) \\| ^ {2} <   + \\infty \\quad a n d \\quad \\sum_ {k} k ^ {2} \\| \\nabla f (x _ {k}) \\| ^ {2} <   + \\infty .\n$$",
+        "name": "Theorem 4.1",
+        "id": "ext_thm_2",
+        "proof": "Cited from: Attouch H, Chbani Z, Fadili J, et al. First-order optimization algorithms via inertial systems with Hessian driven damping. Math Program. 2022;193:113–155. doi:10.1007/s10107-020-01591-1.",
+        "depends_on": [
+          "algo_3",
+          "def_2",
+          "ext_def_1",
+          "ext_def_2"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "igahd_convergence_theorem"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/ext_thm_2.lean",
+      "sha256": "b87145a68b4415d4cd5678ac69d023078a3cfe775abf6482d6c550d4235bb7b6",
+      "dependency_sha256": {
+        "support_bridge": "a4af222457e5ad022756041306faa170bb0766d3ff35221be762d0367b98f1ef",
+        "support_ext_thm_2": "ad3405bffe62457a5f322e5a68c389e829c148237b01fa2cabb4ee27fd8d4363",
+        "algo_3": "e4a357c0b548d29b95cc0592f3c6f83ed5eec106b6cc31f9b6696bd1d07b7ca0",
+        "def_2": "13c7697cafae7ed1404a1f0cdc9edec1d7c0352f93f119a440e3ae2f8c0e4af8",
+        "ext_def_2": "efb07c9f8b6ce001597b7e0e89964bd2a30cd24fcc686fa487bc530f47273776"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "thm_5",
+      "source_item": {
+        "type": "theorem",
+        "statement": "Theorem 4.2: Assume that $f$ is $\\mathcal{C}^3$ . The high-resolution ODE with temporal step-size $\\sqrt{s}$ of the algorithm (IGAHD) gives the inertial dynamic with Hessian driven damping\n\n$$\n\\begin{array}{l} \\ddot {X} (t) + \\frac {\\alpha}{t} \\dot {X} (t) + \\beta \\nabla^ {2} f (X (t)) \\dot {X} (t) + \\left(1 + \\frac {\\beta}{t}\\right) \\nabla f (X (t)) \\\\ + \\sqrt {s} \\left(\\frac {\\alpha}{2 t} \\nabla f (X (t)) + \\left(1 - \\frac {\\beta (\\alpha - 2)}{2 t}\\right) \\nabla^ {2} f (X (t)) \\dot {X} (t) \\right. \\\\ \\left. - \\frac {\\beta}{2} \\nabla^ {3} f (X (t)) (\\dot {X} (t), \\dot {X} (t)) - \\frac {\\beta}{2} \\nabla^ {2} f (X (t)) \\ddot {X} (t)\\right) = 0. \\\\ \\end{array}\n$$\n\nWhen $\\beta = 0$ we recover the high-resolution ODE of (NAG) of order 1\n\n$$\n\\ddot {X} (t) + \\frac {\\alpha}{t} \\dot {X} (t) + \\left(1 + \\frac {\\alpha \\sqrt {s}}{2 t}\\right) \\nabla f (X (t)) + \\sqrt {s} \\nabla^ {2} f (X (t)) \\dot {X} (t) = 0.\n$$",
+        "name": "Theorem 4.2",
+        "id": "thm_5",
+        "proof": "Proof: First write (IGAHD) equivalently as\n\n$$\n\\begin{array}{l} \\frac {1}{s} (x _ {k + 1} - 2 x _ {k} + x _ {k - 1}) + \\frac {\\alpha}{k s} (x _ {k} - x _ {k - 1}) + \\frac {\\beta}{\\sqrt {s}} \\left(1 - \\frac {1}{k}\\right) (\\nabla f (x _ {k}) - \\nabla f (x _ {k - 1})) \\\\ + \\frac {\\beta}{k \\sqrt {s}} \\nabla f (x _ {k}) + \\nabla f (y _ {k}) = 0. \\tag {19} \\\\ \\end{array}\n$$\n\nFor each $k \\in N$ , set $t_{k} := h(k + c)$ for a real parameter c to be adjusted later, and use the ansatz that $x_{k} = X(t_{k})$ for some smooth enough curve $t \\mapsto X(t)$ defined\n\nfor $t \\geq t_{0} > 0$ . Indeed, we know that such a smooth curve exists, by taking for example a solution trajectory of the continuous dynamic (DIN-AVD $_{\\alpha,\\beta,1+\\frac{\\beta}{t}}$ ). What we are looking for is a dynamic that best reflects the properties of the algorithm (IGAHD).\n\nLet us perform a Taylor expansion in powers of $h$ , when $h$ is close to zero, of the different quantities involved in (19). We first have\n\n$$\n\\begin{array}{l} X (t _ {k} + h) = X (t _ {k}) + h \\dot {X} (t _ {k}) + \\frac {1}{2} h ^ {2} \\ddot {X} (t _ {k}) + \\frac {1}{6} h ^ {3} \\dddot {X} (t _ {k}) + \\frac {1}{2 4} h ^ {4} X ^ {(4)} (t _ {k}) \\\\ + \\frac {1}{1 2 0} h ^ {5} X ^ {(5)} (t _ {k}) + \\mathcal {O} (h ^ {6}) \\tag {20} \\\\ \\end{array}\n$$\n\n$$\nX (t _ {k} - h) = X (t _ {k}) - h \\dot {X} (t _ {k}) + \\frac {1}{2} h ^ {2} \\ddot {X} (t _ {k}) - \\frac {1}{6} h ^ {3} \\dddot {X} (t _ {k}) + \\frac {1}{2 4} h ^ {4} X ^ {(4)} (t _ {k})\n$$\n\n$$\n- \\frac {1}{1 2 0} h ^ {5} X ^ {(5)} (t _ {k}) + \\mathcal {O} (h ^ {6}) \\tag {21}\n$$\n\nwhere $X^{(p)}$ stands for the $p$ -order time derivative of $X$ . According to $x_{k+1} = X(t_k + h)$ and $x_{k-1} = X(t_k - h)$ , by adding (20) and (21), we obtain\n\n$$\n\\frac {x _ {k + 1} - 2 x _ {k} + x _ {k - 1}}{h ^ {2}} = \\ddot {X} (t _ {k}) + \\frac {1}{1 2} h ^ {2} X ^ {(4)} (t _ {k}) + \\mathcal {O} (h ^ {4}).\n$$\n\nMoreover, (21) gives\n\n$$\n\\frac {x _ {k} - x _ {k - 1}}{h} = \\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k}) + \\frac {1}{6} h ^ {2} \\dddot {X} (t _ {k}) - \\frac {1}{2 4} h ^ {3} X ^ {(4)} (t _ {k}) + \\mathcal {O} (h ^ {4}).\n$$\n\nBy Taylor expansion of $\\nabla f\\circ X$ , we have\n\n$$\n\\begin{array}{l} \\nabla f (x _ {k}) - \\nabla f (x _ {k - 1}) = (\\nabla f \\circ X) (t _ {k}) - (\\nabla f \\circ X) (t _ {k - 1}) \\\\ = h \\frac {\\mathrm{d}}{\\mathrm{d} t} (\\nabla f \\circ X) (t _ {k})) - \\frac {h ^ {2}}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ X) (t _ {k})) + \\mathcal {O} \\left(h ^ {3}\\right) \\\\ = h \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) - \\frac {h ^ {2}}{2} \\nabla^ {3} f (X (t _ {k})) (\\dot {X} (t _ {k}), \\dot {X} (t _ {k})) \\\\ - \\frac {h ^ {2}}{2} \\nabla^ {2} f (X (t _ {k})) \\ddot {X} (t _ {k}) + \\mathcal {O} \\left(h ^ {3}\\right), \\tag {22} \\\\ \\end{array}\n$$\n\nthus giving rise to $\\nabla^{3}f$ , a tensor of order 3 which will play an important role in distinguishing the two algorithms from each other. According to the definition of $y_{k}$ and the above formula we obtain (we retain only the terms of order less than or equal to 2)\n\n$$\n\\begin{array}{l} y _ {k} = x _ {k} + h \\left(1 - \\frac {\\alpha}{k}\\right) \\frac {x _ {k} - x _ {k - 1}}{h} - \\beta h \\left(1 - \\frac {1}{k}\\right) \\left(\\nabla f (x _ {k}) - \\nabla f (x _ {k - 1})\\right) \\\\ - \\frac {\\beta h}{k} \\nabla f (x _ {k}) \\\\ \\end{array}\n$$\n\n$$\n\\begin{array}{l} = X (t _ {k}) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k}) + \\mathcal {O} (h ^ {2})\\right) \\\\ - \\beta h \\left(1 - \\frac {1}{k}\\right) \\left(h \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) + \\mathcal {O} (h ^ {2})\\right) - \\frac {\\beta h}{k} \\nabla f (X (t _ {k})) \\\\ = X (t _ {k}) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\dot {X} (t _ {k}) + \\mathcal {O} (h ^ {2}). \\\\ \\end{array}\n$$\n\nNote that the term $\\frac{\\beta h}{k}\\nabla f(X(t_k)) = \\frac{\\beta h^2}{kh}\\nabla f(X(t_k))\\sim \\frac{\\beta h^2}{t_k}\\nabla f(X(t_k))$ is actually of order two.\n\nWe thus have\n\n$$\n\\begin{array}{l} \\nabla f (y _ {k}) = \\nabla f \\left(X (t _ {k}) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\dot {X} (t _ {k}) + \\mathcal {O} (h ^ {2})\\right) \\\\ = \\nabla f (X (t _ {k})) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) + \\mathcal {O} (h ^ {2}). \\\\ \\end{array}\n$$\n\nPlugging the above results into (19) (we use again $kh \\sim t_k$ ), we obtain\n\n$$\n\\begin{array}{l} \\ddot {X} (t _ {k}) + \\frac {\\alpha}{k h} \\left(\\dot {X} (t _ {k}) - \\frac {1}{2} h \\ddot {X} (t _ {k})\\right) \\\\ + \\beta \\left(1 - \\frac {1}{k}\\right) \\left(\\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) - \\frac {h}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ X) (t _ {k}))\\right) + \\frac {\\beta}{k h} \\nabla f (X (t _ {k})) \\\\ + \\nabla f (X (t _ {k})) + h \\left(1 - \\frac {\\alpha}{k}\\right) \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) + \\mathcal {O} (h ^ {2}) = 0. \\\\ \\end{array}\n$$\n\nEquivalently,\n\n$$\n\\begin{array}{l} \\left(1 - \\frac {\\alpha}{2 k}\\right) \\ddot {X} (t _ {k}) + \\frac {\\alpha}{k h} \\dot {X} (t _ {k}) + \\left(1 + \\frac {\\beta}{k h}\\right) \\nabla f (X (t _ {k})) \\\\ + \\left(h \\left(1 - \\frac {\\alpha}{k}\\right) + \\beta \\left(1 - \\frac {1}{k}\\right)\\right) \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) - \\frac {1}{2} \\beta h \\left(1 - \\frac {1}{k}\\right) \\\\ \\times \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ X) (t _ {k})) + \\mathcal {O} (h ^ {2}) = 0. \\\\ \\end{array}\n$$\n\nDividing by $\\left(1 - \\frac{a}{2k}\\right)$ gives\n\n$$\n\\begin{array}{l} \\ddot {X} (t _ {k}) + \\frac {\\alpha}{h \\left(k - \\frac {\\alpha}{2}\\right)} \\dot {X} (t _ {k}) \\\\ \\left. + \\frac {1}{\\left(1 - \\frac {\\alpha}{2 k}\\right)} \\left(1 + \\frac {\\beta}{k h}\\right) \\nabla f (X (t _ {k})) + \\frac {1}{\\left(1 - \\frac {\\alpha}{2 k}\\right)} \\left(h \\left(1 - \\frac {\\alpha}{k}\\right) + \\beta \\left(1 - \\frac {1}{k}\\right)\\right)\\right) \\\\ \\times \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) \\\\ - \\frac {1}{(1 - \\frac {\\alpha}{2 k})} \\frac {1}{2} \\beta h \\left(1 - \\frac {1}{k}\\right) \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ X) (t _ {k})) + \\mathcal {O} (h ^ {2}) = 0. \\\\ \\end{array}\n$$\n\n[The substitution gives $kh=t_k+\\alpha h/2$ and $1/k=h/(t_k+\\alpha h/2)$. Expand each rational coefficient at fixed $t_k>0$ through first order in $h$ before collecting terms.]\n\nSet $c = -\\frac{\\alpha}{2}$ and thus $t_k := h(k - \\frac{\\alpha}{2})$ . After elementary computation we get\n\n$$\n\\begin{array}{l} \\ddot {X} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {X} (t _ {k}) + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\left(1 + \\frac {\\beta}{t _ {k}} (1 - \\frac {h \\alpha}{2 t _ {k}})\\right) \\nabla f (X (t _ {k})) \\\\ + \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\left(h + \\beta \\left(1 - \\frac {h}{t _ {k}}\\right)\\right) \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) \\\\ - \\left(1 + \\frac {\\alpha h}{2 t _ {k}}\\right) \\frac {1}{2} \\beta h \\left(1 - \\frac {h}{t _ {k} + \\frac {\\alpha h}{2 t _ {k}}}\\right) \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ X) (t _ {k})) + \\mathcal {O} (h ^ {2}) = 0. \\\\ \\end{array}\n$$\n\n[Replace $\\frac{\\mathrm d^2}{\\mathrm dt^2}(\\nabla f\\circ X)$ by $\\nabla^3f(X)(\\dot X,\\dot X)+\\nabla^2f(X)\\ddot X$. Products with one further factor of $h$ are absorbed into $\\mathcal O(h^2)$.]\n\nKeeping only the terms of order less than or equal to 1 we obtain\n\n$$\n\\begin{array}{l} \\ddot {X} (t _ {k}) + \\frac {\\alpha}{t _ {k}} \\dot {X} (t _ {k}) + \\left(1 + \\frac {\\alpha h + 2 \\beta}{2 t _ {k}}\\right) \\nabla f (X (t _ {k})) \\\\ + \\left(h + \\beta (1 - \\frac {(\\alpha - 2) h}{2 t _ {k}})\\right) \\nabla^ {2} f (X (t _ {k})) \\dot {X} (t _ {k}) \\\\ - \\frac {\\beta h}{2} \\frac {\\mathrm{d} ^ {2}}{\\mathrm{d} t ^ {2}} (\\nabla f \\circ X) (t _ {k})) + \\mathcal {O} (h ^ {2}) = 0. \\\\ \\end{array}\n$$\n\n[Putting $h=\\sqrt{s}$ and dropping the $\\mathcal O(h^2)$ remainder gives the announced order-one high-resolution ODE.]\n\nWe thus obtain the claimed inertial dynamic with Hessian driven damping.\n\n$$\n\\begin{array}{l} \\ddot {X} (t) + \\frac {\\alpha}{t} \\dot {X} (t) + \\left(1 + \\frac {\\alpha h + 2 \\beta}{2 t}\\right) \\nabla f (X (t)) \\\\ + \\left(h + \\beta (1 - \\frac {(\\alpha - 2) h}{2 t})\\right) \\nabla^ {2} f (X (t)) \\dot {X} (t) \\\\ - \\frac {\\beta h}{2} \\left(\\nabla^ {3} f (X (t)) \\left(\\dot {X} (t), \\dot {X} (t)\\right) + \\nabla^ {2} f (X (t)) \\ddot {X} (t)\\right) = 0. \\\\ \\end{array}\n$$\n\nWhen $\\beta = 0$ we recover the high-resolution ODE of (NAG) of order 1\n\n$$\n\\ddot {X} (t) + \\frac {\\alpha}{t} \\dot {X} (t) + \\left(1 + \\frac {\\alpha h}{2 t}\\right) \\nabla f (X (t)) + h \\nabla^ {2} f (X (t)) \\dot {X} (t) = 0.\n$$",
+        "depends_on": [
+          "algo_1",
+          "algo_3",
+          "ext_def_2",
+          "ext_def_3"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "Comparative2024.igahd_high_resolution_ode",
+        "Comparative2024.igahd_actual_high_resolution",
+        "Comparative2024.igahd_actual_sampled_residual_zero",
+        "Comparative2024.igahd_hessian_coefficient"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/thm_5.lean",
+      "sha256": "90691ce0b1461e1ee0cb50b3eeac6d488902236eca4a0dbd7e90c5698bd019c9",
+      "dependency_sha256": {
+        "thm_2": "e52669d843b023586ad3a7cdd3dcaf3f9dc08c8455c23fdaed4881262ee8446c"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "rem_1",
+      "source_item": {
+        "type": "remark",
+        "statement": "Remark 4.1: As expected, the correcting term associated with Hessian-driven damping plays a crucial role in the above dynamic through its coefficient $\\beta > 0$ . Compared to the first-order high-resolution ODE of (NAG), there are significant differences in all the terms that involve the gradient of f. Additionally, we observe that f also contributes through its third-order tensor $\\nabla^{3}f$ .",
+        "name": "Remark 4.1",
+        "id": "rem_1",
+        "proof": null,
+        "depends_on": [
+          "thm_2",
+          "thm_5"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "Comparative2024.igahd_hessian_damping_comparison",
+        "Comparative2024.igahd_beta_zero"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/rem_1.lean",
+      "sha256": "35e64a81e258671de492711c463c0d7546f198cceb4a26ae80dd6f1d51ac1797",
+      "dependency_sha256": {
+        "thm_5": "90691ce0b1461e1ee0cb50b3eeac6d488902236eca4a0dbd7e90c5698bd019c9"
+      },
+      "result_origin": "manual_completion_import"
+    },
+    {
+      "id": "ext_thm_3",
+      "source_item": {
+        "type": "theorem",
+        "statement": "For the IGAHD scheme under the applicable smooth convex assumptions and $\\alpha>3$, the generated iterates converge weakly to a minimizer; this is the completion of the convergence discussion cited as [38].",
+        "name": "Weak convergence of IGAHD iterates",
+        "id": "ext_thm_3",
+        "proof": "Cited from: Attouch H, Chbani Z, Fadili J, et al. Convergence of iterates for first-order optimization algorithms with inertia and Hessian driven damping. Optimization. 2021;72(5):1199-1238. doi:10.1080/02331934.2021.2009828.",
+        "depends_on": [
+          "algo_3",
+          "ext_def_1",
+          "ext_def_2"
+        ]
+      },
+      "source_relation": "user_authorized_corrected_version",
+      "declarations": [
+        "igahd_weak_convergence_comparative"
+      ],
+      "declaration_mapping_note": "Includes recalled Foundation declarations and analytic support modules where applicable; source-level inventory is in the verification receipt.",
+      "proof_verification": {
+        "status": "passed",
+        "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+        "method": "Direct Lean compilation and recursive axiom audit"
+      },
+      "semantic_review": {
+        "status": "not_rerun",
+        "acceptance_basis": "user_authorized_manual_completion"
+      },
+      "lean_file": "items/ext_thm_3.lean",
+      "sha256": "9d87048d0d04139402c5566187b3776fb929bba8ae219226ffce9e439f8e2c52",
+      "dependency_sha256": {
+        "support_bridge": "a4af222457e5ad022756041306faa170bb0766d3ff35221be762d0367b98f1ef",
+        "support_ext_thm_2": "ad3405bffe62457a5f322e5a68c389e829c148237b01fa2cabb4ee27fd8d4363",
+        "support_ext_thm_1": "a3cb60bc0885f6486a85977424fb5be22a60af120344d2b997be4dd22e0e920b"
+      },
+      "result_origin": "manual_completion_import"
+    }
+  ],
+  "completion_status": "complete_corrected_version",
+  "supporting_modules": {
+    "analytic_differences": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/analytic_differences.lean",
+      "sha256": "e043d09aa204a638c17e4ef7b6fa23d44ac02d5e1806024b2f481100205a689e"
+    },
+    "analytic_igahd": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/analytic_igahd.lean",
+      "sha256": "1069443b58935878819859f1ba068fc1a4b19e478c54b13d00e3854e77412255"
+    },
+    "analytic_jets": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/analytic_jets.lean",
+      "sha256": "15d08895e86ff44bfae4c43b212c7c1528d748555a985d85a1318ea010dba3fb"
+    },
+    "analytic_taylor": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/analytic_taylor.lean",
+      "sha256": "a1caff158bee485b102c650b83d73d43ebc965c8061099fc4d4168d5252d9a3c"
+    },
+    "counterexamples": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/counterexamples.lean",
+      "sha256": "b3d4aeab02b989097c25076fd20da0ab3bf873abf56a3726de91992a848a6499"
+    },
+    "sampled_residuals": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/sampled_residuals.lean",
+      "sha256": "379954374441384a70b2ad62861af8346cb599affec91ef2072ac597afa806f7"
+    },
+    "support_algo_1": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_algo_1.lean",
+      "sha256": "ac6a94fcdc3efb409248d963e307865155b351d9aa3b11d14243496537feb984"
+    },
+    "support_algo_2": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_algo_2.lean",
+      "sha256": "0911846061cef59f18c332f5d347887f2a15534168a7c4b1dd145ff891fabc7a"
+    },
+    "support_algo_3": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_algo_3.lean",
+      "sha256": "8e6930073383d564a5b1d476f154fc834bbf7711f18ea7cb522facd048d57308"
+    },
+    "support_bridge": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_bridge.lean",
+      "sha256": "a4af222457e5ad022756041306faa170bb0766d3ff35221be762d0367b98f1ef"
+    },
+    "support_chain": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_chain.lean",
+      "sha256": "f02ee0723eb276f24866d858e988a8ce74525d2ec420efe8062b0ab35180ccef"
+    },
+    "support_def_1": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_def_1.lean",
+      "sha256": "23ecfe388034c584c2a8b8db64a64a21c0f3e9254a9dae03ec60f7df5a294033"
+    },
+    "support_def_2": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_def_2.lean",
+      "sha256": "6b3b7745b565ff8c94335ad174b77402e943ad5eddf1e0ecda1fcb01fbddcc8d"
+    },
+    "support_ext_def_3": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_ext_def_3.lean",
+      "sha256": "d404510e66b1e9761bb57ba44cfe547770e85fc95a8d29773987c5f271c48797"
+    },
+    "support_ext_thm_1": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_ext_thm_1.lean",
+      "sha256": "a3cb60bc0885f6486a85977424fb5be22a60af120344d2b997be4dd22e0e920b"
+    },
+    "support_ext_thm_2": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_ext_thm_2.lean",
+      "sha256": "ad3405bffe62457a5f322e5a68c389e829c148237b01fa2cabb4ee27fd8d4363"
+    },
+    "support_thm_1": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_thm_1.lean",
+      "sha256": "9ee46df736e8a4570628fcab829dd5405ba08e7614a78e3233d8ad75125c1a10"
+    },
+    "support_thm_2": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_thm_2.lean",
+      "sha256": "1ece651a3b5c0bdee82bac0d42346f70af9af9efb56422e0f327d7860e58e7a7"
+    },
+    "support_thm_5": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_thm_5.lean",
+      "sha256": "b8778bba111103037fc52d26100ac319154645e288aace8efe534b39247ac7c3"
+    },
+    "support_thm_6": {
+      "lean_file": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/compiling_snapshots/support_thm_6.lean",
+      "sha256": "e82a7ba2d22586aa5d13a62053622500ae013914ce8cc9f67fb93043dbd09470"
+    }
+  },
+  "corrections": "/home/liyantao/theorem_lib/TheoremLib/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/MANUAL_REPAIR.md",
+  "verification": {
+    "method": "direct_lean_compilation_and_axiom_audit",
+    "source": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+    "items": 17,
+    "module_count": 37,
+    "sorry_count": 0,
+    "declarations_audited": 457
+  },
+  "result_provenance": {
+    "origin": "manual_completion_import",
+    "completed_at": "2026-11-27T21:15:36+08:00",
+    "canonical_paper": "/home/liyantao/theorem_lib/TheoremLib/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024",
+    "verification_receipt": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/validation-summary.json",
+    "archive": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127",
+    "previous_output": "/home/liyantao/theorem_lib/output/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/manual_completion_20261127/before",
+    "statement_corrections_authorized": true,
+    "source_hashes_verified": true,
+    "new_compilation_performed": true,
+    "semantic_checker_rerun": false,
+    "pipeline_model_invocations": 0,
+    "conversation_tokens": "not_metered_here",
+    "token_usage_scope": "Native token_usage.json retains its historical scope unchanged."
+  },
+  "portable_verification_receipt": "verification.json",
+  "token_accounting": "/home/liyantao/theorem_lib/TheoremLib/Attouch_Comparative_analysis_of_accelerated_gradient_algorithms_for_convex_optimization_high_and_super_resolution_ODE_approach_2024/token-accounting.json"
+}

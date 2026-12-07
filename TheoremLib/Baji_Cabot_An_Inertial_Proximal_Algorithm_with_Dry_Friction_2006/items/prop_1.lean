@@ -4,7 +4,187 @@ import TheoremLib.Baji_Cabot_An_Inertial_Proximal_Algorithm_with_Dry_Friction_20
 import TheoremLib.Baji_Cabot_An_Inertial_Proximal_Algorithm_with_Dry_Friction_2006.items.ext_def_1
 import TheoremLib.Baji_Cabot_An_Inertial_Proximal_Algorithm_with_Dry_Friction_2006.items.ext_def_2
 import TheoremLib.Baji_Cabot_An_Inertial_Proximal_Algorithm_with_Dry_Friction_2006.items.ext_thm_1
-import TheoremLib.Attouch_Inertial_Proximal_Method_2000.items.ext_thm_2
+import Mathlib.Tactic
+import Foundation.SetValued.Monotone
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Foundation.SetValued.Minty
+
+/- Inlined from `TheoremLib.Attouch_Inertial_Proximal_Method_2000.items.def_1`. -/
+section
+/-!
+# Maximal monotone operator
+
+A set-valued mapping `A : H → 𝒫(H)` is called a maximal monotone operator if:
+1. It is monotone: `∀ v₁, v₂ ∈ H, ∀ z₁ ∈ A(v₁), ∀ z₂ ∈ A(v₂), ⟨z₁ - z₂, v₁ - v₂⟩ ≥ 0`,
+2. Its graph is not properly contained in the graph of any other monotone operator.
+-/
+
+open SetValuedOperator
+
+variable {H : Type _} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- A set-valued operator `A` is maximal monotone if it is monotone and its graph
+is maximal among graphs of monotone operators (i.e., not properly contained in the
+graph of any other monotone operator). -/
+recall SetValuedOperator.IsMaximalMonotone
+end
+
+/- Inlined from `TheoremLib.Attouch_Inertial_Proximal_Method_2000.items.ext_def_3`. -/
+section
+/-!
+# Inverse of a set-valued operator
+
+For a set-valued mapping `T : H → 𝒫(H)`, the inverse `T⁻¹ : H → 𝒫(H)` is defined by:
+`x ∈ T⁻¹(y) ⇔ y ∈ T(x)`, equivalently, `T⁻¹(y) := {x ∈ H : y ∈ T(x)}`.
+-/
+
+/-- The inverse of a set-valued operator. -/
+recall SetValuedOperator.inverse
+end
+
+/- Inlined from `TheoremLib.Attouch_Inertial_Proximal_Method_2000.items.ext_def_4`. -/
+section
+/-!
+# Sum and scalar multiplication of set-valued operators
+
+For set-valued mappings `T₁, T₂ : H → 𝒫(H)`, the sum `T₁ + T₂ : H → 𝒫(H)` is defined by:
+`(T₁ + T₂)(x) := {y₁ + y₂ : y₁ ∈ T₁(x), y₂ ∈ T₂(x)}`.
+
+For a scalar `λ ∈ ℝ`, scalar multiplication is defined by:
+`(λT)(x) := {λy : y ∈ T(x)}`.
+-/
+
+open SetValuedOperator
+open scoped Pointwise
+
+variable {H : Type _} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The sum of two set-valued operators, defined pointwise:
+`(A + B)(x) = {a + b | a ∈ A(x), b ∈ B(x)}`. -/
+theorem sum_apply (A B : SetValuedOperator H H) (x : H) : (A + B) x = A x + B x := rfl
+
+/-- Membership in the sum: `w ∈ (A + B)(x) ↔ ∃ a ∈ A(x), ∃ b ∈ B(x), w = a + b`. -/
+theorem mem_sum_iff (A B : SetValuedOperator H H) (x : H) (w : H) :
+    w ∈ (A + B) x ↔ ∃ a ∈ A x, ∃ b ∈ B x, w = a + b := by
+  simpa [sum_apply, eq_comm] using Set.mem_add
+
+/-- Scalar multiplication of a set-valued operator, defined pointwise:
+`(c • A)(x) = {c • a | a ∈ A(x)}`. -/
+theorem smul_apply (A : SetValuedOperator H H) (c : ℝ) (x : H) : (c • A) x = c • A x := rfl
+
+/-- Membership in the scalar multiple: `w ∈ (c • A)(x) ↔ ∃ a ∈ A(x), w = c • a`. -/
+theorem mem_smul_iff (A : SetValuedOperator H H) (c : ℝ) (x : H) (w : H) :
+    w ∈ (c • A) x ↔ ∃ a ∈ A x, w = c • a := by
+  simpa [smul_apply, eq_comm] using Set.mem_smul_set
+end
+
+/- Inlined from `TheoremLib.Attouch_Inertial_Proximal_Method_2000.items.ext_thm_2`. -/
+section
+/-!
+# Minty's theorem on resolvent existence (Minty 1962)
+
+For a maximal monotone operator A, for each u ∈ H and c > 0, there exists a unique
+z ∈ H such that u ∈ (I + cA)(z).
+-/
+
+open SetValuedOperator
+open scoped InnerProductSpace Pointwise
+
+variable {H : Type _} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+theorem minty_resolvent_existence {A : SetValuedOperator H H}
+    (hA_max : IsMaximalMonotone A) (u : H) {c : ℝ} (hc : 0 < c) :
+    ∃! z : H, ∃ a ∈ A z, u = z + c • a := by
+  have hA_mono : IsMonotone A := hA_max.1
+  -- Uniqueness: if z₁, z₂ are solutions then ‖z₁-z₂‖² ≤ 0 → z₁ = z₂
+  have h_unique : ∀ z₁ z₂ : H, (∃ a₁ ∈ A z₁, u = z₁ + c • a₁) →
+      (∃ a₂ ∈ A z₂, u = z₂ + c • a₂) → z₁ = z₂ := by
+    intro z₁ z₂ ⟨a₁, ha₁, hz₁⟩ ⟨a₂, ha₂, hz₂⟩
+    have h_eq : z₁ + c • a₁ = z₂ + c • a₂ := by
+      calc
+        z₁ + c • a₁ = u := Eq.symm hz₁
+        _ = z₂ + c • a₂ := hz₂
+    have h_diff : z₁ - z₂ = c • (a₂ - a₁) := by
+      calc
+        z₁ - z₂ = ((z₁ + c • a₁) - (z₂ + c • a₂)) - (c • a₁ - c • a₂) := by abel
+        _ = (0 : H) - (c • a₁ - c • a₂) := by rw [h_eq, sub_self]
+        _ = -(c • a₁ - c • a₂) := by simp
+        _ = c • a₂ - c • a₁ := by abel
+        _ = c • (a₂ - a₁) := by rw [smul_sub]
+    have h_sq_nonpos : ‖z₁ - z₂‖ ^ 2 ≤ 0 := by
+      calc
+        ‖z₁ - z₂‖ ^ 2 = ⟪z₁ - z₂, z₁ - z₂⟫_ℝ := by simp
+        _ = ⟪z₁ - z₂, c • (a₂ - a₁)⟫_ℝ := by rw [h_diff]
+        _ = c * ⟪z₁ - z₂, a₂ - a₁⟫_ℝ := by rw [inner_smul_right]
+        _ = c * ⟪a₂ - a₁, z₁ - z₂⟫_ℝ := by rw [real_inner_comm]
+        _ = -c * ⟪a₁ - a₂, z₁ - z₂⟫_ℝ := by
+          simp [inner_sub_right, inner_sub_left]; ring
+        _ ≤ -c * (0 : ℝ) := by
+          nlinarith [hA_mono a₁ ha₁ a₂ ha₂]
+        _ = 0 := by ring
+    have h_norm_eq_zero : ‖z₁ - z₂‖ = 0 := by
+      nlinarith [sq_nonneg ‖z₁ - z₂‖]
+    exact sub_eq_zero.mp (norm_eq_zero.mp h_norm_eq_zero)
+  have h_exists : ∃ z : H, ∃ a ∈ A z, u = z + c • a := by
+    have hscaled : IsMaximalMonotone (c • A) := by
+      refine ⟨?_, ?_⟩
+      · intro x y w hw v hv
+        rcases (mem_smul_iff A c x w).mp hw with ⟨a, ha, rfl⟩
+        rcases (mem_smul_iff A c y v).mp hv with ⟨b, hb, rfl⟩
+        have hmono := hA_mono a ha b hb
+        rw [← smul_sub, real_inner_smul_left]
+        exact mul_nonneg hc.le hmono
+      · intro T hT_mono hsubset p hp
+        rcases p with ⟨x, w⟩
+        rw [SetValuedOperator.mem_graph_iff] at hp ⊢
+        let A' : SetValuedOperator H H := fun z => {a | c • a ∈ T z}
+        have hsubsetA : A.graph ⊆ A'.graph := by
+          intro p hpA
+          rcases p with ⟨z, a⟩
+          rw [SetValuedOperator.mem_graph_iff] at hpA ⊢
+          have hmemScaled : c • a ∈ (c • A) z := by
+            exact (mem_smul_iff A c z (c • a)).mpr ⟨a, hpA, rfl⟩
+          exact (SetValuedOperator.mem_graph_iff T z (c • a)).mp
+            (hsubset ((SetValuedOperator.mem_graph_iff (c • A) z (c • a)).mpr hmemScaled))
+        have hmonoA' : IsMonotone A' := by
+          intro x y a ha b hb
+          change c • a ∈ T x at ha
+          change c • b ∈ T y at hb
+          have hmonoT := hT_mono (c • a) ha (c • b) hb
+          have hscaled_inner :
+              inner ℝ (c • a - c • b) (x - y) =
+                c * inner ℝ (a - b) (x - y) := by
+            rw [← smul_sub, real_inner_smul_left]
+          have hnonneg : 0 ≤ c * inner ℝ (a - b) (x - y) := by
+            simpa [hscaled_inner] using hmonoT
+          nlinarith [hc, hnonneg]
+        have hA'subset : A'.graph ⊆ A.graph := hA_max.2 A' hmonoA' hsubsetA
+        let a : H := c⁻¹ • w
+        have haA' : a ∈ A' x := by
+          change c • a ∈ T x
+          dsimp [a]
+          rw [← mul_smul]
+          field_simp [hc.ne']
+          simpa using hp
+        have haA : a ∈ A x :=
+          (SetValuedOperator.mem_graph_iff A x a).mp
+            (hA'subset ((SetValuedOperator.mem_graph_iff A' x a).mpr haA'))
+        refine (mem_smul_iff A c x w).mpr ⟨a, haA, ?_⟩
+        dsimp [a]
+        rw [← mul_smul]
+        field_simp [hc.ne']
+        simp
+    rcases minty_surjective_of_maximal_monotone hscaled u with ⟨z, w, hw, huw⟩
+    rcases (mem_smul_iff A c z w).mp hw with ⟨a, ha, rfl⟩
+    exact ⟨z, a, ha, huw⟩
+  rcases h_exists with ⟨z, hz⟩
+  refine ⟨z, hz, ?_⟩
+  intro y hy
+  exact (h_unique z y hz hy).symm
+end
 
 /-!
 # Proposition 2.1

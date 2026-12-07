@@ -112,6 +112,7 @@ set_option maxHeartbeats 1200000 in
 /-- Nonterminating branch of Proposition 2.5. -/
 private theorem proposition_2_5_nonterminating
     (A : SetValuedOperator H H) (hA : SetValuedOperator.IsMaximalMonotone A)
+    {lam alphaSeq rho : ℕ → ℝ} {R1 R2 alphaBar : ℝ}
     (sigma : ℝ) (hsigma : 0 ≤ sigma ∧ sigma < 1)
     (alg : RelaxedInertialHPPA A lam alphaSeq rho sigma)
     (hv_nonzero : ∀ k : ℕ, alg.v k ≠ 0)
@@ -669,6 +670,7 @@ private theorem proposition_2_5_nonterminating
 square summability of increments and weak convergence. -/
 theorem proposition_2_5
     (A : SetValuedOperator H H) (hA : SetValuedOperator.IsMaximalMonotone A)
+    {lam alphaSeq rho : ℕ → ℝ} {R1 R2 alphaBar : ℝ}
     (sigma : ℝ) (hsigma : 0 ≤ sigma ∧ sigma < 1)
     (alg : RelaxedInertialHPPA A lam alphaSeq rho sigma)
     (hlam_lower : ∃ lam0 : ℝ, 0 < lam0 ∧ ∀ k : ℕ, lam0 ≤ lam k)
